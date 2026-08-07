@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import Float, Index, String
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.session import Base, to_iso, utcnow
+from app.db.session import Base, JSONColumn, to_iso, utcnow
 from app.domain.enums import DeploymentDecision, DeploymentStatus
 
 __all__ = ["DeploymentRecord"]
@@ -39,7 +39,9 @@ class DeploymentRecord(Base):
     actor: Mapped[str | None] = mapped_column(String(128), nullable=True)
     decided_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
     comment: Mapped[str | None] = mapped_column(String(2048), nullable=True)
-    simulation_log: Mapped[list[dict[str, Any]]] = mapped_column(nullable=False, default=list)
+    simulation_log: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONColumn, nullable=False, default=list
+    )
     created_at: Mapped[datetime] = mapped_column(nullable=False, default=utcnow)
     decided_at: Mapped[datetime | None] = mapped_column(nullable=True)
 

@@ -13,7 +13,7 @@ from typing import Any
 from sqlalchemy import Float, Index, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.session import Base, to_iso, utcnow
+from app.db.session import Base, JSONColumn, to_iso, utcnow
 from app.domain.enums import RiskLevel
 
 __all__ = ["ChangeReportRecord"]
@@ -40,7 +40,9 @@ class ChangeReportRecord(Base):
     impacted_assets: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="analyzed")
     author: Mapped[str | None] = mapped_column(String(128), nullable=True)
-    payload: Mapped[dict[str, Any]] = mapped_column(nullable=False, default=dict)
+    payload: Mapped[dict[str, Any]] = mapped_column(
+        JSONColumn, nullable=False, default=dict
+    )
     created_at: Mapped[datetime] = mapped_column(nullable=False, default=utcnow)
 
     def to_summary(self) -> dict[str, Any]:

@@ -1668,7 +1668,7 @@ class MigrationGenerator:
             f"    IF TG_OP = 'INSERT' THEN\n"
             f"        -- A writer that only knows one name still populates both.\n"
             f"        IF NEW.{new_col} IS NOT NULL THEN\n"
-            f"            NEW.{old_col} := {transform.inverse_sql f'NEW.{new_col}'};\n"
+            f"            NEW.{old_col} := {transform.inverse_sql(f'NEW.{new_col}')};\n"
             f"        ELSIF NEW.{old_col} IS NOT NULL THEN\n"
             f"            NEW.{new_col} := {transform.forward_sql(f'NEW.{old_col}')};\n"
             f"        END IF;\n"

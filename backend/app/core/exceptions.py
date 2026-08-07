@@ -96,7 +96,12 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError) -> JSONResponse:
-        logger.warning("application_error", extra={"code": exc.code, "message": exc.message})
+        # `message` is reserved on LogRecord; using it in `extra` makes logging
+        # raise KeyError and turns every handled error into a 500.
+        logger.warning(
+            "application_error",
+            extra={"error_code": exc.code, "error_message": exc.message},
+        )
         return exc.to_response()
 
     @app.exception_handler(RequestValidationError)

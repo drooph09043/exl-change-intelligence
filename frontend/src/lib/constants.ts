@@ -11,7 +11,6 @@
  */
 
 import {
-  Activity,
   Boxes,
   BrainCircuit,
   Columns3,

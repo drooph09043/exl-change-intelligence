@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import ForeignKey, Index, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.session import Base, to_iso, utcnow
+from app.db.session import Base, JSONColumn, to_iso, utcnow
 
 __all__ = ["ChatMessageRecord", "ChatSessionRecord"]
 
@@ -51,7 +51,9 @@ class ChatMessageRecord(Base):
     )
     role: Mapped[str] = mapped_column(String(16), nullable=False, default="user")
     content: Mapped[str] = mapped_column(Text, nullable=False)
-    citations: Mapped[list[dict[str, Any]]] = mapped_column(nullable=False, default=list)
+    citations: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONColumn, nullable=False, default=list
+    )
     created_at: Mapped[datetime] = mapped_column(nullable=False, default=utcnow)
 
     session: Mapped[ChatSessionRecord] = relationship(back_populates="messages")
