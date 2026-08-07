@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   EXL Change Intelligence — design tokens.
+
+   All colour values are space-separated RGB channels so Tailwind can apply
+   opacity modifiers (`bg-primary/10`). Light values live on :root; the dark
+   theme is a *selected* set (not an automatic inversion) applied via the
+   `.dark` class that TopBar toggles and index.html stamps before first paint.
+
+   The chart slots are the validated categorical palette (dataviz skill,
+   scripts/validate_palette.js): light + dark both PASS the lightness band,
+   chroma floor, adjacent CVD separation (worst 9.1 light / 8.4 dark) and the
+   normal-vision floor (19.6 / 19.3). Slot 1 is stepped to the EXL brand blue.
+   Risk colours are the fixed status scale from docs/CONTRACTS.md §3 and are
+   always shipped with an icon + label, never colour alone.
+   -------------------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Surfaces & ink */
+    --exl-background: 245 246 249;
+    --exl-surface: 255 255 255;
+    --exl-surface-muted: 244 246 249;
+    --exl-surface-raised: 255 255 255;
+    --exl-foreground: 15 23 42;
+    --exl-muted-foreground: 90 100 118;
+    --exl-subtle-foreground: 130 139 154;
+    --exl-border: 226 231 238;
+    --exl-border-strong: 205 212 222;
+    --exl-ring: 0 163 224;
+
+    /* Brand */
+    --exl-primary: 11 61 145; /* #0B3D91 */
+    --exl-primary-hover: 8 48 116;
+    --exl-primary-soft: 232 238 249;
+    --exl-primary-foreground: 255 255 255;
+    --exl-accent: 0 122 168; /* #007AA8 — brand cyan stepped for text contrast */
+    --exl-accent-soft: 224 244 252;
+    --exl-accent-foreground: 255 255 255;
+    --exl-brand-accent: 0 163 224; /* #00A3E0 — pure brand accent, marks only */
+
+    /* Risk / status scale (fixed, never themed) */
+    --exl-risk-low: 16 185 129; /* #10B981 */
+    --exl-risk-medium: 245 158 11; /* #F59E0B */
+    --exl-risk-high: 249 115 22; /* #F97316 */
+    --exl-risk-critical: 239 68 68; /* #EF4444 */
+
+    /* Categorical chart slots — fixed order, never cycled */
+    --exl-chart-1: 26 95 196; /* #1a5fc4 blue    */
+    --exl-chart-2: 235 104 52; /* #eb6834 orange  */
+    --exl-chart-3: 27 175 122; /* #1baf7a aqua    */
+    --exl-chart-4: 237 161 0; /* #eda100 yellow  */
+    --exl-chart-5: 232 123 164; /* #e87ba4 magenta */
+    --exl-chart-6: 0 131 0; /* #008300 green   */
+    --exl-chart-7: 74 58 167; /* #4a3aa7 violet  */
+    --exl-chart-8: 227 73 72; /* #e34948 red     */
+    --exl-chart-grid: 229 232 238;
+    --exl-chart-axis: 137 135 129;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --exl-background: 8 13 24;
+    --exl-surface: 17 24 39;
+    --exl-surface-muted: 23 32 51;
+    --exl-surface-raised: 22 30 48;
+    --exl-foreground: 232 237 245;
+    --exl-muted-foreground: 148 163 184;
+    --exl-subtle-foreground: 118 133 155;
+    --exl-border: 32 43 63;
+    --exl-border-strong: 51 65 88;
+    --exl-ring: 56 189 248;
+
+    --exl-primary: 47 111 208;
+    --exl-primary-hover: 62 130 231;
+    --exl-primary-soft: 22 40 72;
+    --exl-primary-foreground: 255 255 255;
+    --exl-accent: 56 189 248;
+    --exl-accent-soft: 15 44 64;
+    --exl-accent-foreground: 6 20 38;
+    --exl-brand-accent: 56 189 248;
+
+    --exl-risk-low: 16 185 129;
+    --exl-risk-medium: 245 158 11;
+    --exl-risk-high: 249 115 22;
+    --exl-risk-critical: 239 68 68;
+
+    --exl-chart-1: 57 135 229; /* #3987e5 */
+    --exl-chart-2: 217 89 38; /* #d95926 */
+    --exl-chart-3: 25 158 112; /* #199e70 */
+    --exl-chart-4: 201 133 0; /* #c98500 */
+    --exl-chart-5: 213 81 129; /* #d55181 */
+    --exl-chart-6: 0 131 0; /* #008300 */
+    --exl-chart-7: 144 133 233; /* #9085e9 */
+    --exl-chart-8: 230 103 103; /* #e66767 */
+    --exl-chart-grid: 32 43 63;
+    --exl-chart-axis: 137 148 165;
+  }
+
+  * {
+    border-color: rgb(var(--exl-border));
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible, consistent focus ring on every interactive element. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background-color: rgb(var(--exl-primary) / 0.18);
+  }
+
+  /* Restrained scrollbars — dense enterprise UI, not a toy. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--exl-border-strong));
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--exl-muted-foreground) / 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Numeric columns in tables / axis ticks align vertically. Large standalone
+     figures deliberately keep proportional figures (see dataviz marks spec). */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .skeleton-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--exl-foreground) / 0.06),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Refetch behaviour: hold the previous render at reduced opacity rather than
+     flashing a skeleton (dataviz interaction rule). */
+  .is-refetching {
+    opacity: 0.55;
+    transition: opacity 120ms ease-out;
+  }
+}
+
+/* React Flow surface tokens (consumed by UI-2's lineage canvas). */
+.react-flow__background {
+  background-color: rgb(var(--exl-surface-muted));
+}
+.react-flow__edge-path {
+  stroke: rgb(var(--exl-border-strong));
+}
+.react-flow__controls-button {
+  background: rgb(var(--exl-surface));
+  border-bottom: 1px solid rgb(var(--exl-border));
+  color: rgb(var(--exl-foreground));
+  fill: currentColor;
+}

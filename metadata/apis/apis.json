@@ -1,0 +1,828 @@
+{
+  "apis": [
+    {
+      "id": "api_customer",
+      "name": "Customer API",
+      "description": "Public identity and profile service fronting the customer master. Serves the storefront account area, both mobile apps, the partner loyalty portal and the Salesforce CRM connector. Every response is assembled directly from the customers table with no intermediate materialisation, so a column removed from customers becomes a 4xx/5xx at the edge within one deploy.",
+      "owner": "api-platform@retailx.com",
+      "base_path": "/v1/customers",
+      "criticality": "tier_1",
+      "consumers": [
+        "RetailX Mobile App (iOS)",
+        "RetailX Mobile App (Android)",
+        "Web Storefront Account Area",
+        "Partner Loyalty Portal",
+        "Salesforce CRM Connector",
+        "Customer Service Console"
+      ],
+      "monthly_calls": 48200000,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/customers/{customer_id}",
+          "description": "Fetch a single customer profile by surrogate key. The highest-volume endpoint in the estate; called on every authenticated page load by the storefront and on app cold start.",
+          "request_schema": {
+            "customer_id": "integer (path, required)",
+            "include": "string (query, optional CSV of: loyalty, consent)"
+          },
+          "response_schema": {
+            "customer_id": "integer",
+            "first_name": "string",
+            "last_name": "string",
+            "email": "string",
+            "phone": "string | null",
+            "age": "integer | null",
+            "gender": "string | null",
+            "city": "string | null",
+            "country_code": "string",
+            "loyalty_tier": "string",
+            "lifetime_value": "decimal(12,2)",
+            "marketing_opt_in": "boolean",
+            "created_at": "string (ISO-8601 timestamp)"
+          },
+          "depends_on": [
+            "customers.customer_id",
+            "customers.first_name",
+            "customers.last_name",
+            "customers.email",
+            "customers.phone",
+            "customers.age",
+            "customers.gender",
+            "customers.city",
+            "customers.country_code",
+            "customers.loyalty_tier",
+            "customers.lifetime_value",
+            "customers.marketing_opt_in",
+            "customers.created_at"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/customers/{customer_id}/demographics",
+          "description": "Demographic projection used by the partner portal audience builder and by the storefront personalisation service. Returns age as an integer scalar; there is no derived-age fallback in this contract.",
+          "request_schema": {
+            "customer_id": "integer (path, required)"
+          },
+          "response_schema": {
+            "customer_id": "integer",
+            "age": "integer | null",
+            "age_band": "string (derived server-side from age)",
+            "gender": "string | null",
+            "city": "string | null",
+            "postal_code": "string | null",
+            "country_code": "string"
+          },
+          "depends_on": [
+            "customers.customer_id",
+            "customers.age",
+            "customers.gender",
+            "customers.city",
+            "customers.postal_code",
+            "customers.country_code"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/customers",
+          "description": "Paginated customer search for the Customer Service Console. Filters on email, loyalty tier, country and age range; results are ordered by account creation date descending.",
+          "request_schema": {
+            "email": "string (query, optional exact match)",
+            "loyalty_tier": "string (query, optional)",
+            "country_code": "string (query, optional ISO-3166 alpha-2)",
+            "min_age": "integer (query, optional)",
+            "max_age": "integer (query, optional)",
+            "page": "integer (query, default 1)",
+            "page_size": "integer (query, default 25, max 100)"
+          },
+          "response_schema": {
+            "items": "array<{customer_id: integer, first_name: string, last_name: string, email: string, age: integer | null, loyalty_tier: string, country_code: string, created_at: string}>",
+            "total": "integer",
+            "page": "integer",
+            "page_size": "integer"
+          },
+          "depends_on": [
+            "customers.customer_id",
+            "customers.first_name",
+            "customers.last_name",
+            "customers.email",
+            "customers.age",
+            "customers.loyalty_tier",
+            "customers.country_code",
+            "customers.created_at"
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/customers/{customer_id}",
+          "description": "Partial profile update from the account settings screen. Writes are idempotent and always stamp updated_at; email changes are rejected here and must go through the identity service verification flow.",
+          "request_schema": {
+            "customer_id": "integer (path, required)",
+            "phone": "string | null (optional, E.164)",
+            "address_line1": "string | null (optional)",
+            "city": "string | null (optional)",
+            "postal_code": "string | null (optional)",
+            "marketing_opt_in": "boolean (optional)"
+          },
+          "response_schema": {
+            "customer_id": "integer",
+            "phone": "string | null",
+            "address_line1": "string | null",
+            "city": "string | null",
+            "postal_code": "string | null",
+            "marketing_opt_in": "boolean",
+            "updated_at": "string (ISO-8601 timestamp)"
+          },
+          "depends_on": [
+            "customers.customer_id",
+            "customers.phone",
+            "customers.address_line1",
+            "customers.city",
+            "customers.postal_code",
+            "customers.marketing_opt_in",
+            "customers.updated_at"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/customers/{customer_id}/orders",
+          "description": "Order history strip rendered on the account landing page and in the mobile app. Returns the twenty most recent non-cancelled orders for the customer.",
+          "request_schema": {
+            "customer_id": "integer (path, required)",
+            "limit": "integer (query, default 20, max 100)",
+            "status": "string (query, optional order_status filter)"
+          },
+          "response_schema": {
+            "customer_id": "integer",
+            "orders": "array<{order_id: integer, order_date: string, order_status: string, channel: string, currency_code: string, total_amount: decimal(10,2), item_count: integer}>"
+          },
+          "depends_on": [
+            "customers.customer_id",
+            "orders.order_id",
+            "orders.customer_id",
+            "orders.order_date",
+            "orders.order_status",
+            "orders.channel",
+            "orders.currency_code",
+            "orders.total_amount",
+            "orders.item_count"
+          ]
+        }
+      ],
+      "depends_on": [
+        "customers.customer_id",
+        "customers.first_name",
+        "customers.last_name",
+        "customers.email",
+        "customers.phone",
+        "customers.age",
+        "customers.gender",
+        "customers.address_line1",
+        "customers.city",
+        "customers.postal_code",
+        "customers.country_code",
+        "customers.loyalty_tier",
+        "customers.lifetime_value",
+        "customers.marketing_opt_in",
+        "customers.created_at",
+        "customers.updated_at",
+        "orders.order_id",
+        "orders.customer_id",
+        "orders.order_date",
+        "orders.order_status",
+        "orders.channel",
+        "orders.currency_code",
+        "orders.total_amount",
+        "orders.item_count"
+      ]
+    },
+    {
+      "id": "api_orders",
+      "name": "Orders API",
+      "description": "Transactional order service owning checkout submission, order retrieval and cancellation across web, mobile, store POS and the marketplace connectors. The order grand total is serialised verbatim into the response body and into the downstream order-confirmation event on Kafka.",
+      "owner": "commerce-eng@retailx.com",
+      "base_path": "/v1/orders",
+      "criticality": "tier_1",
+      "consumers": [
+        "Web Storefront Checkout",
+        "RetailX Mobile App (iOS)",
+        "RetailX Mobile App (Android)",
+        "Store POS Terminals",
+        "Marketplace Connector (Amazon, eBay)",
+        "Customer Service Console",
+        "Order Confirmation Event Bus"
+      ],
+      "monthly_calls": 31600000,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/orders",
+          "description": "Submit a confirmed order from checkout. Prices, tax and shipping are supplied by the pricing and tax engines; the service persists the header and emits order.created.",
+          "request_schema": {
+            "customer_id": "integer (required)",
+            "store_id": "integer | null (required for POS and click-and-collect)",
+            "employee_id": "integer | null (optional, POS attribution)",
+            "channel": "string (required: web | mobile | store | marketplace | phone)",
+            "currency_code": "string (required, ISO-4217)",
+            "subtotal_amount": "decimal(10,2)",
+            "discount_amount": "decimal(10,2)",
+            "tax_amount": "decimal(10,2)",
+            "shipping_fee": "decimal(10,2)",
+            "item_count": "integer",
+            "promo_code": "string | null"
+          },
+          "response_schema": {
+            "order_id": "integer",
+            "order_status": "string",
+            "order_date": "string (ISO-8601 timestamp)",
+            "total_amount": "decimal(10,2)",
+            "currency_code": "string"
+          },
+          "depends_on": [
+            "orders.order_id",
+            "orders.customer_id",
+            "orders.store_id",
+            "orders.employee_id",
+            "orders.channel",
+            "orders.currency_code",
+            "orders.subtotal_amount",
+            "orders.discount_amount",
+            "orders.tax_amount",
+            "orders.shipping_fee",
+            "orders.total_amount",
+            "orders.item_count",
+            "orders.promo_code",
+            "orders.order_status",
+            "orders.order_date"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/orders/{order_id}",
+          "description": "Retrieve a full order header, including money breakdown and attribution. Backs the order detail screen and the customer service order lookup.",
+          "request_schema": {
+            "order_id": "integer (path, required)"
+          },
+          "response_schema": {
+            "order_id": "integer",
+            "customer_id": "integer",
+            "store_id": "integer | null",
+            "employee_id": "integer | null",
+            "order_date": "string (ISO-8601 timestamp)",
+            "order_status": "string",
+            "channel": "string",
+            "currency_code": "string",
+            "subtotal_amount": "decimal(10,2)",
+            "discount_amount": "decimal(10,2)",
+            "tax_amount": "decimal(10,2)",
+            "shipping_fee": "decimal(10,2)",
+            "total_amount": "decimal(10,2)",
+            "item_count": "integer",
+            "promo_code": "string | null",
+            "updated_at": "string (ISO-8601 timestamp) | null"
+          },
+          "depends_on": [
+            "orders.order_id",
+            "orders.customer_id",
+            "orders.store_id",
+            "orders.employee_id",
+            "orders.order_date",
+            "orders.order_status",
+            "orders.channel",
+            "orders.currency_code",
+            "orders.subtotal_amount",
+            "orders.discount_amount",
+            "orders.tax_amount",
+            "orders.shipping_fee",
+            "orders.total_amount",
+            "orders.item_count",
+            "orders.promo_code",
+            "orders.updated_at"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/orders",
+          "description": "Paginated order search by customer, store, status and date window. Used by the customer service console and by the marketplace reconciliation job.",
+          "request_schema": {
+            "customer_id": "integer (query, optional)",
+            "store_id": "integer (query, optional)",
+            "status": "string (query, optional)",
+            "from_date": "string (query, optional ISO-8601 date)",
+            "to_date": "string (query, optional ISO-8601 date)",
+            "page": "integer (query, default 1)",
+            "page_size": "integer (query, default 25, max 200)"
+          },
+          "response_schema": {
+            "items": "array<{order_id: integer, customer_id: integer, order_date: string, order_status: string, channel: string, total_amount: decimal(10,2)}>",
+            "total": "integer",
+            "page": "integer",
+            "page_size": "integer"
+          },
+          "depends_on": [
+            "orders.order_id",
+            "orders.customer_id",
+            "orders.store_id",
+            "orders.order_date",
+            "orders.order_status",
+            "orders.channel",
+            "orders.total_amount"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/v1/orders/{order_id}/cancel",
+          "description": "Cancel an order that has not yet dispatched. Transitions order_status to cancelled, releases inventory reservations and triggers an auth void on the payment side.",
+          "request_schema": {
+            "order_id": "integer (path, required)",
+            "reason": "string (required)",
+            "actor": "string (required: customer | agent | system)"
+          },
+          "response_schema": {
+            "order_id": "integer",
+            "order_status": "string",
+            "total_amount": "decimal(10,2)",
+            "updated_at": "string (ISO-8601 timestamp)"
+          },
+          "depends_on": [
+            "orders.order_id",
+            "orders.order_status",
+            "orders.total_amount",
+            "orders.updated_at"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/orders/{order_id}/fulfilment",
+          "description": "Fulfilment and returns view for an order: every parcel with carrier tracking state, plus any open RMA lines. Powers the 'Where is my order' journey.",
+          "request_schema": {
+            "order_id": "integer (path, required)"
+          },
+          "response_schema": {
+            "order_id": "integer",
+            "order_status": "string",
+            "shipments": "array<{shipment_id: integer, carrier: string, tracking_number: string | null, shipment_status: string, shipped_at: string | null, estimated_delivery_date: string | null, delivered_at: string | null, is_expedited: boolean}>",
+            "returns": "array<{return_id: integer, return_status: string, return_reason: string, quantity_returned: integer, refund_amount: decimal(10,2)}>"
+          },
+          "depends_on": [
+            "orders.order_id",
+            "orders.order_status",
+            "shipments.shipment_id",
+            "shipments.order_id",
+            "shipments.carrier",
+            "shipments.tracking_number",
+            "shipments.shipment_status",
+            "shipments.shipped_at",
+            "shipments.estimated_delivery_date",
+            "shipments.delivered_at",
+            "shipments.is_expedited",
+            "returns.return_id",
+            "returns.order_id",
+            "returns.return_status",
+            "returns.return_reason",
+            "returns.quantity_returned",
+            "returns.refund_amount"
+          ]
+        }
+      ],
+      "depends_on": [
+        "orders.order_id",
+        "orders.customer_id",
+        "orders.store_id",
+        "orders.employee_id",
+        "orders.order_date",
+        "orders.order_status",
+        "orders.channel",
+        "orders.currency_code",
+        "orders.subtotal_amount",
+        "orders.discount_amount",
+        "orders.tax_amount",
+        "orders.shipping_fee",
+        "orders.total_amount",
+        "orders.item_count",
+        "orders.promo_code",
+        "orders.updated_at",
+        "shipments.shipment_id",
+        "shipments.order_id",
+        "shipments.carrier",
+        "shipments.tracking_number",
+        "shipments.shipment_status",
+        "shipments.shipped_at",
+        "shipments.estimated_delivery_date",
+        "shipments.delivered_at",
+        "shipments.is_expedited",
+        "returns.return_id",
+        "returns.order_id",
+        "returns.return_status",
+        "returns.return_reason",
+        "returns.quantity_returned",
+        "returns.refund_amount"
+      ]
+    },
+    {
+      "id": "api_inventory",
+      "name": "Inventory Availability API",
+      "description": "Read-mostly availability service backing every product detail page, the store stock locator and the marketplace quantity feed, plus the reservation endpoint called during checkout. Highest request volume in the estate and the tightest latency budget: 25ms p99 against a Redis-fronted read replica of the inventory table.",
+      "owner": "supply-chain-eng@retailx.com",
+      "base_path": "/v1/inventory",
+      "criticality": "tier_1",
+      "consumers": [
+        "Web Storefront Product Pages",
+        "RetailX Mobile App (iOS)",
+        "RetailX Mobile App (Android)",
+        "Store POS Terminals",
+        "Warehouse Management System",
+        "Marketplace Quantity Feed",
+        "Replenishment Planner"
+      ],
+      "monthly_calls": 96400000,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/inventory/availability",
+          "description": "Sellable quantity for a SKU, optionally scoped to a single location. Returns the derived stock bucket alongside the raw available count so callers do not re-implement the thresholds.",
+          "request_schema": {
+            "sku": "string (query, required)",
+            "store_id": "integer (query, optional; omitted means network-wide)"
+          },
+          "response_schema": {
+            "product_id": "integer",
+            "sku": "string",
+            "store_id": "integer | null",
+            "quantity_available": "integer",
+            "stock_status": "string",
+            "is_active": "boolean"
+          },
+          "depends_on": [
+            "inventory.product_id",
+            "inventory.store_id",
+            "inventory.quantity_available",
+            "inventory.stock_status",
+            "products.product_id",
+            "products.sku",
+            "products.is_active"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/inventory/{product_id}/locations",
+          "description": "Per-location stock breakdown for a product, used by the in-store pickup selector and by store associates on the POS clientelling screen.",
+          "request_schema": {
+            "product_id": "integer (path, required)",
+            "region": "string (query, optional; filters to one sales region)"
+          },
+          "response_schema": {
+            "product_id": "integer",
+            "locations": "array<{store_id: integer, store_code: string, store_name: string, region: string, quantity_on_hand: integer, quantity_reserved: integer, quantity_available: integer, stock_status: string, bin_location: string | null}>"
+          },
+          "depends_on": [
+            "inventory.product_id",
+            "inventory.store_id",
+            "inventory.quantity_on_hand",
+            "inventory.quantity_reserved",
+            "inventory.quantity_available",
+            "inventory.stock_status",
+            "inventory.bin_location",
+            "stores.store_id",
+            "stores.store_code",
+            "stores.store_name",
+            "stores.region"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/v1/inventory/reservations",
+          "description": "Reserve units against an in-flight basket for fifteen minutes. Increments quantity_reserved and decrements quantity_available inside a single serialisable transaction.",
+          "request_schema": {
+            "product_id": "integer (required)",
+            "store_id": "integer (required)",
+            "quantity": "integer (required, >= 1)",
+            "basket_id": "string (required, idempotency key)"
+          },
+          "response_schema": {
+            "inventory_id": "integer",
+            "product_id": "integer",
+            "store_id": "integer",
+            "quantity_reserved": "integer",
+            "quantity_available": "integer",
+            "stock_status": "string",
+            "expires_at": "string (ISO-8601 timestamp)"
+          },
+          "depends_on": [
+            "inventory.inventory_id",
+            "inventory.product_id",
+            "inventory.store_id",
+            "inventory.quantity_on_hand",
+            "inventory.quantity_reserved",
+            "inventory.quantity_available",
+            "inventory.stock_status"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/inventory/replenishment-candidates",
+          "description": "SKU-locations at or below their reorder point, enriched with supplier lead time so the replenishment planner can size and time the purchase order.",
+          "request_schema": {
+            "store_id": "integer (query, optional)",
+            "category": "string (query, optional)",
+            "limit": "integer (query, default 200, max 1000)"
+          },
+          "response_schema": {
+            "items": "array<{inventory_id: integer, product_id: integer, sku: string, category: string, store_id: integer, quantity_available: integer, reorder_point: integer, reorder_quantity: integer, safety_stock: integer, lead_time_days: integer, supplier_name: string | null}>"
+          },
+          "depends_on": [
+            "inventory.inventory_id",
+            "inventory.product_id",
+            "inventory.store_id",
+            "inventory.quantity_available",
+            "inventory.reorder_point",
+            "inventory.reorder_quantity",
+            "inventory.safety_stock",
+            "products.product_id",
+            "products.sku",
+            "products.category",
+            "products.supplier_id",
+            "suppliers.supplier_id",
+            "suppliers.supplier_name",
+            "suppliers.lead_time_days"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/inventory/{inventory_id}",
+          "description": "Full stock position record including cycle-count and restock timestamps. Used by the warehouse management system during reconciliation.",
+          "request_schema": {
+            "inventory_id": "integer (path, required)"
+          },
+          "response_schema": {
+            "inventory_id": "integer",
+            "product_id": "integer",
+            "store_id": "integer",
+            "quantity_on_hand": "integer",
+            "quantity_reserved": "integer",
+            "quantity_available": "integer",
+            "reorder_point": "integer",
+            "reorder_quantity": "integer",
+            "safety_stock": "integer",
+            "bin_location": "string | null",
+            "last_counted_at": "string (ISO-8601 timestamp) | null",
+            "last_restocked_at": "string (ISO-8601 timestamp) | null",
+            "stock_status": "string"
+          },
+          "depends_on": [
+            "inventory.inventory_id",
+            "inventory.product_id",
+            "inventory.store_id",
+            "inventory.quantity_on_hand",
+            "inventory.quantity_reserved",
+            "inventory.quantity_available",
+            "inventory.reorder_point",
+            "inventory.reorder_quantity",
+            "inventory.safety_stock",
+            "inventory.bin_location",
+            "inventory.last_counted_at",
+            "inventory.last_restocked_at",
+            "inventory.stock_status"
+          ]
+        }
+      ],
+      "depends_on": [
+        "inventory.inventory_id",
+        "inventory.product_id",
+        "inventory.store_id",
+        "inventory.quantity_on_hand",
+        "inventory.quantity_reserved",
+        "inventory.quantity_available",
+        "inventory.reorder_point",
+        "inventory.reorder_quantity",
+        "inventory.safety_stock",
+        "inventory.bin_location",
+        "inventory.last_counted_at",
+        "inventory.last_restocked_at",
+        "inventory.stock_status",
+        "products.product_id",
+        "products.sku",
+        "products.category",
+        "products.is_active",
+        "products.supplier_id",
+        "stores.store_id",
+        "stores.store_code",
+        "stores.store_name",
+        "stores.region",
+        "suppliers.supplier_id",
+        "suppliers.supplier_name",
+        "suppliers.lead_time_days"
+      ]
+    },
+    {
+      "id": "api_payment",
+      "name": "Payment API",
+      "description": "PCI-scoped payment orchestration service. Wraps Stripe and Adyen behind one contract for authorise, capture and refund, and exposes the fraud review queue used by the risk operations team. The fraud review projection joins the customer master for identity-stability signals, including account-holder age.",
+      "owner": "payments-eng@retailx.com",
+      "base_path": "/v1/payments",
+      "criticality": "tier_1",
+      "consumers": [
+        "Web Storefront Checkout",
+        "RetailX Mobile App (iOS)",
+        "Store POS Terminals",
+        "Fraud Review Console",
+        "Finance Reconciliation Job",
+        "Customer Service Console"
+      ],
+      "monthly_calls": 12900000,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/payments/authorize",
+          "description": "Authorise a payment against an order. Synchronously scores the transaction with the fraud model before calling the processor; a block decision short-circuits with 402 and sets is_fraud_flagged.",
+          "request_schema": {
+            "order_id": "integer (required)",
+            "customer_id": "integer (required)",
+            "payment_method": "string (required: credit_card | debit_card | paypal | apple_pay | gift_card | bnpl)",
+            "amount": "decimal(10,2) (required)",
+            "currency_code": "string (required, ISO-4217)",
+            "payment_token": "string (required, vault token; raw PAN is never accepted)"
+          },
+          "response_schema": {
+            "payment_id": "integer",
+            "order_id": "integer",
+            "payment_status": "string",
+            "amount": "decimal(10,2)",
+            "currency_code": "string",
+            "card_last_four": "string | null",
+            "processor": "string",
+            "processor_reference": "string | null",
+            "authorized_at": "string (ISO-8601 timestamp) | null",
+            "is_fraud_flagged": "boolean"
+          },
+          "depends_on": [
+            "payments.payment_id",
+            "payments.order_id",
+            "payments.customer_id",
+            "payments.payment_method",
+            "payments.payment_status",
+            "payments.amount",
+            "payments.currency_code",
+            "payments.card_last_four",
+            "payments.processor",
+            "payments.processor_reference",
+            "payments.authorized_at",
+            "payments.is_fraud_flagged",
+            "orders.order_id",
+            "orders.total_amount"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/v1/payments/{payment_id}/capture",
+          "description": "Capture funds against an existing authorisation, normally triggered on dispatch. Partial capture is supported for split shipments.",
+          "request_schema": {
+            "payment_id": "integer (path, required)",
+            "amount": "decimal(10,2) (optional; defaults to the full authorised amount)"
+          },
+          "response_schema": {
+            "payment_id": "integer",
+            "payment_status": "string",
+            "amount": "decimal(10,2)",
+            "captured_at": "string (ISO-8601 timestamp)",
+            "processor_reference": "string | null"
+          },
+          "depends_on": [
+            "payments.payment_id",
+            "payments.payment_status",
+            "payments.amount",
+            "payments.captured_at",
+            "payments.processor_reference"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/v1/payments/{payment_id}/refund",
+          "description": "Refund all or part of a captured payment, normally raised by the returns workflow once goods are received. Cumulative refunds may never exceed the captured amount.",
+          "request_schema": {
+            "payment_id": "integer (path, required)",
+            "amount": "decimal(10,2) (required)",
+            "reason": "string (required)",
+            "return_id": "integer | null (optional, links the refund to an RMA)"
+          },
+          "response_schema": {
+            "payment_id": "integer",
+            "payment_status": "string",
+            "amount": "decimal(10,2)",
+            "refunded_amount": "decimal(10,2)",
+            "processor_reference": "string | null"
+          },
+          "depends_on": [
+            "payments.payment_id",
+            "payments.payment_status",
+            "payments.amount",
+            "payments.refunded_amount",
+            "payments.processor_reference",
+            "returns.return_id",
+            "returns.refund_amount"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/payments/{payment_id}",
+          "description": "Retrieve a single payment transaction for dispute handling and customer service. card_last_four is returned only to roles holding the pci:read scope.",
+          "request_schema": {
+            "payment_id": "integer (path, required)"
+          },
+          "response_schema": {
+            "payment_id": "integer",
+            "order_id": "integer",
+            "customer_id": "integer",
+            "payment_method": "string",
+            "payment_status": "string",
+            "amount": "decimal(10,2)",
+            "currency_code": "string",
+            "card_last_four": "string | null",
+            "processor": "string",
+            "processor_reference": "string | null",
+            "authorized_at": "string (ISO-8601 timestamp) | null",
+            "captured_at": "string (ISO-8601 timestamp) | null",
+            "refunded_amount": "decimal(10,2)",
+            "is_fraud_flagged": "boolean"
+          },
+          "depends_on": [
+            "payments.payment_id",
+            "payments.order_id",
+            "payments.customer_id",
+            "payments.payment_method",
+            "payments.payment_status",
+            "payments.amount",
+            "payments.currency_code",
+            "payments.card_last_four",
+            "payments.processor",
+            "payments.processor_reference",
+            "payments.authorized_at",
+            "payments.captured_at",
+            "payments.refunded_amount",
+            "payments.is_fraud_flagged"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/v1/payments/fraud-review",
+          "description": "Queue of flagged transactions awaiting manual risk review, joined to the customer master and the delivery destination. The identity panel shows account-holder age and tenure next to the transaction, so a change to customers.age breaks the reviewer screen and the associated case export.",
+          "request_schema": {
+            "processor": "string (query, optional)",
+            "min_amount": "decimal(10,2) (query, optional)",
+            "since": "string (query, optional ISO-8601 timestamp)",
+            "page": "integer (query, default 1)",
+            "page_size": "integer (query, default 50, max 200)"
+          },
+          "response_schema": {
+            "items": "array<{payment_id: integer, order_id: integer, customer_id: integer, amount: decimal(10,2), currency_code: string, payment_method: string, processor: string, authorized_at: string | null, is_fraud_flagged: boolean, account_holder_age: integer | null, account_country_code: string, account_created_at: string, order_total_amount: decimal(10,2), destination_postal_code: string | null}>",
+            "total": "integer"
+          },
+          "depends_on": [
+            "payments.payment_id",
+            "payments.order_id",
+            "payments.customer_id",
+            "payments.amount",
+            "payments.currency_code",
+            "payments.payment_method",
+            "payments.processor",
+            "payments.authorized_at",
+            "payments.is_fraud_flagged",
+            "customers.customer_id",
+            "customers.age",
+            "customers.country_code",
+            "customers.created_at",
+            "orders.order_id",
+            "orders.total_amount",
+            "shipments.order_id",
+            "shipments.destination_postal_code"
+          ]
+        }
+      ],
+      "depends_on": [
+        "payments.payment_id",
+        "payments.order_id",
+        "payments.customer_id",
+        "payments.payment_method",
+        "payments.payment_status",
+        "payments.amount",
+        "payments.currency_code",
+        "payments.card_last_four",
+        "payments.processor",
+        "payments.processor_reference",
+        "payments.authorized_at",
+        "payments.captured_at",
+        "payments.refunded_amount",
+        "payments.is_fraud_flagged",
+        "orders.order_id",
+        "orders.total_amount",
+        "customers.customer_id",
+        "customers.age",
+        "customers.country_code",
+        "customers.created_at",
+        "returns.return_id",
+        "returns.refund_amount",
+        "shipments.order_id",
+        "shipments.destination_postal_code"
+      ]
+    }
+  ]
+}

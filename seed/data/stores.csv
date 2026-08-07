@@ -1,0 +1,51 @@
+store_id,store_code,store_name,store_type,region,city,country_code,postal_code,latitude,longitude,manager_employee_id,square_footage,opened_date,is_active
+1,ST-0001,RetailX West Gregory Outlet,outlet,Western Europe,West Gregory,US,86482,-30.214533,8.948176,1,32412,2011-05-03,true
+2,ST-0002,RetailX Singhland Flagship,flagship,APAC,Singhland,US,00765,18.250697,5.643778,,48644,2010-04-19,false
+3,ST-0003,RetailX Lake Michael Standard,standard,North America Central,Lake Michael,DE,64275,-13.464002,-98.162771,,4045,2013-08-02,true
+4,ST-0004,RetailX Lake Stevenside Standard,standard,Central Europe,Lake Stevenside,US,78778,49.738277,,,2282,2025-01-09,true
+5,ST-0005,RetailX Abigailstad Standard,standard,North America West,Abigailstad,US,56327,1.498244,-79.553920,5,73217,2021-07-27,true
+6,ST-0006,RetailX Munozhaven Standard,standard,UK & Ireland,Munozhaven,US,75239,,,6,81222,2025-02-02,true
+7,ST-0007,RetailX North Anthony Outlet,outlet,Western Europe,North Anthony,CA,14390,-5.787205,71.495786,,4116,2019-07-31,false
+8,ST-0008,RetailX Ryanstad Popup,popup,North America West,Ryanstad,FR,87455,59.678127,11.071019,8,59924,2017-09-19,true
+9,ST-0009,RetailX Clarkstad Standard,standard,North America West,Clarkstad,US,66674,5.611616,,9,51578,2016-01-15,true
+10,ST-0010,RetailX Oliviaburgh Standard,standard,UK & Ireland,Oliviaburgh,US,59254,-29.516514,,,85041,2020-08-16,true
+11,ST-0011,RetailX South Ericfurt Flagship,flagship,Western Europe,South Ericfurt,JP,,53.301069,99.286625,,76777,2015-05-08,true
+12,ST-0012,RetailX Port Denise Standard,standard,North America Central,Port Denise,GB,53597,-2.713246,72.428705,12,44602,2015-09-12,true
+13,ST-0013,RetailX Anthonyfurt Standard,standard,UK & Ireland,Anthonyfurt,DE,01548,48.812608,,,23800,2008-09-29,true
+14,ST-0014,RetailX Johnsonton Popup,popup,Western Europe,Johnsonton,GB,11380,35.531430,23.276384,14,51710,2014-09-30,true
+15,ST-0015,RetailX Micheleview Flagship,flagship,North America Central,Micheleview,US,15080,14.216461,-139.251766,15,86203,2012-12-13,true
+16,ST-0016,RetailX North Valerie Outlet,outlet,ANZ,North Valerie,US,50055,-9.626355,136.904481,16,55588,2022-06-01,false
+17,ST-0017,RetailX Callahanview Fulfillment Center,fulfillment_center,Western Europe,Callahanview,US,05812,38.144196,84.652340,17,14956,2024-10-05,true
+18,ST-0018,RetailX Stricklandville Outlet,outlet,ANZ,Stricklandville,US,01175,33.648584,133.916002,18,59723,2011-05-18,true
+19,ST-0019,RetailX Lake Tinachester Popup,popup,APAC,Lake Tinachester,US,54132,-7.695229,70.244179,19,73849,2018-05-04,true
+20,ST-0020,RetailX Lake Josephville Flagship,flagship,Central Europe,Lake Josephville,AU,64183,26.728324,153.804559,,45015,2026-04-01,true
+21,ST-0021,RetailX New Donald Standard,standard,UK & Ireland,New Donald,US,62329,0.956252,-71.763747,21,20899,2012-04-07,true
+22,ST-0022,RetailX Jacksonhaven Popup,popup,UK & Ireland,Jacksonhaven,US,94887,-45.028300,94.153510,22,28457,2017-06-12,true
+23,ST-0023,RetailX North Michaelburgh Flagship,flagship,North America East,North Michaelburgh,US,18851,-10.033123,5.134298,23,39277,2025-09-09,true
+24,ST-0024,RetailX East Andrea Standard,standard,Central Europe,East Andrea,GB,24222,58.552070,127.802363,24,55151,2019-10-13,false
+25,ST-0025,RetailX New Eric Standard,standard,North America East,New Eric,US,02227,-49.655339,124.569782,,11512,2023-05-01,true
+26,ST-0026,RetailX Thomasberg Outlet,outlet,North America West,Thomasberg,US,,27.353315,26.152247,26,42403,2026-04-11,true
+27,ST-0027,RetailX West Zoe Standard,standard,Western Europe,West Zoe,JP,77971,-44.972908,-7.128729,27,13390,2010-04-13,true
+28,ST-0028,RetailX Anthonyview Outlet,outlet,APAC,Anthonyview,US,12594,22.806024,-36.877232,28,81692,2017-02-27,true
+29,ST-0029,RetailX Lake Karenview Standard,standard,North America East,Lake Karenview,US,59794,19.021252,-111.887627,29,31550,2010-12-26,true
+30,ST-0030,RetailX East Nathanville Standard,standard,Central Europe,East Nathanville,US,92845,2.779086,14.980233,30,21590,2023-10-19,true
+31,ST-0031,RetailX East Michaeltown Standard,standard,Western Europe,East Michaeltown,US,41712,-0.774067,20.703046,31,34404,2009-07-04,true
+32,ST-0032,RetailX West Tammy Outlet,outlet,Western Europe,West Tammy,US,58565,-53.685795,-78.240177,,89306,2015-08-13,true
+33,ST-0033,RetailX East Katie Outlet,outlet,Central Europe,East Katie,US,70049,,87.719843,,54452,2025-07-25,true
+34,ST-0034,RetailX Port Adrian Fulfillment Center,fulfillment_center,North America West,Port Adrian,US,57737,,-141.886636,,2335,2019-02-22,true
+35,ST-0035,RetailX Davidstad Flagship,flagship,North America West,Davidstad,US,64644,58.202219,,35,48999,2012-05-21,true
+36,ST-0036,RetailX New Katherinehaven Outlet,outlet,Western Europe,New Katherinehaven,CA,31992,25.935164,,36,,2018-12-19,true
+37,ST-0037,RetailX East Saratown Flagship,flagship,APAC,East Saratown,IN,10041,35.432011,16.008632,37,,2016-05-30,true
+38,ST-0038,RetailX West Curtisport Standard,standard,North America East,West Curtisport,US,93862,,,38,35042,2019-12-11,true
+39,ST-0039,RetailX Johnland Standard,standard,North America West,Johnland,FR,,49.403584,86.640481,39,8018,2010-11-07,true
+40,ST-0040,RetailX Monicaberg Outlet,outlet,North America Central,Monicaberg,DE,67418,-31.203349,-138.192638,,12750,2010-04-12,true
+41,ST-0041,RetailX Lake Josefort Standard,standard,North America East,Lake Josefort,US,73333,,-154.664926,,41479,2022-05-19,true
+42,ST-0042,RetailX Marshport Standard,standard,Central Europe,Marshport,US,96545,-18.236658,-58.639798,42,57843,2019-12-13,true
+43,ST-0043,RetailX New Benjamin Popup,popup,North America West,New Benjamin,US,11642,56.773628,36.499284,43,8418,2015-04-20,false
+44,ST-0044,RetailX North Paul Outlet,outlet,APAC,North Paul,US,99592,,42.623942,44,70201,2021-11-11,true
+45,ST-0045,RetailX Tylerside Standard,standard,APAC,Tylerside,CA,84711,55.156516,-139.368212,45,47840,2013-08-10,true
+46,ST-0046,RetailX Lake Wandamouth Standard,standard,North America Central,Lake Wandamouth,AU,73679,-31.160776,27.943843,46,,2022-08-02,true
+47,ST-0047,RetailX Lake Dustinbury Standard,standard,ANZ,Lake Dustinbury,US,87094,-38.345032,-151.188541,47,20306,2015-09-29,true
+48,ST-0048,RetailX Kingbury Fulfillment Center,fulfillment_center,North America Central,Kingbury,US,94937,-31.417798,-126.242953,48,12783,2022-10-28,true
+49,ST-0049,RetailX Carlsontown Standard,standard,North America East,Carlsontown,US,42304,-36.604457,8.474886,,51020,2024-02-01,true
+50,ST-0050,RetailX Angelastad Flagship,flagship,Central Europe,Angelastad,US,65117,50.596248,158.479817,50,80759,2011-11-22,true

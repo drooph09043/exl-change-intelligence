@@ -1,0 +1,137 @@
+{
+  "contracts": [
+    {
+      "id": "contract_customer_v1",
+      "name": "Customer Core Data Contract v1",
+      "owner": "data-governance@retailx.com",
+      "criticality": "tier_1",
+      "consumers": [
+        "api_customer",
+        "model_customer_churn",
+        "dash_customer_analytics",
+        "pipe_customer_360"
+      ],
+      "guarantees": [
+        "customers.customer_id is a stable, never-reused surrogate key",
+        "customers.email is unique and non-null for active customers",
+        "customers.age is non-null and expressed in whole years",
+        "customers.loyalty_tier is one of bronze, silver, gold, platinum",
+        "Breaking changes require 30 days notice to all registered consumers"
+      ],
+      "depends_on": [
+        "customers.customer_id",
+        "customers.email",
+        "customers.age",
+        "customers.loyalty_tier",
+        "customers.lifetime_value"
+      ],
+      "sla": "99.9% freshness within 1h; schema stability guaranteed for 30 days"
+    },
+    {
+      "id": "contract_order_events_v2",
+      "name": "Order Events Data Contract v2",
+      "owner": "data-governance@retailx.com",
+      "criticality": "tier_1",
+      "consumers": [
+        "api_orders",
+        "model_fraud_detection",
+        "dash_sales",
+        "pipe_daily_sales_agg"
+      ],
+      "guarantees": [
+        "orders.order_id is immutable once emitted",
+        "orders.total_amount equals subtotal minus discount plus tax and shipping",
+        "orders.order_status transitions are append-only and auditable",
+        "orders.currency_code is a valid ISO 4217 code"
+      ],
+      "depends_on": [
+        "orders.order_id",
+        "orders.customer_id",
+        "orders.order_status",
+        "orders.total_amount",
+        "orders.currency_code",
+        "orders.order_date"
+      ],
+      "sla": "99.95% freshness within 15m; event ordering guaranteed per customer"
+    },
+    {
+      "id": "contract_payment_settlement_v1",
+      "name": "Payment Settlement Data Contract v1",
+      "owner": "finance-governance@retailx.com",
+      "criticality": "tier_1",
+      "consumers": [
+        "api_payment",
+        "model_fraud_detection",
+        "dash_finance",
+        "pipe_payment_reconciliation"
+      ],
+      "guarantees": [
+        "payments.payment_id is globally unique across processors",
+        "payments.amount is non-negative and denominated in payments.currency_code",
+        "payments.refunded_amount never exceeds payments.amount",
+        "payments.card_last_four is tokenised and PCI-compliant at rest"
+      ],
+      "depends_on": [
+        "payments.payment_id",
+        "payments.order_id",
+        "payments.amount",
+        "payments.currency_code",
+        "payments.payment_status",
+        "payments.refunded_amount",
+        "payments.is_fraud_flagged"
+      ],
+      "sla": "99.99% freshness within 5m; regulatory retention of 7 years"
+    },
+    {
+      "id": "contract_inventory_position_v1",
+      "name": "Inventory Position Data Contract v1",
+      "owner": "supply-chain-governance@retailx.com",
+      "criticality": "tier_2",
+      "consumers": [
+        "api_inventory",
+        "model_demand_forecast",
+        "dash_inventory",
+        "pipe_inventory_snapshot"
+      ],
+      "guarantees": [
+        "inventory.quantity_available equals quantity_on_hand minus quantity_reserved",
+        "inventory.stock_status is derived consistently from the reorder point",
+        "Every inventory row references a product that exists in products"
+      ],
+      "depends_on": [
+        "inventory.inventory_id",
+        "inventory.product_id",
+        "inventory.quantity_on_hand",
+        "inventory.quantity_reserved",
+        "inventory.quantity_available",
+        "inventory.reorder_point",
+        "inventory.stock_status"
+      ],
+      "sla": "99.5% freshness within 1h"
+    },
+    {
+      "id": "contract_customer_demographics_v1",
+      "name": "Customer Demographics Data Contract v1",
+      "owner": "privacy-office@retailx.com",
+      "criticality": "tier_1",
+      "consumers": [
+        "model_customer_churn",
+        "pipe_marketing_attribution",
+        "dash_customer_analytics"
+      ],
+      "guarantees": [
+        "customers.age is derived from a verified date of birth and refreshed nightly",
+        "customers.gender is optional and never used as a model feature without review",
+        "Demographic attributes are subject to GDPR erasure within 30 days of request",
+        "Any change to the demographic representation requires Privacy Office sign-off"
+      ],
+      "depends_on": [
+        "customers.age",
+        "customers.gender",
+        "customers.country_code",
+        "customers.marketing_opt_in"
+      ],
+      "sla": "Nightly refresh; GDPR erasure honoured within 30 days"
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+product_id,sku,product_name,category,subcategory,brand,supplier_id,unit_price,unit_cost,weight_kg,is_active,launch_date,discontinued_date,rating_avg,created_at
+1,SKU-HOM-00001,Traveller Speaker Series 2,Home & Garden,Furniture,Cadence,73,625.08,305.98,12.601,true,2020-11-11,,4.00,2020-08-24T04:40:19
+2,SKU-HOM-00002,Premium Sneakers MkII,Home & Garden,Outdoor,,90,422.08,177.91,24.008,true,2019-03-24,,,2019-01-07T07:04:29
+3,SKU-HEA-00003,Classic Keyboard Series 5,Health,Medical Devices,Aurora,71,872.51,530.22,14.726,true,2024-10-22,,4.60,2024-09-28T15:14:40
+4,SKU-APP-00004,Premium Keyboard MkII,Apparel,Footwear,Aurora,82,825.06,530.51,20.670,true,2024-07-02,,3.25,2024-05-27T00:50:06
+5,SKU-SPO-00005,Premium Speaker MkII,Sports,Team Sports,Halcyon,11,1488.17,672.21,13.488,true,2019-02-17,,3.60,2019-02-06T22:53:43
+6,SKU-APP-00006,Essential Sneakers Series 5,Apparel,Accessories,Kestrel,11,972.43,332.86,4.185,false,2025-10-13,2026-08-01,4.50,2025-08-21T12:36:35
+7,SKU-HEA-00007,Heritage Backpack Series 5,Health,Medical Devices,Northwind,,1364.92,477.59,18.554,true,2022-03-29,,3.33,2022-02-09T10:11:06
+8,SKU-BEA-00008,Everyday Serum Series 5,Beauty,Fragrance,Bluepeak,7,137.49,82.81,23.013,true,2020-09-06,,3.73,2020-07-30T08:57:51
+9,SKU-TOY-00009,Ultra Headphones Series 5,Toys,Building Sets,Marlow,9,938.77,319.84,22.466,true,2023-08-08,,3.75,2023-06-03T01:29:46
+10,SKU-APP-00010,Everyday Chair Series 2,Apparel,Footwear,Lumen,49,1252.34,461.49,5.296,true,2024-12-07,,3.60,2024-10-27T00:33:39
+11,SKU-APP-00011,Signature Notebook Series 2,Apparel,Womenswear,Northwind,54,236.35,81.68,3.698,true,2025-12-10,,,2025-09-27T03:11:43
+12,SKU-TOY-00012,Everyday Cookware Set MkIII,Toys,Plush,Northwind,101,1440.40,602.38,18.937,true,2019-06-17,,,2019-03-21T09:48:18
+13,SKU-SPO-00013,Lite Serum MkIII,Sports,Cycling,Marlow,118,443.98,308.17,6.363,true,2019-04-06,,4.33,2019-02-18T09:01:45
+14,SKU-APP-00014,Max Backpack MkIII,Apparel,Accessories,Halcyon,110,1046.92,546.81,5.770,false,2022-02-02,,3.92,2021-11-27T01:47:14
+15,SKU-BEA-00015,Premium Sneakers Series 5,Beauty,Fragrance,Ironwood,101,295.32,155.10,1.401,true,2020-05-15,,,2020-04-19T20:16:48
+16,SKU-BEA-00016,Max Backpack MkI,Beauty,Skincare,,79,947.52,376.35,13.932,false,2023-07-17,,3.83,2023-07-04T09:11:40
+17,SKU-SPO-00017,Everyday Blender MkI,Sports,,,,147.38,102.38,21.813,true,2025-03-13,,,2025-03-04T23:36:42
+18,SKU-APP-00018,Max Sneakers Series 2,Apparel,Accessories,,88,787.66,256.07,10.333,true,2022-09-29,,,2022-08-19T13:40:22
+19,SKU-SPO-00019,Compact Yoga Mat MkII,Sports,Fitness,Ironwood,4,118.91,66.04,21.195,true,2024-11-24,,4.60,2024-11-03T04:22:03
+20,SKU-TOY-00020,Premium Kettle MkIII,Toys,Games,,110,1411.75,785.78,3.685,true,2019-10-29,,4.13,2019-09-08T08:46:17
+21,SKU-TOY-00021,Lite Backpack Series 5,Toys,,Aurora,55,69.01,31.96,0.552,true,2022-10-14,,3.43,2022-08-13T08:08:56
+22,SKU-ELE-00022,Essential Desk Lamp Series 2,Electronics,,RetailX Essentials,23,1311.99,448.18,7.150,true,2023-01-19,,,2022-12-31T23:00:26
+23,SKU-SPO-00023,Everyday Blender Series 5,Sports,Outdoor Recreation,Kestrel,6,765.55,299.71,8.547,true,2024-06-11,,3.75,2024-03-24T00:32:50
+24,SKU-ELE-00024,Essential Backpack MkII,Electronics,Smart Home,Bluepeak,16,1170.68,531.02,18.693,true,2026-06-25,,4.00,2026-04-11T19:01:50
+25,SKU-HEA-00025,Traveller Jacket MkI,Health,Supplements,Ironwood,75,909.89,308.00,11.310,true,2025-05-01,,4.50,2025-03-17T13:35:45
+26,SKU-TOY-00026,Studio Notebook MkII,Toys,Educational,Bluepeak,82,1304.15,751.32,,true,2026-03-13,,4.00,2026-01-06T20:44:09
+27,SKU-BEA-00027,Pro Sneakers MkII,Beauty,Skincare,Lumen,19,444.84,276.33,12.065,false,2025-05-21,,4.22,2025-04-19T17:37:27
+28,SKU-ELE-00028,Heritage Jacket MkII,Electronics,Audio,RetailX Essentials,78,1484.09,748.72,18.781,true,2020-04-27,,4.38,2020-04-16T00:37:41
+29,SKU-SPO-00029,Everyday Duvet MkIII,Sports,Cycling,Vertex,98,986.94,531.76,18.960,true,2022-03-12,,4.78,2022-01-11T19:42:40
+30,SKU-TOY-00030,Studio Monitor Series 2,Toys,Building Sets,Halcyon,99,1175.70,551.52,14.822,true,2023-07-25,,4.00,2023-06-20T23:27:23
+31,SKU-SPO-00031,Max Keyboard MkIII,Sports,,Northwind,107,1126.13,471.06,,true,2021-12-29,,3.00,2021-10-07T12:41:11
+32,SKU-HEA-00032,Max Water Bottle Series 5,Health,Supplements,Aurora,105,14.72,9.60,23.069,true,2023-05-20,,4.00,2023-05-05T19:44:53
+33,SKU-ELE-00033,Heritage Duvet MkII,Electronics,Audio,Marlow,75,565.53,193.30,,true,2019-11-25,,,2019-10-07T22:01:20
+34,SKU-TOY-00034,Essential Jacket MkI,Toys,Building Sets,Ironwood,93,1095.58,444.81,24.171,true,2019-03-10,,,2018-12-16T13:45:04
+35,SKU-HOM-00035,Everyday Kettle MkIII,Home & Garden,Bedding,Marlow,34,34.07,21.52,5.508,true,2024-07-08,,,2024-05-12T22:15:49
+36,SKU-BEA-00036,Heritage Chair MkI,Beauty,Skincare,Lumen,116,1405.24,972.57,19.001,true,2020-12-02,,4.14,2020-10-04T20:02:31
+37,SKU-APP-00037,Studio Cookware Set Series 2,Apparel,Menswear,Lumen,115,572.46,232.08,8.344,true,2024-10-03,,4.29,2024-07-28T05:57:02
+38,SKU-GRO-00038,Compact Notebook MkI,Grocery,Beverages,Lumen,107,1296.65,578.31,13.198,true,2023-06-09,,,2023-05-20T08:18:08
+39,SKU-APP-00039,Signature Kettle Series 2,Apparel,,,106,1357.13,826.49,17.610,true,2024-10-03,,,2024-09-24T18:07:15
+40,SKU-GRO-00040,Lite Duvet MkII,Grocery,Frozen,Marlow,15,261.39,139.32,5.003,true,2024-07-05,,4.00,2024-05-02T15:29:07
+41,SKU-SPO-00041,Core Chair Series 2,Sports,Team Sports,Aurora,90,346.98,212.56,24.112,true,,,4.13,2025-09-06T19:09:16
+42,SKU-HEA-00042,Premium Jacket MkII,Health,Personal Care,Bluepeak,21,779.30,494.86,11.044,true,2019-03-05,,3.71,2018-12-18T18:46:15
+43,SKU-SPO-00043,Signature Jacket MkI,Sports,Team Sports,,73,810.37,400.65,12.815,true,2021-12-21,,4.17,2021-12-04T04:57:51
+44,SKU-ELE-00044,Everyday Backpack MkIII,Electronics,Wearables,Cadence,30,1159.22,492.32,15.207,true,2025-10-30,,3.73,2025-10-20T18:14:07
+45,SKU-GRO-00045,Compact Cookware Set Series 2,Grocery,Snacks,Marlow,104,973.66,424.81,1.051,true,2025-11-02,,,2025-08-04T20:56:29
+46,SKU-HEA-00046,Traveller Trainers MkIII,Health,Supplements,Aurora,9,356.50,189.69,18.600,true,2024-05-10,,,2024-04-09T23:02:44
+47,SKU-HEA-00047,Ultra Keyboard Series 5,Health,Medical Devices,RetailX Essentials,,740.75,393.63,8.945,true,2025-06-11,,,2025-05-15T19:17:08
+48,SKU-ELE-00048,Essential Speaker Series 2,Electronics,Computing,Northwind,22,1024.41,644.35,15.192,true,2022-01-08,,,2021-11-15T09:47:42
+49,SKU-SPO-00049,Everyday Yoga Mat MkII,Sports,Team Sports,RetailX Essentials,35,380.29,260.27,23.257,true,2025-08-28,,,2025-06-03T13:17:24
+50,SKU-BEA-00050,Everyday Chair MkIII,Beauty,Haircare,Ironwood,44,820.99,551.38,27.123,true,2020-02-27,,3.83,2020-02-09T12:03:45
+51,SKU-HOM-00051,Premium Chair Series 2,Home & Garden,Lighting,Northwind,63,336.14,198.63,26.777,true,2025-10-26,,4.17,2025-09-20T05:37:57
+52,SKU-SPO-00052,Premium Keyboard Series 5,Sports,Team Sports,Aurora,77,1134.44,705.05,1.361,true,2021-12-07,,,2021-09-10T01:18:39
+53,SKU-SPO-00053,Ultra Speaker MkII,Sports,Team Sports,RetailX Essentials,80,1190.41,420.81,22.900,true,2023-06-04,,4.38,2023-03-30T20:05:07
+54,SKU-HEA-00054,Core Sneakers MkIII,Health,Medical Devices,,5,150.47,95.02,5.006,false,2022-07-23,2026-05-14,3.89,2022-06-11T18:33:01
+55,SKU-TOY-00055,Compact Cookware Set MkII,Toys,Building Sets,Marlow,110,1044.94,547.86,11.291,true,2025-10-14,,3.90,2025-08-06T23:45:19
+56,SKU-HOM-00056,Essential Trainers Series 5,Home & Garden,,Kestrel,18,837.76,566.33,9.494,false,2023-09-01,2025-10-24,,2023-06-11T05:33:40
+57,SKU-SPO-00057,Compact Jacket Series 5,Sports,,Cadence,11,1339.40,574.60,12.016,true,2025-08-06,,,2025-06-19T01:39:28
+58,SKU-SPO-00058,Pro Desk Lamp MkI,Sports,Fitness,Bluepeak,1,1323.44,445.60,13.481,true,2023-03-06,,,2023-01-28T21:21:05
+59,SKU-BEA-00059,Essential Monitor MkII,Beauty,Cosmetics,RetailX Essentials,29,834.98,326.48,25.173,true,2022-05-27,,3.90,2022-03-02T10:03:11
+60,SKU-HEA-00060,Compact Blender MkI,Health,Personal Care,Vertex,104,965.86,365.48,20.650,false,2023-02-09,,3.90,2023-01-11T10:34:17
+61,SKU-BEA-00061,Core Headphones MkI,Beauty,Haircare,Solace,21,304.06,114.30,15.499,true,2019-01-30,,4.33,2019-01-15T10:16:06
+62,SKU-SPO-00062,Heritage Speaker MkIII,Sports,Cycling,Bluepeak,35,1150.80,549.62,10.641,true,2026-06-17,,3.38,2026-04-26T06:31:16
+63,SKU-ELE-00063,Essential Backpack Series 5,Electronics,Wearables,RetailX Essentials,16,139.80,89.26,4.957,true,2024-02-01,,4.44,2023-12-25T20:16:38
+64,SKU-HEA-00064,Everyday Jacket MkII,Health,Supplements,Cadence,28,666.68,399.81,24.690,true,2025-05-01,,3.80,2025-04-20T12:08:14
+65,SKU-APP-00065,Signature Cookware Set MkII,Apparel,Footwear,Marlow,72,986.92,541.03,,true,2021-08-25,,2.67,2021-07-27T12:09:49
+66,SKU-GRO-00066,Classic Speaker MkIII,Grocery,Frozen,Cadence,100,1087.83,544.57,20.048,true,2024-07-12,,3.88,2024-05-28T15:00:08
+67,SKU-APP-00067,Classic Speaker MkII,Apparel,Outerwear,Cadence,68,906.79,590.05,20.139,true,2019-01-12,,4.14,2018-12-27T18:05:55
+68,SKU-BEA-00068,Lite Cookware Set Series 2,Beauty,Fragrance,RetailX Essentials,71,211.57,146.19,1.103,true,2024-10-26,,,2024-10-06T19:05:43
+69,SKU-ELE-00069,Ultra Blender MkIII,Electronics,Wearables,Bluepeak,82,735.48,467.91,25.884,true,2024-03-22,,4.00,2024-01-02T08:02:22
+70,SKU-ELE-00070,Premium Trainers MkI,Electronics,Mobile,Vertex,112,1466.12,604.33,25.164,true,2019-12-02,,4.43,2019-09-12T12:19:21
+71,SKU-APP-00071,Pro Monitor MkIII,Apparel,Womenswear,RetailX Essentials,8,965.51,372.01,5.537,true,2025-07-31,,,2025-07-12T12:58:33
+72,SKU-ELE-00072,Everyday Desk Lamp MkI,Electronics,Smart Home,Aurora,119,128.47,75.51,12.917,true,2025-10-29,,,2025-10-15T00:56:34
+73,SKU-HEA-00073,Everyday Jacket MkI,Health,Supplements,RetailX Essentials,,84.92,47.24,9.635,false,2020-01-01,2022-06-22,,2019-11-03T20:11:43
+74,SKU-HEA-00074,Pro Chair MkI,Health,,Ironwood,86,300.73,169.31,21.757,true,2019-06-01,,3.71,2019-04-06T11:43:08
+75,SKU-APP-00075,Max Headphones Series 5,Apparel,Footwear,Vertex,37,268.14,95.22,0.528,true,2025-04-06,,5.00,2025-03-12T11:43:29
+76,SKU-BEA-00076,Core Cookware Set MkII,Beauty,Fragrance,Cadence,3,1490.88,680.59,6.447,true,2019-09-28,,3.83,2019-09-20T16:11:10
+77,SKU-HEA-00077,Max Headphones MkIII,Health,Personal Care,,100,289.98,198.55,3.987,true,2025-01-19,,,2024-12-26T16:16:52
+78,SKU-HEA-00078,Traveller Backpack Series 2,Health,,Aurora,111,636.15,293.33,11.575,true,2021-08-03,,4.30,2021-07-05T02:11:20
+79,SKU-HOM-00079,Classic Yoga Mat MkIII,Home & Garden,Bedding,Northwind,79,798.38,549.76,25.347,true,2022-08-01,,,2022-05-05T00:37:27
+80,SKU-HEA-00080,Ultra Notebook Series 2,Health,Medical Devices,Lumen,108,679.50,329.56,23.438,false,2025-12-26,2026-08-01,3.40,2025-10-04T11:19:43
+81,SKU-GRO-00081,Pro Sneakers Series 2,Grocery,Pantry,Aurora,55,170.17,91.28,15.265,true,2024-10-07,,,2024-08-08T03:50:07
+82,SKU-APP-00082,Pro Keyboard MkI,Apparel,Footwear,Aurora,60,673.95,254.62,9.333,true,2020-03-19,,,2020-01-12T20:55:33
+83,SKU-ELE-00083,Classic Headphones Series 5,Electronics,Mobile,Bluepeak,68,544.51,286.96,12.539,true,2022-05-14,,2.70,2022-04-22T16:50:38
+84,SKU-TOY-00084,Essential Jacket Series 2,Toys,Educational,,114,49.34,18.11,23.058,true,2021-03-25,,3.40,2021-02-20T01:54:05
+85,SKU-APP-00085,Essential Duvet MkI,Apparel,Menswear,Bluepeak,4,788.77,507.97,22.273,false,2024-04-29,2024-12-22,,2024-03-18T09:19:41
+86,SKU-ELE-00086,Lite Chair MkI,Electronics,Smart Home,Cadence,110,1000.80,368.79,19.515,true,2019-03-22,,4.80,2019-02-12T04:11:53
+87,SKU-ELE-00087,Max Monitor Series 2,Electronics,Audio,Marlow,82,478.09,185.07,1.870,true,2025-10-29,,,2025-09-13T00:27:31
+88,SKU-HEA-00088,Pro Monitor MkIII,Health,Medical Devices,,74,184.69,88.97,6.571,false,2022-04-13,2024-10-01,,2022-03-24T18:35:44
+89,SKU-HOM-00089,Compact Sneakers Series 5,Home & Garden,Outdoor,Northwind,106,278.42,169.11,4.666,true,,,4.00,2024-01-23T23:27:48
+90,SKU-TOY-00090,Max Jacket MkI,Toys,Games,Halcyon,13,44.29,22.24,25.259,true,2025-01-23,,4.13,2024-11-24T22:00:02
+91,SKU-APP-00091,Heritage Headphones Series 5,Apparel,Accessories,Cadence,119,858.91,474.29,0.903,true,2025-07-22,,4.11,2025-06-30T20:57:36
+92,SKU-APP-00092,Studio Yoga Mat Series 5,Apparel,,,48,1391.54,930.52,0.372,true,2020-07-20,,,2020-05-28T04:59:48
+93,SKU-HOM-00093,Essential Kettle MkIII,Home & Garden,Kitchen,Aurora,86,392.69,132.85,4.461,true,2024-04-22,,3.60,2024-03-22T17:07:19
+94,SKU-HEA-00094,Signature Monitor MkI,Health,Medical Devices,Cadence,92,408.99,157.26,25.337,true,2025-04-11,,4.33,2025-02-12T02:56:03
+95,SKU-APP-00095,Studio Yoga Mat MkIII,Apparel,Outerwear,Bluepeak,120,173.06,84.21,22.350,true,2025-03-10,,3.40,2025-01-25T03:51:30
+96,SKU-TOY-00096,Core Serum Series 5,Toys,Building Sets,Kestrel,40,1326.84,903.84,12.458,true,2022-03-05,,4.00,2021-12-18T14:56:49
+97,SKU-HOM-00097,Studio Chair MkII,Home & Garden,Kitchen,Cadence,100,581.58,222.34,14.993,true,2025-07-03,,,2025-05-04T13:58:47
+98,SKU-BEA-00098,Traveller Kettle MkI,Beauty,Cosmetics,Lumen,15,210.36,88.52,21.199,true,2024-11-29,,,2024-09-28T23:11:50
+99,SKU-BEA-00099,Ultra Jacket MkII,Beauty,Haircare,Kestrel,66,1496.88,988.69,9.342,true,2020-03-18,,,2020-01-18T23:59:05
+100,SKU-ELE-00100,Ultra Backpack MkII,Electronics,,Kestrel,,543.31,376.46,11.288,true,2024-07-22,,,2024-07-02T08:23:01
+101,SKU-APP-00101,Lite Chair MkI,Apparel,Outerwear,RetailX Essentials,,1344.48,918.55,23.342,true,2024-10-13,,4.14,2024-07-29T03:07:45
+102,SKU-HOM-00102,Essential Water Bottle MkIII,Home & Garden,Kitchen,Cadence,80,666.61,320.84,7.009,true,2020-03-04,,,2019-12-08T17:16:30
+103,SKU-TOY-00103,Premium Sneakers Series 5,Toys,Educational,Cadence,8,470.55,243.56,21.880,true,2020-01-05,,4.42,2019-11-18T22:12:19
+104,SKU-SPO-00104,Studio Chair Series 2,Sports,Outdoor Recreation,Bluepeak,91,1333.39,449.89,2.845,false,2024-04-27,2024-12-29,4.60,2024-03-21T02:18:01
+105,SKU-GRO-00105,Studio Serum MkII,Grocery,Pantry,Solace,88,571.19,184.49,22.005,true,2026-05-11,,3.43,2026-04-16T13:07:28
+106,SKU-TOY-00106,Max Cookware Set Series 2,Toys,Educational,Bluepeak,4,79.69,50.03,21.921,true,2019-02-28,,,2019-01-11T08:34:40
+107,SKU-GRO-00107,Lite Water Bottle Series 2,Grocery,Beverages,Halcyon,54,292.27,151.25,8.133,true,2023-10-08,,4.40,2023-08-14T14:36:12
+108,SKU-APP-00108,Premium Jacket MkII,Apparel,Footwear,Ironwood,113,906.85,412.89,18.403,true,2019-02-07,,,2019-01-10T17:12:04
+109,SKU-GRO-00109,Max Keyboard MkIII,Grocery,Snacks,Marlow,8,921.23,435.00,25.329,false,2020-12-25,,3.91,2020-12-06T10:26:15
+110,SKU-ELE-00110,Traveller Cookware Set Series 2,Electronics,Wearables,,120,776.30,368.35,12.519,true,2025-04-07,,3.57,2025-03-08T02:57:42
+111,SKU-TOY-00111,Pro Monitor MkIII,Toys,Games,Bluepeak,94,959.06,465.82,21.084,true,2020-03-30,,4.00,2020-01-15T14:51:11
+112,SKU-ELE-00112,Signature Chair MkII,Electronics,Mobile,Kestrel,97,1459.71,828.97,,true,2021-12-20,,4.20,2021-11-26T19:30:25
+113,SKU-GRO-00113,Premium Desk Lamp MkII,Grocery,Frozen,RetailX Essentials,37,385.16,221.31,17.233,true,2024-03-28,,3.71,2024-02-24T21:12:27
+114,SKU-HEA-00114,Signature Jacket Series 2,Health,Medical Devices,Lumen,72,1100.76,774.38,19.198,true,2023-06-19,,4.00,2023-05-05T00:30:51
+115,SKU-APP-00115,Compact Speaker MkII,Apparel,Footwear,Cadence,30,1072.04,616.96,15.292,true,2019-10-03,,4.22,2019-08-25T22:28:54
+116,SKU-HOM-00116,Studio Kettle Series 2,Home & Garden,Furniture,Marlow,116,499.54,204.56,11.928,true,2019-05-27,,3.40,2019-02-27T20:13:10
+117,SKU-HOM-00117,Ultra Kettle Series 2,Home & Garden,Bedding,Lumen,101,1374.68,952.10,0.485,false,2023-10-18,2026-08-01,3.14,2023-09-14T04:31:06
+118,SKU-SPO-00118,Traveller Duvet Series 5,Sports,Fitness,Vertex,98,224.73,111.92,1.753,true,2026-05-31,,4.20,2026-04-04T01:21:01
+119,SKU-SPO-00119,Studio Water Bottle MkIII,Sports,Cycling,Vertex,107,1256.24,453.25,6.377,true,2020-07-17,,3.71,2020-06-28T02:13:11
+120,SKU-HEA-00120,Essential Jacket Series 5,Health,Supplements,Vertex,66,360.96,227.04,19.942,true,2020-04-06,,4.18,2020-01-26T22:54:17
+121,SKU-BEA-00121,Heritage Duvet Series 2,Beauty,Skincare,Northwind,81,71.89,26.28,24.306,true,2020-12-20,,,2020-10-07T09:56:55
+122,SKU-HEA-00122,Studio Notebook MkIII,Health,Supplements,Halcyon,76,21.73,7.66,1.374,true,2023-03-07,,3.67,2023-02-20T15:26:08
+123,SKU-HEA-00123,Classic Blender MkI,Health,Medical Devices,Solace,1,963.42,381.51,22.845,true,2025-08-08,,,2025-07-19T22:43:50
+124,SKU-SPO-00124,Essential Serum MkI,Sports,,Halcyon,48,883.96,433.67,2.469,true,2019-03-22,,4.67,2019-01-18T09:48:11
+125,SKU-APP-00125,Lite Monitor MkI,Apparel,Womenswear,Northwind,72,1479.25,474.25,12.066,false,2022-08-19,2026-05-27,4.00,2022-05-28T14:12:40
+126,SKU-BEA-00126,Pro Chair Series 2,Beauty,Haircare,Marlow,73,569.61,343.47,14.839,true,2023-07-18,,,2023-07-09T04:46:40
+127,SKU-HEA-00127,Essential Headphones Series 5,Health,Supplements,Northwind,17,548.94,255.09,19.658,true,2021-01-09,,,2020-10-21T07:27:12
+128,SKU-SPO-00128,Everyday Kettle Series 2,Sports,Cycling,Marlow,16,572.92,251.00,12.821,false,2019-01-24,,,2018-11-04T10:34:55
+129,SKU-APP-00129,Everyday Serum MkI,Apparel,Womenswear,Cadence,18,734.48,345.35,4.998,false,2019-11-02,2023-12-09,4.63,2019-08-04T03:55:24
+130,SKU-HOM-00130,Max Chair MkIII,Home & Garden,Outdoor,Bluepeak,107,504.39,277.01,12.212,true,2021-12-18,,,2021-11-24T20:10:07
+131,SKU-HOM-00131,Signature Water Bottle MkII,Home & Garden,Lighting,,53,216.45,140.56,1.527,true,2019-01-01,,,2018-12-18T21:41:35
+132,SKU-HOM-00132,Traveller Speaker MkIII,Home & Garden,Furniture,Aurora,84,420.99,276.67,,true,,,3.71,2023-10-06T19:52:52
+133,SKU-HOM-00133,Heritage Kettle MkI,Home & Garden,Bedding,Marlow,97,1076.31,445.27,,false,2023-09-16,2026-08-01,4.40,2023-07-23T23:46:22
+134,SKU-APP-00134,Essential Kettle MkI,Apparel,Footwear,Lumen,111,1461.24,815.52,1.538,true,2020-03-23,,4.60,2020-02-04T17:13:50
+135,SKU-HOM-00135,Premium Keyboard Series 5,Home & Garden,Kitchen,Marlow,90,695.78,442.38,22.710,false,2019-03-02,2022-03-16,,2019-01-21T00:12:06
+136,SKU-HOM-00136,Lite Sneakers Series 2,Home & Garden,Lighting,Aurora,102,704.67,388.48,25.923,true,2023-08-16,,4.17,2023-07-04T06:48:26
+137,SKU-HEA-00137,Ultra Chair Series 5,Health,Personal Care,Halcyon,60,1216.54,428.47,6.013,false,2019-10-17,2021-12-25,,2019-10-04T18:24:11
+138,SKU-SPO-00138,Classic Duvet Series 2,Sports,Cycling,Marlow,92,509.06,345.24,,true,2019-09-05,,,2019-06-20T08:08:49
+139,SKU-GRO-00139,Essential Notebook Series 2,Grocery,,,43,757.04,403.81,12.502,true,,,,2020-12-08T21:50:22
+140,SKU-HEA-00140,Pro Jacket MkI,Health,,Marlow,116,1057.80,500.87,3.045,true,2022-10-06,,,2022-08-09T18:11:40
+141,SKU-HEA-00141,Lite Keyboard Series 2,Health,Personal Care,Halcyon,,1096.54,635.77,8.293,false,2021-08-14,2022-05-31,3.86,2021-07-25T07:09:14
+142,SKU-HEA-00142,Max Serum MkI,Health,Supplements,Northwind,86,1030.98,401.15,12.285,true,2023-07-22,,3.60,2023-06-15T12:31:36
+143,SKU-SPO-00143,Ultra Sneakers MkIII,Sports,Team Sports,RetailX Essentials,117,1307.65,448.79,27.067,true,2023-09-07,,4.14,2023-08-24T21:07:34
+144,SKU-GRO-00144,Heritage Blender MkII,Grocery,Snacks,Marlow,,52.78,22.71,20.821,true,,,3.86,2025-07-04T17:24:49
+145,SKU-SPO-00145,Lite Headphones MkII,Sports,Cycling,Cadence,36,1000.64,643.81,26.258,true,2023-05-28,,3.33,2023-04-23T12:55:46
+146,SKU-BEA-00146,Traveller Jacket Series 5,Beauty,Fragrance,Lumen,88,101.22,53.82,4.145,false,2020-01-20,,4.18,2019-11-30T01:35:42
+147,SKU-SPO-00147,Essential Chair MkI,Sports,Fitness,Solace,62,93.62,65.15,21.803,false,2025-06-23,2025-11-29,3.00,2025-04-26T03:12:13
+148,SKU-BEA-00148,Traveller Cookware Set MkII,Beauty,,Solace,49,753.42,445.12,23.710,true,2021-06-11,,,2021-04-28T12:49:53
+149,SKU-SPO-00149,Essential Jacket MkIII,Sports,Cycling,Marlow,75,245.05,111.67,5.270,true,2024-07-13,,3.82,2024-06-03T19:16:00
+150,SKU-HOM-00150,Ultra Yoga Mat MkI,Home & Garden,Furniture,Marlow,53,464.72,303.83,6.841,true,2019-05-11,,4.00,2019-03-11T22:18:39
+151,SKU-HOM-00151,Ultra Chair Series 5,Home & Garden,Kitchen,Cadence,12,137.04,64.83,20.648,true,2020-07-11,,,2020-05-22T07:22:41
+152,SKU-TOY-00152,Heritage Cookware Set MkIII,Toys,Educational,Aurora,60,74.35,51.44,19.473,true,2026-07-11,,3.67,2026-07-02T18:50:58
+153,SKU-HOM-00153,Essential Jacket MkI,Home & Garden,Outdoor,Cadence,22,176.11,111.37,25.398,true,2021-07-13,,4.20,2021-06-12T17:07:02
+154,SKU-APP-00154,Pro Chair MkIII,Apparel,Outerwear,Marlow,76,1084.84,637.56,15.953,false,2023-11-12,2024-10-26,,2023-09-01T08:06:24
+155,SKU-HEA-00155,Heritage Chair Series 5,Health,Personal Care,Aurora,49,255.21,150.42,4.370,false,2024-10-17,2025-05-28,4.00,2024-08-27T15:23:44
+156,SKU-HEA-00156,Core Monitor MkII,Health,Medical Devices,Vertex,79,417.50,290.16,3.613,false,2019-08-07,,4.60,2019-07-13T17:52:44
+157,SKU-BEA-00157,Premium Duvet MkIII,Beauty,Haircare,RetailX Essentials,2,93.38,33.11,20.613,true,2022-02-15,,4.33,2021-12-02T20:00:21
+158,SKU-ELE-00158,Ultra Desk Lamp MkI,Electronics,Computing,RetailX Essentials,116,1467.14,627.94,3.701,true,2020-09-03,,4.38,2020-07-01T05:52:03
+159,SKU-APP-00159,Heritage Trainers MkIII,Apparel,Menswear,Cadence,69,613.29,290.94,21.513,true,2019-08-24,,3.00,2019-07-18T07:58:53
+160,SKU-ELE-00160,Max Jacket Series 5,Electronics,Wearables,Marlow,101,138.94,81.45,6.980,true,2019-10-31,,4.25,2019-08-07T22:30:43
+161,SKU-GRO-00161,Classic Cookware Set Series 2,Grocery,Frozen,Bluepeak,54,590.47,223.67,25.412,true,2021-04-11,,3.67,2021-04-02T05:45:22
+162,SKU-HEA-00162,Ultra Cookware Set MkI,Health,,Kestrel,101,1315.26,441.66,18.386,true,2023-06-02,,,2023-03-21T09:39:55
+163,SKU-HEA-00163,Compact Water Bottle MkII,Health,,Vertex,50,589.92,233.96,24.704,true,2021-02-11,,4.60,2020-12-21T23:41:22
+164,SKU-APP-00164,Signature Desk Lamp MkI,Apparel,Womenswear,Marlow,6,387.05,242.49,13.829,true,2022-11-08,,,2022-09-20T14:17:43
+165,SKU-APP-00165,Pro Blender Series 5,Apparel,Outerwear,Lumen,93,225.38,93.22,,true,2019-12-13,,,2019-10-18T14:24:01
+166,SKU-GRO-00166,Pro Backpack MkII,Grocery,,RetailX Essentials,109,1460.32,573.61,14.011,true,2019-08-24,,,2019-07-16T14:30:25
+167,SKU-ELE-00167,Traveller Serum MkIII,Electronics,Mobile,,31,557.47,279.91,15.823,true,2025-04-27,,4.40,2025-02-20T09:23:11
+168,SKU-GRO-00168,Classic Chair MkI,Grocery,Frozen,Cadence,40,1442.64,497.42,22.823,true,2022-02-22,,4.08,2022-01-09T10:31:52
+169,SKU-HOM-00169,Max Yoga Mat MkI,Home & Garden,Lighting,Kestrel,48,218.03,136.64,16.499,true,2023-04-11,,,2023-03-11T19:53:30
+170,SKU-APP-00170,Pro Jacket Series 2,Apparel,Outerwear,Kestrel,114,188.07,119.86,20.129,true,2026-06-27,,,2026-04-06T16:53:07
+171,SKU-ELE-00171,Studio Cookware Set MkII,Electronics,Smart Home,Aurora,94,333.69,207.02,2.632,false,2019-03-16,2023-02-25,3.33,2019-02-21T05:57:10
+172,SKU-GRO-00172,Compact Monitor MkI,Grocery,Beverages,Lumen,21,546.94,381.82,26.149,true,2020-12-22,,3.80,2020-10-17T14:32:33
+173,SKU-ELE-00173,Essential Water Bottle MkIII,Electronics,Smart Home,Lumen,15,1195.17,790.49,1.781,true,2021-06-30,,3.29,2021-06-06T02:58:52
+174,SKU-ELE-00174,Signature Keyboard MkI,Electronics,,Vertex,88,945.17,434.12,3.628,true,2023-12-05,,4.00,2023-10-11T12:08:59
+175,SKU-GRO-00175,Lite Blender Series 2,Grocery,Frozen,Halcyon,64,994.87,685.17,,true,2019-04-19,,4.29,2019-01-28T19:30:24
+176,SKU-ELE-00176,Signature Jacket Series 5,Electronics,Computing,Ironwood,45,569.85,259.22,10.490,true,2024-10-23,,4.38,2024-10-12T02:07:15
+177,SKU-SPO-00177,Traveller Jacket MkI,Sports,Cycling,Ironwood,107,1363.86,515.40,23.293,true,2023-12-19,,3.89,2023-10-06T02:01:53
+178,SKU-SPO-00178,Heritage Backpack Series 5,Sports,Cycling,Cadence,16,637.30,225.60,22.604,true,2019-05-23,,4.60,2019-05-09T03:55:50
+179,SKU-BEA-00179,Studio Chair MkII,Beauty,Skincare,Ironwood,108,26.14,9.64,25.849,true,2022-12-21,,,2022-10-04T15:54:28
+180,SKU-GRO-00180,Everyday Jacket Series 5,Grocery,Snacks,Aurora,38,1169.35,592.39,4.353,true,2021-12-11,,3.67,2021-11-06T18:26:17
+181,SKU-HOM-00181,Ultra Backpack Series 2,Home & Garden,Furniture,Halcyon,62,271.88,188.63,6.888,true,2023-03-25,,3.71,2023-02-02T16:18:56
+182,SKU-APP-00182,Max Chair MkIII,Apparel,Footwear,Halcyon,20,597.84,376.22,18.497,false,2021-08-25,2025-09-23,4.00,2021-07-08T15:39:30
+183,SKU-BEA-00183,Ultra Water Bottle MkI,Beauty,Haircare,Kestrel,6,604.53,206.99,7.077,true,2026-06-12,,3.29,2026-04-05T00:05:06
+184,SKU-APP-00184,Essential Serum MkI,Apparel,Menswear,Halcyon,93,555.22,270.39,27.574,false,2019-10-22,2023-11-28,4.00,2019-09-01T11:59:14
+185,SKU-SPO-00185,Everyday Headphones MkI,Sports,Outdoor Recreation,Halcyon,18,539.48,211.53,2.560,true,2019-01-03,,4.22,2018-12-05T08:10:37
+186,SKU-GRO-00186,Essential Backpack Series 5,Grocery,Beverages,,10,858.93,526.70,13.761,true,2025-12-15,,,2025-09-16T07:28:26
+187,SKU-HEA-00187,Studio Chair Series 5,Health,Medical Devices,Marlow,31,1476.72,579.32,26.210,true,2023-05-14,,4.11,2023-03-24T03:00:01
+188,SKU-GRO-00188,Ultra Jacket MkII,Grocery,Pantry,Northwind,76,946.16,443.84,23.589,true,2019-05-07,,,2019-02-14T00:48:36
+189,SKU-SPO-00189,Essential Chair Series 2,Sports,Outdoor Recreation,Kestrel,98,411.79,177.19,11.256,true,2022-03-09,,3.86,2022-03-01T18:53:34
+190,SKU-HEA-00190,Max Speaker MkI,Health,Personal Care,Lumen,90,1326.91,470.65,5.617,true,2023-04-29,,4.13,2023-04-17T14:38:44
+191,SKU-TOY-00191,Signature Cookware Set MkII,Toys,,Solace,27,849.17,475.87,10.418,true,,,3.67,2019-12-08T11:28:49
+192,SKU-HEA-00192,Premium Speaker Series 5,Health,Supplements,Marlow,72,554.80,201.34,21.388,true,2024-03-10,,3.88,2024-01-24T15:27:09
+193,SKU-TOY-00193,Compact Serum MkI,Toys,Plush,Kestrel,51,623.43,305.17,16.917,true,2022-09-15,,3.75,2022-08-01T15:56:20
+194,SKU-BEA-00194,Compact Headphones Series 5,Beauty,Haircare,Halcyon,22,1250.67,861.09,1.384,true,2025-06-26,,4.10,2025-05-15T09:04:32
+195,SKU-SPO-00195,Max Serum MkI,Sports,Cycling,Aurora,115,909.52,460.22,12.503,true,2025-06-15,,3.80,2025-04-02T02:47:13
+196,SKU-ELE-00196,Signature Duvet MkIII,Electronics,Audio,Cadence,100,1290.47,796.35,6.882,true,2022-05-19,,3.88,2022-04-17T13:32:54
+197,SKU-ELE-00197,Everyday Cookware Set MkI,Electronics,Wearables,Aurora,111,651.65,285.88,24.044,true,2020-08-30,,3.29,2020-08-16T23:00:11
+198,SKU-SPO-00198,Traveller Blender MkI,Sports,Outdoor Recreation,Bluepeak,25,289.32,158.29,9.197,true,2024-04-14,,4.60,2024-02-11T21:07:41
+199,SKU-TOY-00199,Signature Desk Lamp MkI,Toys,Building Sets,Lumen,38,337.89,179.55,11.414,true,2021-04-18,,,2021-02-17T18:15:47
+200,SKU-APP-00200,Studio Speaker MkII,Apparel,Womenswear,Kestrel,75,995.95,596.08,,true,2026-05-19,,4.17,2026-05-08T22:48:38
+201,SKU-HOM-00201,Compact Blender MkIII,Home & Garden,Kitchen,Lumen,102,971.07,678.97,26.526,false,2022-03-17,2024-01-05,4.13,2022-02-13T22:38:00
+202,SKU-HOM-00202,Pro Desk Lamp Series 5,Home & Garden,Lighting,,30,915.59,393.06,0.504,true,2021-01-12,,3.13,2020-12-15T16:45:21
+203,SKU-SPO-00203,Core Sneakers Series 2,Sports,Fitness,Bluepeak,2,326.99,216.57,11.981,true,2021-06-17,,2.60,2021-04-14T21:32:04
+204,SKU-HEA-00204,Premium Jacket MkII,Health,Personal Care,Marlow,105,1126.85,499.08,6.618,true,2019-08-21,,3.50,2019-07-18T21:57:34
+205,SKU-BEA-00205,Heritage Jacket MkII,Beauty,Haircare,Vertex,113,74.71,39.65,12.330,true,2025-07-09,,,2025-06-29T20:41:30
+206,SKU-TOY-00206,Ultra Serum Series 2,Toys,,Cadence,24,391.85,260.35,1.449,true,2020-02-21,,,2019-11-24T05:58:15
+207,SKU-SPO-00207,Everyday Speaker Series 5,Sports,Cycling,Cadence,44,807.01,547.96,21.243,true,2024-04-05,,4.71,2024-03-20T17:27:03
+208,SKU-GRO-00208,Everyday Kettle MkI,Grocery,Beverages,,59,1420.05,723.23,,true,2024-01-23,,4.14,2023-12-23T20:22:09
+209,SKU-ELE-00209,Max Monitor MkIII,Electronics,Mobile,Halcyon,77,1472.89,788.88,2.945,false,2025-11-20,2026-08-01,3.40,2025-09-15T22:11:55
+210,SKU-GRO-00210,Essential Serum MkII,Grocery,Beverages,Ironwood,3,898.67,545.22,8.135,true,2020-03-24,,3.63,2020-02-27T06:04:43
+211,SKU-HOM-00211,Core Headphones Series 5,Home & Garden,Furniture,Lumen,38,568.06,252.79,24.568,true,2025-08-18,,3.80,2025-07-17T16:53:22
+212,SKU-ELE-00212,Max Cookware Set Series 5,Electronics,Wearables,Marlow,10,750.64,415.63,24.505,true,2019-02-18,,4.25,2019-01-20T23:37:27
+213,SKU-BEA-00213,Core Speaker Series 2,Beauty,Cosmetics,Vertex,64,747.27,420.94,22.264,true,2023-06-16,,3.80,2023-05-19T02:14:14
+214,SKU-HOM-00214,Classic Cookware Set Series 5,Home & Garden,,Vertex,37,852.45,278.58,9.066,true,2023-06-24,,,2023-03-31T19:07:40
+215,SKU-TOY-00215,Signature Duvet MkII,Toys,Games,RetailX Essentials,98,888.57,393.81,,true,2025-07-10,,3.30,2025-05-04T18:23:13
+216,SKU-ELE-00216,Core Sneakers MkII,Electronics,Audio,Northwind,,505.82,213.00,23.854,true,2026-04-01,,3.40,2026-02-28T16:32:42
+217,SKU-BEA-00217,Core Notebook Series 5,Beauty,Haircare,Aurora,69,100.95,57.59,12.221,false,2020-09-13,2021-12-31,4.67,2020-08-27T10:27:07
+218,SKU-TOY-00218,Essential Notebook MkIII,Toys,Educational,Halcyon,,450.14,145.53,5.016,true,2020-03-25,,3.60,2020-01-09T21:52:14
+219,SKU-HEA-00219,Lite Sneakers Series 5,Health,Medical Devices,Vertex,85,722.77,465.75,17.114,true,2023-05-08,,,2023-03-10T12:41:04
+220,SKU-TOY-00220,Studio Blender MkI,Toys,Games,Ironwood,118,117.20,45.87,21.641,false,2019-09-19,2020-12-16,3.57,2019-06-25T14:47:28
+221,SKU-APP-00221,Premium Jacket Series 5,Apparel,Accessories,Aurora,3,672.09,431.41,24.511,true,2025-11-01,,4.33,2025-08-12T04:49:06
+222,SKU-TOY-00222,Essential Blender MkI,Toys,Games,Halcyon,,1060.11,365.00,7.601,true,2021-03-16,,,2021-02-12T04:11:41
+223,SKU-BEA-00223,Classic Backpack Series 2,Beauty,Skincare,RetailX Essentials,106,1402.36,751.24,12.240,true,2023-09-08,,,2023-06-20T01:44:15
+224,SKU-BEA-00224,Max Monitor Series 2,Beauty,Haircare,,44,1265.69,895.10,24.737,true,2024-08-16,,3.91,2024-07-13T16:11:27
+225,SKU-TOY-00225,Signature Keyboard MkII,Toys,Educational,Lumen,20,161.49,79.02,15.159,false,2020-03-21,2020-12-18,4.38,2020-02-18T18:21:17
+226,SKU-BEA-00226,Heritage Monitor Series 2,Beauty,Haircare,Northwind,81,693.86,384.40,23.123,true,2024-12-04,,3.43,2024-11-24T09:12:57
+227,SKU-HOM-00227,Heritage Duvet MkI,Home & Garden,Lighting,Marlow,46,785.83,513.93,,true,2021-10-10,,,2021-08-04T01:54:39
+228,SKU-TOY-00228,Essential Cookware Set Series 2,Toys,Games,Vertex,46,813.28,355.08,2.683,true,2020-12-30,,3.71,2020-12-03T09:46:19
+229,SKU-SPO-00229,Signature Headphones Series 2,Sports,Team Sports,Vertex,78,926.41,510.73,7.544,true,2020-10-27,,4.20,2020-09-15T08:09:24
+230,SKU-HEA-00230,Traveller Water Bottle Series 2,Health,Medical Devices,Northwind,77,620.53,341.42,19.224,true,,,3.75,2022-09-22T10:09:32
+231,SKU-HEA-00231,Lite Keyboard MkIII,Health,Personal Care,Ironwood,108,1029.26,670.77,26.427,false,2022-02-03,2025-04-10,,2022-01-02T01:51:14
+232,SKU-SPO-00232,Signature Keyboard Series 2,Sports,Fitness,Bluepeak,16,1494.88,649.23,27.625,true,2019-04-25,,4.71,2019-01-30T17:55:55
+233,SKU-HOM-00233,Studio Serum MkIII,Home & Garden,Outdoor,Lumen,,63.38,30.18,16.069,false,2019-09-08,2023-01-24,5.00,2019-08-09T14:08:58
+234,SKU-BEA-00234,Max Sneakers Series 5,Beauty,Skincare,Lumen,,497.83,218.55,12.546,true,2025-03-07,,,2024-12-29T14:27:51
+235,SKU-SPO-00235,Ultra Blender MkI,Sports,,,50,75.57,30.45,15.645,true,2023-05-18,,,2023-02-24T02:17:04
+236,SKU-BEA-00236,Studio Monitor MkII,Beauty,Fragrance,Halcyon,4,650.39,352.58,21.016,true,2024-05-19,,,2024-02-18T19:41:33
+237,SKU-TOY-00237,Heritage Serum MkIII,Toys,Building Sets,,119,76.11,32.41,25.667,true,2021-10-29,,,2021-10-16T09:40:37
+238,SKU-HOM-00238,Everyday Speaker Series 2,Home & Garden,Kitchen,Vertex,24,569.47,357.11,0.271,true,2022-08-18,,4.00,2022-06-16T06:36:29
+239,SKU-BEA-00239,Ultra Yoga Mat Series 5,Beauty,Fragrance,Vertex,106,661.72,219.36,14.986,true,2024-05-21,,4.00,2024-04-07T12:08:33
+240,SKU-SPO-00240,Core Yoga Mat Series 2,Sports,Fitness,Vertex,120,1453.36,628.00,26.024,false,2021-06-12,2025-02-11,3.60,2021-05-28T23:52:45
+241,SKU-HEA-00241,Traveller Cookware Set Series 5,Health,Medical Devices,Halcyon,42,218.91,152.86,16.386,true,2023-10-10,,3.29,2023-07-25T15:01:47
+242,SKU-GRO-00242,Premium Trainers MkI,Grocery,Snacks,Northwind,82,214.07,140.24,8.673,true,2020-04-18,,3.94,2020-02-23T01:36:38
+243,SKU-APP-00243,Max Keyboard MkIII,Apparel,Outerwear,Ironwood,75,464.03,233.82,22.571,true,2026-02-28,,4.60,2026-01-13T08:02:24
+244,SKU-HEA-00244,Premium Keyboard MkII,Health,Personal Care,Aurora,31,1271.02,705.67,14.617,true,2021-08-05,,3.40,2021-06-30T16:53:31
+245,SKU-HOM-00245,Heritage Blender MkI,Home & Garden,Kitchen,Marlow,41,771.39,399.12,8.811,false,2025-03-30,2026-07-19,4.20,2025-01-20T04:13:08
+246,SKU-APP-00246,Premium Keyboard Series 5,Apparel,Footwear,Bluepeak,62,615.43,396.58,7.854,true,2022-09-03,,,2022-06-22T22:10:47
+247,SKU-TOY-00247,Pro Water Bottle MkII,Toys,Educational,Cadence,49,666.38,311.73,12.069,true,2023-06-17,,4.10,2023-05-01T15:49:37
+248,SKU-SPO-00248,Pro Speaker MkII,Sports,Fitness,Aurora,53,1035.10,376.47,8.170,true,2025-03-19,,3.44,2025-03-09T04:39:23
+249,SKU-GRO-00249,Traveller Cookware Set Series 2,Grocery,Snacks,Bluepeak,114,587.45,356.64,17.801,true,2024-10-17,,,2024-07-23T07:19:53
+250,SKU-SPO-00250,Core Chair Series 5,Sports,Cycling,Halcyon,108,1417.50,863.68,3.898,true,2019-07-30,,4.60,2019-05-09T07:09:06
+251,SKU-BEA-00251,Lite Sneakers MkIII,Beauty,Cosmetics,Lumen,98,1347.68,674.11,14.670,true,2025-07-06,,4.40,2025-05-26T12:01:53
+252,SKU-TOY-00252,Premium Kettle Series 5,Toys,,Ironwood,11,161.58,63.19,25.664,true,2019-05-02,,3.82,2019-02-28T04:28:17
+253,SKU-ELE-00253,Heritage Backpack MkIII,Electronics,Audio,Marlow,119,1107.40,620.92,5.856,true,2025-06-04,,4.20,2025-05-14T07:47:15
+254,SKU-SPO-00254,Everyday Water Bottle MkI,Sports,Team Sports,Aurora,31,1117.30,592.17,2.281,true,2024-03-18,,3.50,2024-01-30T16:53:41
+255,SKU-BEA-00255,Max Speaker MkIII,Beauty,,RetailX Essentials,74,800.76,522.58,14.895,true,,,4.60,2024-07-01T00:59:09
+256,SKU-APP-00256,Ultra Keyboard Series 2,Apparel,Menswear,Solace,57,68.81,30.81,19.341,true,2022-05-11,,4.00,2022-03-13T21:27:48
+257,SKU-TOY-00257,Ultra Notebook Series 2,Toys,Games,Aurora,111,532.72,336.36,10.547,true,2019-01-30,,4.20,2018-11-28T20:42:38
+258,SKU-HEA-00258,Signature Desk Lamp Series 5,Health,Personal Care,,24,522.99,346.27,23.955,true,2022-04-03,,3.83,2022-01-07T22:26:58
+259,SKU-TOY-00259,Compact Kettle Series 2,Toys,,Aurora,90,976.33,468.44,26.569,true,2021-10-18,,,2021-08-23T14:43:12
+260,SKU-BEA-00260,Pro Chair Series 5,Beauty,Fragrance,Ironwood,2,616.93,261.33,13.651,true,,,4.00,2019-04-27T10:13:13
+261,SKU-BEA-00261,Lite Blender MkI,Beauty,Skincare,Cadence,54,398.36,167.75,7.321,true,2020-04-20,,4.00,2020-01-28T12:27:32
+262,SKU-ELE-00262,Premium Yoga Mat MkIII,Electronics,Computing,Ironwood,63,760.45,469.81,7.481,true,2025-11-18,,3.88,2025-10-01T11:14:06
+263,SKU-BEA-00263,Essential Serum MkI,Beauty,Cosmetics,Lumen,98,1209.23,839.57,1.867,true,,,,2025-06-11T15:41:25
+264,SKU-HEA-00264,Pro Water Bottle MkIII,Health,Personal Care,Ironwood,,667.12,407.94,6.550,true,,,,2020-12-28T03:01:15
+265,SKU-ELE-00265,Studio Desk Lamp Series 2,Electronics,Wearables,Kestrel,6,1369.24,941.22,1.946,true,2024-09-30,,4.13,2024-09-20T17:13:03
+266,SKU-HOM-00266,Premium Headphones MkI,Home & Garden,Furniture,Ironwood,108,1341.29,748.98,2.837,true,2022-12-29,,3.67,2022-11-17T13:49:26
+267,SKU-BEA-00267,Premium Desk Lamp MkII,Beauty,Fragrance,Marlow,4,1495.76,618.80,20.604,false,2019-11-05,2022-11-17,3.50,2019-08-11T12:43:45
+268,SKU-HEA-00268,Lite Desk Lamp MkII,Health,Personal Care,Kestrel,89,1473.55,969.01,6.031,true,2021-04-18,,,2021-02-06T13:07:49
+269,SKU-TOY-00269,Everyday Chair Series 2,Toys,Building Sets,Halcyon,120,57.95,25.45,21.824,true,2020-02-11,,4.00,2019-12-05T23:33:48
+270,SKU-ELE-00270,Classic Headphones MkIII,Electronics,Computing,Cadence,8,589.03,372.86,6.853,true,2019-10-15,,3.86,2019-07-30T02:45:34
+271,SKU-SPO-00271,Heritage Jacket MkII,Sports,,Lumen,49,846.25,274.86,20.824,true,2021-06-04,,3.15,2021-05-23T00:10:34
+272,SKU-HEA-00272,Lite Sneakers Series 2,Health,Medical Devices,Vertex,9,587.43,220.64,0.226,true,2021-11-05,,3.83,2021-09-23T09:09:47
+273,SKU-GRO-00273,Ultra Desk Lamp MkI,Grocery,Frozen,Northwind,24,85.36,59.89,16.477,true,2022-05-20,,4.00,2022-04-26T17:18:47
+274,SKU-APP-00274,Signature Jacket Series 2,Apparel,Menswear,Bluepeak,29,876.51,384.79,13.196,true,2024-04-27,,,2024-04-17T16:25:06
+275,SKU-APP-00275,Studio Cookware Set MkI,Apparel,Accessories,Vertex,74,1227.60,737.66,8.985,true,2020-07-02,,4.20,2020-05-10T02:43:29
+276,SKU-APP-00276,Heritage Chair Series 2,Apparel,Outerwear,Marlow,17,812.49,388.21,10.653,true,2022-03-15,,3.56,2022-01-14T14:42:18
+277,SKU-ELE-00277,Traveller Sneakers Series 5,Electronics,,Kestrel,73,752.29,319.72,12.269,true,2019-04-07,,4.40,2019-01-18T20:46:31
+278,SKU-ELE-00278,Max Blender MkIII,Electronics,Wearables,,35,1106.04,683.53,7.608,true,2021-04-05,,,2021-01-07T19:20:42
+279,SKU-ELE-00279,Premium Jacket MkII,Electronics,Audio,Ironwood,96,339.65,236.57,0.457,true,2022-01-28,,,2022-01-19T17:52:38
+280,SKU-SPO-00280,Heritage Yoga Mat Series 5,Sports,Cycling,Northwind,,1142.47,366.50,21.519,true,2025-02-24,,4.20,2025-01-10T09:18:58
+281,SKU-APP-00281,Max Yoga Mat MkII,Apparel,Menswear,Lumen,95,611.85,196.40,18.867,true,2020-01-14,,4.18,2019-10-18T18:27:22
+282,SKU-HEA-00282,Essential Monitor MkIII,Health,Medical Devices,Northwind,,71.82,23.23,22.855,false,2022-10-11,,4.00,2022-09-23T04:03:44
+283,SKU-GRO-00283,Premium Speaker MkI,Grocery,Beverages,Marlow,89,654.23,436.50,14.060,true,2021-09-27,,3.50,2021-09-07T04:56:39
+284,SKU-GRO-00284,Compact Duvet Series 2,Grocery,Pantry,Bluepeak,74,287.53,121.14,7.048,false,2019-02-19,2020-08-08,4.14,2019-01-01T15:17:32
+285,SKU-GRO-00285,Core Chair MkI,Grocery,Frozen,Vertex,84,664.77,398.40,12.536,true,2025-03-04,,4.50,2025-02-22T18:55:45
+286,SKU-GRO-00286,Core Speaker MkII,Grocery,,Bluepeak,25,228.03,152.19,4.516,true,2024-12-14,,4.00,2024-10-04T14:27:29
+287,SKU-BEA-00287,Core Speaker MkI,Beauty,Cosmetics,Halcyon,9,30.98,13.47,22.027,true,2020-01-23,,3.91,2019-12-29T03:54:53
+288,SKU-SPO-00288,Classic Serum Series 2,Sports,Fitness,Northwind,72,433.57,285.20,4.056,false,2019-05-10,2023-01-21,4.43,2019-04-10T16:01:27
+289,SKU-APP-00289,Signature Serum Series 5,Apparel,Womenswear,Northwind,55,304.54,204.83,9.137,true,2026-01-12,,4.17,2025-12-19T22:55:52
+290,SKU-GRO-00290,Compact Water Bottle MkI,Grocery,Pantry,Aurora,1,1455.14,638.95,20.151,true,2020-08-14,,4.00,2020-07-09T00:54:59
+291,SKU-BEA-00291,Studio Jacket MkII,Beauty,,,96,466.83,303.30,23.138,true,2022-12-03,,2.83,2022-09-24T09:04:43
+292,SKU-HOM-00292,Max Desk Lamp MkIII,Home & Garden,Kitchen,,80,766.02,498.22,24.754,true,2023-05-06,,4.40,2023-03-08T18:26:33
+293,SKU-TOY-00293,Classic Blender MkIII,Toys,Educational,Solace,14,767.89,498.59,8.527,true,2022-04-16,,4.63,2022-03-19T02:56:57
+294,SKU-HEA-00294,Core Water Bottle Series 5,Health,,Aurora,44,1459.49,538.55,12.147,true,2022-01-18,,4.45,2021-12-02T08:44:05
+295,SKU-GRO-00295,Signature Kettle MkI,Grocery,Snacks,RetailX Essentials,100,249.45,104.79,15.435,true,2019-03-12,,3.83,2019-01-28T13:41:40
+296,SKU-HOM-00296,Lite Jacket MkI,Home & Garden,Kitchen,Kestrel,54,1285.62,626.48,27.806,true,2022-10-13,,3.00,2022-08-02T05:41:52
+297,SKU-TOY-00297,Pro Serum MkI,Toys,Building Sets,Vertex,4,523.88,187.76,11.270,true,2019-06-29,,,2019-05-05T12:40:37
+298,SKU-GRO-00298,Classic Backpack MkII,Grocery,Frozen,RetailX Essentials,77,11.25,7.75,23.195,true,2020-02-16,,3.86,2019-12-06T09:58:51
+299,SKU-ELE-00299,Traveller Trainers Series 5,Electronics,Mobile,RetailX Essentials,81,53.45,17.38,24.761,true,2024-04-28,,3.38,2024-02-17T20:23:57
+300,SKU-HOM-00300,Compact Trainers Series 5,Home & Garden,Bedding,Bluepeak,81,1026.51,575.46,5.809,true,2019-07-28,,2.50,2019-05-07T00:24:24
+301,SKU-HEA-00301,Core Headphones Series 2,Health,Personal Care,Ironwood,8,796.98,474.52,13.129,true,2020-11-12,,4.13,2020-09-09T04:58:24
+302,SKU-TOY-00302,Lite Water Bottle MkIII,Toys,Building Sets,Aurora,63,830.47,431.60,6.386,true,2024-04-09,,,2024-03-07T02:18:38
+303,SKU-HEA-00303,Lite Cookware Set Series 2,Health,Medical Devices,Marlow,,1294.76,868.65,7.230,true,2022-03-20,,,2022-01-01T10:39:44
+304,SKU-GRO-00304,Signature Water Bottle Series 5,Grocery,Beverages,Ironwood,86,323.64,153.47,10.921,true,2020-05-12,,,2020-03-16T02:03:54
+305,SKU-HEA-00305,Premium Speaker MkI,Health,Personal Care,Solace,106,104.03,58.43,2.082,true,2025-06-25,,,2025-05-02T18:49:43
+306,SKU-HEA-00306,Studio Serum MkII,Health,,Lumen,89,330.07,152.49,15.093,true,,,3.89,2024-07-08T16:22:26
+307,SKU-BEA-00307,Lite Kettle MkI,Beauty,Fragrance,Lumen,,814.49,353.65,25.529,false,2019-04-07,2020-03-11,4.29,2019-02-04T02:07:47
+308,SKU-TOY-00308,Core Yoga Mat MkII,Toys,Plush,Cadence,30,1145.89,685.93,2.585,true,,,,2022-06-10T01:17:32
+309,SKU-ELE-00309,Lite Duvet MkI,Electronics,Audio,Lumen,42,1320.41,564.74,25.607,true,2021-11-29,,4.57,2021-09-18T02:41:36
+310,SKU-APP-00310,Studio Sneakers MkIII,Apparel,Menswear,Vertex,82,1358.31,915.50,18.817,true,2020-02-08,,,2019-11-20T05:52:39
+311,SKU-HEA-00311,Essential Trainers Series 2,Health,Medical Devices,Bluepeak,14,577.72,219.48,5.740,true,2023-11-18,,3.80,2023-09-24T13:47:56
+312,SKU-HEA-00312,Premium Monitor MkIII,Health,Personal Care,Lumen,100,1208.43,742.34,12.412,true,2026-03-11,,,2026-02-24T16:07:02
+313,SKU-APP-00313,Compact Water Bottle Series 5,Apparel,Accessories,Vertex,24,1269.93,755.86,23.358,false,2023-04-20,2026-08-01,4.22,2023-03-21T11:54:01
+314,SKU-ELE-00314,Ultra Blender Series 5,Electronics,Smart Home,,54,379.50,122.96,10.060,true,2023-03-26,,4.13,2023-03-10T16:28:51
+315,SKU-HOM-00315,Studio Keyboard Series 2,Home & Garden,Lighting,Lumen,89,649.26,335.34,10.406,true,2019-08-02,,4.43,2019-07-22T14:24:56
+316,SKU-BEA-00316,Core Kettle MkIII,Beauty,Fragrance,Ironwood,33,1182.58,695.36,8.834,true,2025-10-09,,3.00,2025-07-20T08:46:37
+317,SKU-SPO-00317,Max Kettle Series 5,Sports,Fitness,Northwind,101,1105.69,569.54,4.163,true,2024-08-09,,4.14,2024-07-12T08:06:49
+318,SKU-HOM-00318,Everyday Monitor MkI,Home & Garden,Outdoor,Aurora,107,1124.87,417.10,24.842,false,2021-01-08,2022-05-03,4.14,2020-12-09T00:34:20
+319,SKU-TOY-00319,Compact Chair Series 2,Toys,Educational,Lumen,,164.26,63.09,2.945,true,2020-10-07,,,2020-09-15T13:28:47
+320,SKU-TOY-00320,Lite Chair MkI,Toys,,Kestrel,51,16.74,9.17,23.216,false,2021-02-05,2022-06-09,,2020-12-07T03:17:48
+321,SKU-ELE-00321,Pro Trainers MkI,Electronics,Audio,,5,1302.32,645.56,5.592,true,2019-03-21,,,2019-03-03T09:26:04
+322,SKU-HOM-00322,Traveller Serum Series 2,Home & Garden,Outdoor,Lumen,1,279.20,189.19,26.823,true,2021-07-05,,,2021-05-02T18:10:41
+323,SKU-ELE-00323,Pro Yoga Mat MkII,Electronics,Mobile,Vertex,64,393.60,149.92,24.120,true,2025-11-14,,,2025-10-24T02:01:22
+324,SKU-HOM-00324,Everyday Duvet Series 2,Home & Garden,Kitchen,Halcyon,22,1233.43,501.64,4.695,true,2022-05-07,,,2022-03-06T21:50:02
+325,SKU-GRO-00325,Max Chair Series 2,Grocery,Beverages,Northwind,64,883.64,374.04,,true,2025-07-29,,4.80,2025-07-21T05:35:22
+326,SKU-TOY-00326,Classic Jacket MkII,Toys,Building Sets,Bluepeak,39,258.44,137.70,6.708,true,2020-02-28,,3.78,2020-01-30T02:20:10
+327,SKU-ELE-00327,Classic Jacket MkII,Electronics,Wearables,Northwind,48,860.19,286.87,22.560,true,2020-10-04,,,2020-08-31T17:41:24
+328,SKU-SPO-00328,Max Water Bottle Series 5,Sports,Fitness,Marlow,37,174.59,116.10,5.868,true,2022-10-14,,4.40,2022-10-02T15:46:13
+329,SKU-BEA-00329,Lite Chair MkI,Beauty,Haircare,RetailX Essentials,83,292.96,112.29,3.581,true,2023-06-03,,,2023-05-10T23:44:11
+330,SKU-GRO-00330,Traveller Desk Lamp MkI,Grocery,Pantry,Lumen,52,246.56,134.65,13.497,true,2022-09-27,,3.83,2022-07-03T02:06:47
+331,SKU-GRO-00331,Pro Trainers MkIII,Grocery,Snacks,Aurora,24,244.11,164.41,2.175,true,2025-09-04,,4.00,2025-08-16T03:22:47
+332,SKU-BEA-00332,Essential Serum Series 2,Beauty,Fragrance,Vertex,114,351.78,167.55,3.417,true,2022-01-27,,4.29,2021-11-15T01:04:43
+333,SKU-BEA-00333,Core Sneakers MkI,Beauty,Haircare,Lumen,46,990.80,656.90,2.680,true,2022-07-15,,4.00,2022-06-13T17:56:54
+334,SKU-BEA-00334,Traveller Trainers MkII,Beauty,Haircare,Cadence,48,154.94,88.24,7.075,true,2026-06-21,,3.67,2026-04-18T06:20:16
+335,SKU-HOM-00335,Traveller Jacket MkI,Home & Garden,Kitchen,Marlow,6,754.56,310.95,17.772,true,2026-01-17,,3.67,2025-11-01T20:00:53
+336,SKU-BEA-00336,Everyday Speaker Series 2,Beauty,,Halcyon,56,1320.66,812.73,24.742,true,2025-04-05,,3.89,2025-01-08T21:55:08
+337,SKU-SPO-00337,Everyday Water Bottle MkII,Sports,Team Sports,Marlow,62,1103.45,581.41,16.387,true,2025-01-26,,4.17,2024-11-24T06:36:11
+338,SKU-HOM-00338,Studio Jacket MkII,Home & Garden,Furniture,Bluepeak,,1293.22,735.45,5.175,false,2023-03-09,2026-08-01,4.00,2023-01-10T17:51:19
+339,SKU-TOY-00339,Lite Jacket MkII,Toys,Plush,,73,673.14,360.47,16.653,true,2021-10-28,,3.71,2021-10-09T17:49:40
+340,SKU-ELE-00340,Traveller Cookware Set Series 2,Electronics,Smart Home,Aurora,37,594.26,382.88,0.574,true,2020-07-04,,4.00,2020-05-14T22:05:04
+341,SKU-BEA-00341,Everyday Notebook Series 2,Beauty,Skincare,Cadence,110,1106.56,390.51,1.357,true,2023-02-27,,3.83,2023-01-28T19:06:15
+342,SKU-ELE-00342,Heritage Duvet MkII,Electronics,,Lumen,92,219.48,111.83,,true,2023-06-27,,,2023-04-27T22:00:06
+343,SKU-ELE-00343,Signature Sneakers MkII,Electronics,Mobile,,101,346.03,134.16,0.397,true,2020-01-05,,4.50,2019-12-10T15:53:00
+344,SKU-GRO-00344,Core Blender Series 2,Grocery,Pantry,Ironwood,50,1446.71,632.07,13.371,true,2020-02-11,,4.33,2019-12-29T19:45:56
+345,SKU-TOY-00345,Essential Kettle Series 2,Toys,Building Sets,Bluepeak,71,635.45,374.98,27.944,true,2025-10-11,,4.00,2025-09-28T13:53:55
+346,SKU-HEA-00346,Lite Serum MkI,Health,Medical Devices,Vertex,45,287.04,125.41,9.420,true,2020-11-21,,4.20,2020-10-05T14:17:36
+347,SKU-BEA-00347,Core Yoga Mat Series 2,Beauty,Cosmetics,Vertex,73,860.46,425.93,19.286,true,2019-02-14,,4.00,2018-11-30T10:32:20
+348,SKU-HOM-00348,Ultra Monitor MkIII,Home & Garden,Outdoor,Solace,31,1101.51,466.82,16.540,true,2019-01-14,,3.00,2018-11-24T01:12:53
+349,SKU-ELE-00349,Signature Duvet MkI,Electronics,Audio,Ironwood,117,873.83,354.69,7.759,true,2021-12-08,,,2021-09-29T00:25:26
+350,SKU-HEA-00350,Essential Trainers MkII,Health,Medical Devices,Solace,52,565.51,300.57,22.665,true,2026-04-23,,3.60,2026-02-21T14:39:53
+351,SKU-APP-00351,Heritage Monitor MkII,Apparel,Footwear,Aurora,,1323.11,468.38,9.400,true,2024-10-20,,3.86,2024-10-05T18:34:11
+352,SKU-HEA-00352,Pro Yoga Mat Series 2,Health,Medical Devices,Solace,32,580.27,251.31,11.128,true,2023-08-15,,4.00,2023-06-25T22:40:16
+353,SKU-HEA-00353,Essential Monitor Series 5,Health,Supplements,Aurora,99,1226.23,617.65,14.251,true,2020-05-07,,3.67,2020-04-06T08:41:08
+354,SKU-TOY-00354,Signature Jacket Series 5,Toys,Plush,Marlow,52,1015.32,645.03,23.635,true,2024-04-12,,,2024-03-09T12:54:25
+355,SKU-SPO-00355,Lite Kettle Series 5,Sports,Team Sports,Halcyon,4,858.07,321.09,5.806,false,2024-02-09,2026-08-01,4.14,2023-11-22T08:36:51
+356,SKU-ELE-00356,Heritage Blender Series 5,Electronics,Smart Home,Marlow,11,1144.93,624.44,15.888,true,,,4.50,2019-02-16T01:48:27
+357,SKU-HOM-00357,Lite Yoga Mat Series 2,Home & Garden,Lighting,RetailX Essentials,1,234.95,139.54,23.035,true,,,4.60,2025-07-28T10:21:02
+358,SKU-GRO-00358,Signature Yoga Mat MkIII,Grocery,Beverages,Halcyon,3,610.40,264.85,10.078,true,2025-08-19,,4.38,2025-07-12T20:49:44
+359,SKU-TOY-00359,Studio Jacket MkIII,Toys,Educational,Marlow,36,899.62,310.19,6.908,true,2025-01-15,,3.90,2024-12-05T01:53:26
+360,SKU-ELE-00360,Signature Serum MkII,Electronics,Audio,Bluepeak,68,701.06,371.63,21.169,true,2024-08-18,,,2024-05-21T10:16:39
+361,SKU-ELE-00361,Classic Blender Series 2,Electronics,Mobile,Aurora,120,1323.43,723.39,4.412,true,2020-08-04,,3.33,2020-07-16T12:02:14
+362,SKU-GRO-00362,Everyday Water Bottle MkII,Grocery,Pantry,Cadence,71,309.15,160.79,24.370,true,2024-10-21,,,2024-10-05T07:27:40
+363,SKU-GRO-00363,Traveller Jacket Series 2,Grocery,Snacks,Aurora,70,1128.88,374.56,26.241,true,2024-02-18,,4.00,2023-11-28T11:39:43
+364,SKU-APP-00364,Max Headphones MkII,Apparel,Outerwear,Ironwood,,1287.72,498.22,4.948,true,2023-05-25,,,2023-03-11T19:08:26
+365,SKU-TOY-00365,Studio Monitor MkI,Toys,Plush,Northwind,38,424.23,171.90,26.056,true,2023-04-12,,4.67,2023-03-03T11:50:21
+366,SKU-HOM-00366,Everyday Chair MkIII,Home & Garden,Bedding,Solace,119,326.13,180.25,7.035,true,2020-10-01,,4.50,2020-08-23T23:40:27
+367,SKU-TOY-00367,Ultra Cookware Set MkII,Toys,Educational,Solace,97,6.14,4.16,14.941,true,2023-03-18,,4.43,2023-01-30T22:28:12
+368,SKU-HEA-00368,Premium Cookware Set Series 5,Health,Personal Care,Ironwood,48,1020.42,712.87,19.959,true,2022-01-19,,4.57,2021-11-03T18:39:10
+369,SKU-TOY-00369,Essential Notebook Series 5,Toys,Games,Bluepeak,73,1440.33,590.54,27.100,true,2023-07-10,,4.29,2023-04-14T04:44:31
+370,SKU-HOM-00370,Classic Water Bottle Series 2,Home & Garden,Kitchen,Ironwood,73,1426.27,559.81,4.995,true,2021-01-25,,3.67,2020-10-30T19:18:37
+371,SKU-SPO-00371,Max Water Bottle Series 5,Sports,Cycling,RetailX Essentials,79,883.45,536.70,25.662,true,2025-02-23,,3.00,2024-12-07T06:36:59
+372,SKU-TOY-00372,Pro Keyboard MkII,Toys,Building Sets,,20,374.10,196.33,,true,2021-10-27,,4.33,2021-10-07T12:04:51
+373,SKU-TOY-00373,Core Kettle MkIII,Toys,Building Sets,Halcyon,5,1344.83,582.18,20.484,true,2026-05-20,,4.00,2026-04-24T01:32:17
+374,SKU-APP-00374,Everyday Backpack Series 5,Apparel,Menswear,Solace,107,29.91,15.60,8.355,true,2022-08-09,,,2022-05-24T06:53:07
+375,SKU-HOM-00375,Traveller Monitor Series 2,Home & Garden,Kitchen,Aurora,34,497.28,347.20,17.391,true,2019-08-16,,3.67,2019-07-10T22:52:20
+376,SKU-HOM-00376,Everyday Headphones MkI,Home & Garden,,Bluepeak,120,854.16,598.68,17.258,true,2019-05-20,,4.00,2019-03-22T04:33:35
+377,SKU-TOY-00377,Compact Yoga Mat MkIII,Toys,Educational,Aurora,41,859.37,602.85,2.078,true,2026-04-23,,4.20,2026-03-09T23:45:19
+378,SKU-BEA-00378,Ultra Backpack MkII,Beauty,Fragrance,Cadence,23,1275.53,456.38,,true,2024-06-30,,4.30,2024-06-13T05:55:46
+379,SKU-HOM-00379,Classic Blender MkIII,Home & Garden,Lighting,Kestrel,40,1116.85,611.70,12.587,true,2025-08-16,,4.22,2025-07-13T07:15:57
+380,SKU-ELE-00380,Lite Yoga Mat MkIII,Electronics,Smart Home,,114,649.28,320.16,23.442,true,,,,2020-02-04T18:23:22
+381,SKU-TOY-00381,Lite Cookware Set MkI,Toys,Building Sets,Lumen,22,1179.92,667.48,16.627,true,,,4.00,2026-04-05T05:03:12
+382,SKU-APP-00382,Ultra Chair MkI,Apparel,Outerwear,Aurora,107,292.71,122.88,7.631,true,2019-10-28,,3.43,2019-10-20T11:27:51
+383,SKU-TOY-00383,Classic Yoga Mat MkI,Toys,Games,Bluepeak,16,904.80,330.79,27.573,true,2026-04-02,,,2026-03-19T13:37:18
+384,SKU-BEA-00384,Pro Keyboard MkIII,Beauty,Haircare,,52,271.24,171.88,7.840,true,2021-05-06,,4.50,2021-04-08T22:32:50
+385,SKU-ELE-00385,Core Duvet Series 5,Electronics,Wearables,Lumen,44,812.48,308.01,3.744,true,2025-10-26,,,2025-08-31T13:42:55
+386,SKU-ELE-00386,Heritage Backpack Series 5,Electronics,,Cadence,6,908.72,456.81,1.197,true,2019-03-26,,,2019-03-12T08:16:17
+387,SKU-APP-00387,Premium Blender MkII,Apparel,Accessories,Solace,43,143.42,92.82,15.522,true,2026-01-21,,3.71,2025-12-16T21:07:44
+388,SKU-ELE-00388,Everyday Headphones MkIII,Electronics,Smart Home,Ironwood,61,365.00,210.50,7.670,true,2026-05-11,,4.00,2026-03-06T18:12:49
+389,SKU-GRO-00389,Lite Kettle MkIII,Grocery,Pantry,Aurora,74,1295.13,757.39,6.866,true,2020-07-17,,,2020-06-29T07:50:32
+390,SKU-GRO-00390,Classic Cookware Set MkII,Grocery,Frozen,,50,1206.03,855.20,14.993,true,2023-07-27,,4.57,2023-05-07T10:18:47
+391,SKU-ELE-00391,Pro Backpack Series 2,Electronics,Smart Home,Solace,48,1219.55,821.73,20.480,true,2023-05-10,,3.50,2023-04-26T09:40:41
+392,SKU-APP-00392,Traveller Sneakers MkII,Apparel,Outerwear,RetailX Essentials,4,402.37,130.01,3.830,false,2020-05-09,2021-11-23,4.89,2020-02-16T22:24:19
+393,SKU-GRO-00393,Signature Jacket Series 2,Grocery,Beverages,Cadence,56,1151.48,575.05,24.172,true,2024-03-29,,3.80,2024-03-07T03:05:03
+394,SKU-HEA-00394,Ultra Notebook Series 5,Health,Personal Care,,37,1401.06,809.81,6.342,true,2022-01-24,,,2021-12-30T22:24:14
+395,SKU-APP-00395,Max Notebook MkIII,Apparel,Menswear,Solace,22,947.15,347.70,19.219,true,2023-05-14,,4.40,2023-04-09T13:40:56
+396,SKU-HOM-00396,Max Desk Lamp MkIII,Home & Garden,Lighting,Northwind,38,744.59,329.70,17.948,true,2019-02-19,,,2019-01-29T08:42:30
+397,SKU-TOY-00397,Pro Headphones MkI,Toys,,Halcyon,12,611.71,227.01,22.661,true,2019-09-15,,4.33,2019-08-29T10:21:59
+398,SKU-SPO-00398,Ultra Notebook Series 2,Sports,Team Sports,Northwind,34,791.67,429.96,10.262,true,2021-01-04,,,2020-11-26T02:29:32
+399,SKU-APP-00399,Lite Keyboard Series 5,Apparel,Footwear,Solace,120,1042.43,735.02,20.132,true,2019-08-11,,4.23,2019-05-22T21:05:21
+400,SKU-BEA-00400,Heritage Water Bottle Series 5,Beauty,Cosmetics,,60,1327.45,711.51,5.241,true,2022-08-13,,,2022-05-17T03:37:37
+401,SKU-BEA-00401,Premium Jacket MkII,Beauty,,Bluepeak,31,1041.93,677.88,23.816,true,2019-12-30,,4.08,2019-12-22T00:36:41
+402,SKU-HOM-00402,Classic Jacket Series 5,Home & Garden,Lighting,,98,1048.71,422.63,11.084,true,2021-05-11,,3.14,2021-03-27T14:34:03
+403,SKU-HEA-00403,Max Speaker MkII,Health,Medical Devices,Lumen,3,980.19,412.37,7.076,true,2021-08-27,,3.86,2021-07-22T04:31:28
+404,SKU-ELE-00404,Signature Kettle Series 5,Electronics,Wearables,Vertex,2,287.21,177.15,13.557,true,2022-02-16,,,2022-01-01T05:59:27
+405,SKU-SPO-00405,Traveller Kettle MkII,Sports,Team Sports,Lumen,1,1264.05,744.65,11.044,false,2023-05-13,2026-03-04,3.20,2023-03-25T08:06:38
+406,SKU-GRO-00406,Heritage Trainers Series 2,Grocery,,Lumen,54,323.88,123.17,14.199,true,2023-11-07,,3.80,2023-10-11T19:19:46
+407,SKU-ELE-00407,Pro Water Bottle MkI,Electronics,,Bluepeak,65,605.30,264.21,3.831,false,2023-12-20,2026-08-01,2.83,2023-10-27T22:05:38
+408,SKU-GRO-00408,Max Duvet Series 2,Grocery,Pantry,Bluepeak,55,961.62,604.38,3.899,true,2019-08-08,,4.40,2019-07-29T00:24:25
+409,SKU-ELE-00409,Max Water Bottle MkIII,Electronics,Smart Home,,37,1245.63,405.33,7.520,true,2023-07-17,,2.67,2023-05-25T00:54:22
+410,SKU-HEA-00410,Signature Monitor Series 5,Health,Supplements,RetailX Essentials,77,161.09,109.69,7.252,true,,,3.44,2023-11-09T04:55:46
+411,SKU-TOY-00411,Pro Desk Lamp MkII,Toys,Plush,Cadence,49,1220.92,397.41,2.869,true,2026-06-03,,3.40,2026-04-01T13:12:05
+412,SKU-APP-00412,Signature Trainers Series 2,Apparel,Menswear,Vertex,25,497.33,215.05,27.222,true,2021-07-22,,4.60,2021-07-05T17:21:26
+413,SKU-GRO-00413,Premium Keyboard Series 5,Grocery,,Vertex,68,453.45,291.30,18.188,true,2020-10-23,,3.80,2020-08-12T06:05:53
+414,SKU-ELE-00414,Traveller Cookware Set Series 2,Electronics,Wearables,RetailX Essentials,77,1457.96,631.44,24.362,true,2019-07-22,,4.00,2019-06-19T14:42:02
+415,SKU-GRO-00415,Classic Trainers MkII,Grocery,Snacks,Aurora,,774.87,455.47,16.091,true,2025-05-12,,3.89,2025-02-24T15:12:34
+416,SKU-HOM-00416,Compact Speaker Series 2,Home & Garden,Outdoor,Marlow,42,603.75,194.95,21.254,true,2022-12-30,,,2022-10-19T09:12:19
+417,SKU-HEA-00417,Lite Keyboard MkII,Health,Supplements,Northwind,54,385.61,188.22,7.187,true,2019-08-03,,3.33,2019-05-21T08:53:35
+418,SKU-APP-00418,Lite Blender MkII,Apparel,Footwear,Marlow,3,1292.19,544.53,6.573,true,2025-08-08,,,2025-07-31T18:46:03
+419,SKU-SPO-00419,Traveller Notebook MkIII,Sports,Fitness,Lumen,53,1095.90,544.11,1.314,true,,,3.57,2019-05-22T14:49:49
+420,SKU-SPO-00420,Lite Duvet MkI,Sports,Cycling,Ironwood,112,50.40,28.09,23.004,true,2019-10-11,,,2019-10-02T02:44:30
+421,SKU-HEA-00421,Compact Speaker MkI,Health,Personal Care,Bluepeak,49,507.93,192.81,13.805,true,2021-05-09,,2.50,2021-02-23T23:31:13
+422,SKU-ELE-00422,Classic Desk Lamp Series 2,Electronics,Smart Home,RetailX Essentials,35,961.48,665.15,24.420,true,2019-03-19,,4.44,2018-12-21T04:01:47
+423,SKU-ELE-00423,Compact Headphones Series 2,Electronics,Audio,Kestrel,30,533.53,281.12,20.848,true,,,4.50,2023-06-06T09:35:42
+424,SKU-HEA-00424,Signature Keyboard MkII,Health,Medical Devices,Marlow,93,657.55,303.39,16.998,true,2020-04-10,,,2020-02-08T14:16:04
+425,SKU-TOY-00425,Ultra Chair Series 2,Toys,Plush,Kestrel,54,163.39,79.06,8.226,true,2021-06-19,,,2021-06-08T00:35:44
+426,SKU-BEA-00426,Premium Keyboard MkI,Beauty,Cosmetics,Marlow,100,292.54,93.91,10.713,true,2025-08-15,,3.71,2025-07-27T10:28:23
+427,SKU-SPO-00427,Pro Monitor MkI,Sports,Team Sports,Marlow,4,623.99,333.21,,true,2023-09-18,,3.00,2023-07-14T18:44:32
+428,SKU-HOM-00428,Signature Trainers MkI,Home & Garden,Lighting,Marlow,60,89.57,53.41,,true,2023-10-21,,3.80,2023-08-05T01:08:48
+429,SKU-SPO-00429,Traveller Backpack Series 2,Sports,Fitness,Ironwood,46,941.91,464.93,9.005,true,2022-07-09,,3.00,2022-04-23T04:18:38
+430,SKU-ELE-00430,Studio Serum Series 5,Electronics,Mobile,Solace,3,557.17,392.92,26.868,true,2026-01-12,,,2025-10-26T16:21:03
+431,SKU-HEA-00431,Signature Speaker MkI,Health,Supplements,Marlow,119,360.26,171.38,22.106,true,2020-04-14,,4.50,2020-01-20T22:59:09
+432,SKU-TOY-00432,Core Backpack MkI,Toys,Building Sets,Cadence,62,768.05,285.87,16.526,true,2026-04-11,,4.15,2026-02-11T09:52:21
+433,SKU-HOM-00433,Heritage Backpack MkII,Home & Garden,Lighting,Northwind,42,1339.84,545.72,17.216,true,2024-09-25,,,2024-08-10T01:52:58
+434,SKU-BEA-00434,Pro Sneakers MkIII,Beauty,,Halcyon,,290.36,133.04,8.946,true,2024-06-17,,4.14,2024-05-19T00:02:09
+435,SKU-ELE-00435,Classic Notebook MkIII,Electronics,Audio,,14,789.04,442.65,,true,2021-06-30,,4.43,2021-05-18T14:24:35
+436,SKU-GRO-00436,Pro Water Bottle Series 5,Grocery,Frozen,,81,1425.75,818.38,22.945,false,2020-09-16,,,2020-07-29T22:12:29
+437,SKU-APP-00437,Signature Notebook MkIII,Apparel,Accessories,Marlow,53,959.47,635.74,,true,2024-01-03,,4.60,2023-12-08T15:32:56
+438,SKU-GRO-00438,Traveller Speaker Series 2,Grocery,Beverages,Ironwood,27,1229.19,596.28,9.974,true,2022-05-06,,4.86,2022-04-01T19:05:43
+439,SKU-HEA-00439,Studio Blender MkI,Health,Medical Devices,Aurora,48,1374.99,762.57,18.550,true,2020-08-26,,3.43,2020-06-14T09:40:23
+440,SKU-HOM-00440,Studio Yoga Mat Series 5,Home & Garden,,Solace,,343.78,133.49,5.844,false,2023-03-08,2025-06-15,4.25,2022-12-10T14:44:30
+441,SKU-GRO-00441,Signature Kettle Series 2,Grocery,Frozen,Cadence,9,1064.27,501.91,9.460,true,2022-11-15,,,2022-08-30T13:40:50
+442,SKU-HOM-00442,Lite Notebook MkIII,Home & Garden,Kitchen,Solace,8,772.34,275.49,7.181,true,2019-10-22,,,2019-10-02T15:42:06
+443,SKU-BEA-00443,Pro Headphones MkII,Beauty,Cosmetics,Halcyon,120,434.97,264.03,16.125,true,2020-05-28,,,2020-02-29T15:12:44
+444,SKU-TOY-00444,Essential Duvet MkI,Toys,Games,Bluepeak,118,179.15,119.56,4.910,true,2024-01-28,,3.71,2023-12-03T08:52:22
+445,SKU-ELE-00445,Essential Chair MkII,Electronics,Computing,,80,204.65,121.28,2.671,true,2025-11-18,,3.88,2025-10-15T08:03:48
+446,SKU-HEA-00446,Pro Cookware Set MkI,Health,Personal Care,Solace,56,228.67,100.32,3.966,true,2020-05-07,,3.40,2020-04-08T16:18:26
+447,SKU-TOY-00447,Essential Speaker MkIII,Toys,Building Sets,Vertex,63,826.08,343.73,10.549,true,2023-04-04,,,2023-02-10T00:35:41
+448,SKU-GRO-00448,Premium Blender MkIII,Grocery,Snacks,Halcyon,71,913.13,301.61,3.982,false,2025-02-20,,3.60,2025-01-01T11:30:07
+449,SKU-BEA-00449,Signature Monitor MkIII,Beauty,Fragrance,Lumen,12,705.41,292.11,19.522,true,2021-11-01,,4.00,2021-10-14T10:23:27
+450,SKU-HEA-00450,Heritage Monitor Series 2,Health,Personal Care,Marlow,90,885.93,393.00,10.503,true,2019-02-03,,,2018-12-21T15:07:17
+451,SKU-ELE-00451,Pro Duvet Series 2,Electronics,Wearables,Vertex,103,722.75,299.87,22.366,false,2025-07-13,2026-05-17,4.33,2025-06-27T14:53:30
+452,SKU-APP-00452,Essential Chair MkI,Apparel,Menswear,Solace,85,72.72,42.31,25.890,true,2022-08-04,,3.83,2022-05-30T22:04:30
+453,SKU-APP-00453,Studio Duvet MkIII,Apparel,Footwear,,43,272.73,166.31,0.577,false,2019-05-17,2020-10-17,4.40,2019-05-03T17:15:50
+454,SKU-SPO-00454,Classic Sneakers MkIII,Sports,,Bluepeak,73,211.32,91.37,2.718,true,2022-03-30,,2.83,2022-01-29T06:30:34
+455,SKU-TOY-00455,Pro Desk Lamp MkII,Toys,Games,Northwind,18,312.47,190.20,2.722,true,2020-07-09,,4.40,2020-06-27T12:22:01
+456,SKU-ELE-00456,Ultra Jacket Series 5,Electronics,Audio,Aurora,21,1137.70,477.72,16.756,true,2021-07-04,,4.33,2021-04-05T17:39:13
+457,SKU-SPO-00457,Heritage Duvet MkI,Sports,Outdoor Recreation,Cadence,55,1019.83,458.92,4.910,true,2021-01-30,,4.56,2020-12-15T01:48:44
+458,SKU-ELE-00458,Signature Chair MkIII,Electronics,Wearables,Ironwood,46,1425.43,593.69,21.694,true,2026-02-20,,3.50,2026-01-12T13:55:29
+459,SKU-SPO-00459,Ultra Yoga Mat Series 5,Sports,Outdoor Recreation,Solace,14,1471.86,703.11,21.928,true,2025-04-23,,3.78,2025-02-25T18:15:30
+460,SKU-SPO-00460,Core Speaker MkII,Sports,Outdoor Recreation,Marlow,89,1273.40,754.11,11.446,true,2023-12-14,,,2023-10-17T08:11:16
+461,SKU-SPO-00461,Ultra Monitor MkI,Sports,Cycling,Ironwood,90,437.71,289.85,,true,2023-05-10,,3.86,2023-03-25T20:14:26
+462,SKU-BEA-00462,Signature Headphones Series 2,Beauty,Haircare,Solace,19,489.02,197.03,13.197,true,2023-08-10,,4.30,2023-06-09T15:01:51
+463,SKU-BEA-00463,Pro Trainers MkI,Beauty,Skincare,Northwind,27,625.42,286.57,10.658,false,2024-08-10,2026-08-01,3.67,2024-05-29T00:07:26
+464,SKU-HEA-00464,Everyday Water Bottle MkIII,Health,Supplements,Aurora,16,1413.82,603.42,,true,2024-05-28,,,2024-05-18T03:45:33
+465,SKU-TOY-00465,Everyday Water Bottle MkIII,Toys,Plush,Solace,105,1174.80,578.47,3.093,true,2026-03-16,,,2025-12-24T00:57:34
+466,SKU-HOM-00466,Max Kettle MkI,Home & Garden,Lighting,Solace,50,1290.70,709.37,15.902,true,2019-02-16,,4.00,2019-01-06T05:35:27
+467,SKU-APP-00467,Classic Sneakers Series 2,Apparel,Outerwear,Bluepeak,74,1483.42,489.53,11.268,true,2025-03-05,,,2024-12-11T19:57:40
+468,SKU-BEA-00468,Heritage Duvet Series 2,Beauty,Fragrance,Lumen,36,1097.68,365.75,2.856,true,2021-03-08,,,2021-01-25T16:09:22
+469,SKU-ELE-00469,Premium Serum Series 5,Electronics,Wearables,Solace,,1195.93,506.48,18.342,true,2019-10-19,,3.64,2019-09-14T22:37:39
+470,SKU-APP-00470,Premium Water Bottle Series 5,Apparel,Menswear,,10,1272.54,732.86,16.882,true,2019-06-08,,,2019-04-08T08:49:04
+471,SKU-BEA-00471,Pro Speaker MkII,Beauty,Skincare,Northwind,73,1431.43,887.77,,true,2022-09-10,,,2022-08-14T21:49:07
+472,SKU-APP-00472,Premium Blender MkII,Apparel,Accessories,Aurora,40,153.93,104.53,22.883,true,2019-11-24,,3.11,2019-11-05T05:57:33
+473,SKU-HOM-00473,Signature Kettle MkIII,Home & Garden,Outdoor,Vertex,59,1004.49,323.14,8.409,true,,,3.50,2025-10-30T20:20:14
+474,SKU-HOM-00474,Heritage Water Bottle MkIII,Home & Garden,,Lumen,31,1400.23,489.10,26.993,true,2021-05-22,,,2021-03-10T10:35:00
+475,SKU-ELE-00475,Pro Desk Lamp MkI,Electronics,,Northwind,31,750.97,420.32,9.428,true,2023-04-02,,4.29,2023-02-17T17:50:07
+476,SKU-SPO-00476,Everyday Monitor MkIII,Sports,Outdoor Recreation,,,1447.92,568.16,7.960,true,2025-02-22,,,2025-01-24T12:14:01
+477,SKU-APP-00477,Essential Notebook Series 5,Apparel,,Cadence,8,702.01,373.26,3.012,true,2022-02-04,,,2021-12-13T08:29:34
+478,SKU-SPO-00478,Heritage Kettle Series 2,Sports,Team Sports,Solace,84,1407.99,954.05,10.306,true,2023-01-31,,4.25,2023-01-05T17:17:33
+479,SKU-GRO-00479,Max Water Bottle Series 5,Grocery,Pantry,Solace,34,716.75,414.78,19.627,true,2026-05-02,,4.17,2026-03-27T23:48:53
+480,SKU-HEA-00480,Heritage Desk Lamp Series 5,Health,Supplements,Ironwood,25,1315.16,422.56,3.161,true,2023-08-14,,4.17,2023-07-03T20:20:55
+481,SKU-SPO-00481,Heritage Speaker MkII,Sports,Cycling,Bluepeak,76,214.16,80.46,0.943,true,2020-12-17,,3.67,2020-10-02T13:53:19
+482,SKU-GRO-00482,Max Speaker MkII,Grocery,Snacks,Ironwood,22,680.84,430.97,14.881,true,2020-02-21,,,2019-12-31T22:55:07
+483,SKU-HOM-00483,Classic Trainers Series 5,Home & Garden,,Vertex,3,16.43,11.21,0.713,true,2026-03-04,,3.91,2025-12-24T03:44:16
+484,SKU-GRO-00484,Lite Sneakers MkIII,Grocery,Snacks,Marlow,59,1364.59,815.75,24.752,false,2022-05-19,2024-07-28,4.17,2022-04-25T05:24:43
+485,SKU-HOM-00485,Studio Headphones MkII,Home & Garden,Furniture,Cadence,86,131.98,68.48,6.253,true,2025-11-04,,3.83,2025-09-13T05:52:43
+486,SKU-HEA-00486,Lite Cookware Set Series 5,Health,Supplements,RetailX Essentials,70,1233.10,588.19,5.265,true,2022-07-30,,,2022-06-08T06:03:04
+487,SKU-ELE-00487,Essential Headphones Series 2,Electronics,Wearables,Northwind,54,1446.33,782.32,6.577,true,2022-05-05,,,2022-02-09T04:13:19
+488,SKU-GRO-00488,Compact Chair MkI,Grocery,Pantry,Lumen,66,128.98,57.29,13.436,true,2020-01-17,,,2019-10-30T21:29:02
+489,SKU-TOY-00489,Lite Headphones Series 5,Toys,Games,Vertex,19,961.38,625.95,4.916,true,2022-05-19,,4.33,2022-04-18T12:14:10
+490,SKU-GRO-00490,Premium Speaker Series 5,Grocery,Pantry,Ironwood,75,414.21,205.95,10.788,true,2020-03-29,,3.30,2020-01-31T02:08:31
+491,SKU-HEA-00491,Everyday Speaker Series 5,Health,Personal Care,Vertex,109,27.32,11.70,17.939,true,2019-09-09,,4.30,2019-08-04T00:04:25
+492,SKU-HOM-00492,Premium Trainers MkII,Home & Garden,Furniture,Kestrel,77,73.85,24.22,3.712,true,2025-10-14,,3.75,2025-07-19T02:09:05
+493,SKU-GRO-00493,Traveller Blender Series 2,Grocery,Frozen,Northwind,17,814.11,504.67,21.055,true,2023-01-11,,4.00,2022-11-13T10:04:32
+494,SKU-BEA-00494,Premium Backpack MkI,Beauty,Haircare,Halcyon,48,881.03,453.73,13.729,false,2023-01-07,2024-03-11,3.00,2022-12-25T08:46:54
+495,SKU-HEA-00495,Everyday Speaker Series 2,Health,Supplements,Halcyon,64,8.07,4.62,20.732,true,2025-07-10,,3.00,2025-05-15T18:40:35
+496,SKU-SPO-00496,Lite Cookware Set MkII,Sports,,Lumen,50,466.79,281.75,13.151,true,2025-12-21,,4.25,2025-12-13T13:35:59
+497,SKU-APP-00497,Lite Cookware Set MkII,Apparel,Outerwear,RetailX Essentials,118,437.69,265.33,12.666,false,2023-12-24,2024-12-20,3.25,2023-09-29T13:14:01
+498,SKU-HEA-00498,Everyday Headphones Series 5,Health,Personal Care,Aurora,83,1067.98,483.37,15.351,true,2026-05-22,,3.80,2026-03-22T21:33:52
+499,SKU-TOY-00499,Essential Monitor Series 2,Toys,Building Sets,Lumen,26,237.88,98.93,3.491,true,2023-05-20,,4.00,2023-03-17T23:07:29
+500,SKU-SPO-00500,Premium Kettle MkIII,Sports,Fitness,Cadence,3,1303.29,609.42,26.294,true,2022-03-11,,3.20,2022-02-03T05:52:09

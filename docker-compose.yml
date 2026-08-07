@@ -1,0 +1,243 @@
+# =============================================================================
+# EXL Change Intelligence Platform — full-infrastructure topology.
+#
+#     docker compose up --build          # http://localhost:5173
+#
+# This is the SECOND way to run the platform. The first — and the one used for
+# the demo — needs none of this: SQLite, an in-memory lineage graph and the
+# offline deterministic LLM, started with `scripts/dev.sh` or `make dev`. See
+# README.md. Use compose when you want to show the Postgres + Neo4j deployment
+# shape, or to exercise the Neo4j graph adapter behind the same GraphStore port.
+#
+# Every environment key below is a real field of `Settings` in
+# `backend/app/core/config.py`; unknown keys are silently ignored by pydantic
+# settings (`extra="ignore"`), so anything invented here would fail quietly.
+# =============================================================================
+
+name: exl-change-intelligence
+
+services:
+
+  # ------------------------------------------------------------------------- #
+  # Postgres — relational store: users, change reports, deployments,
+  # notifications, audit log, chat history.
+  # ------------------------------------------------------------------------- #
+  postgres:
+    image: postgres:16-alpine
+    container_name: exl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-exl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-exl_password}
+      POSTGRES_DB: ${POSTGRES_DB:-exl_cip}
+      # Deterministic collation so ORDER BY is identical across host platforms.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # -U and -d are required: pg_isready otherwise probes a role named after
+      # the OS user and reports the server healthy while the app's database is
+      # still being created by initdb.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-exl} -d ${POSTGRES_DB:-exl_cip}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  # ------------------------------------------------------------------------- #
+  # Neo4j — lineage graph store (the `neo4j` GraphStore adapter).
+  # Optional: with GRAPH_BACKEND=memory the backend never connects, and if it
+  # is configured but unreachable the factory falls back to memory and logs.
+  # ------------------------------------------------------------------------- #
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: exl-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: "${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-exl_password}"
+      # APOC ships in the image but is not loaded unless whitelisted here.
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_apoc_export_file_enabled: "true"
+      NEO4J_apoc_import_file_enabled: "true"
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
+      NEO4J_dbms_security_procedures_allowlist: "apoc.*"
+      # 236 nodes / 691 edges is a tiny graph. These caps keep Neo4j from
+      # reserving multiple GB of heap on a laptop that is also running the
+      # build, which is the single most common cause of a wedged demo.
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512m
+    ports:
+      - "${NEO4J_HTTP_PORT:-7474}:7474"   # Neo4j Browser
+      - "${NEO4J_BOLT_PORT:-7687}:7687"   # Bolt driver
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - neo4j_plugins:/plugins
+    healthcheck:
+      # A real Bolt round-trip through cypher-shell. The HTTP port answers well
+      # before the database can serve queries, so probing it reports ready too
+      # early and the backend's first write fails.
+      test:
+        [
+          "CMD-SHELL",
+          "cypher-shell -u ${NEO4J_USER:-neo4j} -p ${NEO4J_PASSWORD:-exl_password} 'RETURN 1' || exit 1",
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 40s
+
+  # ------------------------------------------------------------------------- #
+  # Redis — provisioned for caching and background work.
+  #
+  # HONEST NOTE: no code path reads Redis today. There is no Redis setting in
+  # `app/core/config.py`; catalog and graph are process-local caches. It is here
+  # because it is where analysis-result caching and the async re-analysis queue
+  # belong (see docs/FUTURE_WORK.md), and standing it up now keeps the topology
+  # truthful about the intended shape. Comment the service out if you want a
+  # leaner stack — nothing depends on it.
+  # ------------------------------------------------------------------------- #
+  redis:
+    image: redis:7-alpine
+    container_name: exl-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # ------------------------------------------------------------------------- #
+  # Backend — FastAPI + the agent pipeline.
+  # ------------------------------------------------------------------------- #
+  backend:
+    build:
+      # Repository root, because the image needs backend/ AND metadata/.
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    container_name: exl-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # -- Application --
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DEBUG: ${DEBUG:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      API_V1_PREFIX: /api
+      HOST: 0.0.0.0
+      PORT: 8000
+      # The browser talks to the SPA's origin and nginx proxies onward, so this
+      # only matters if you hit the published backend port directly.
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+
+      # -- Persistence -- (service name, not localhost: separate netns)
+      DATABASE_URL: >-
+        postgresql+psycopg2://${POSTGRES_USER:-exl}:${POSTGRES_PASSWORD:-exl_password}@postgres:5432/${POSTGRES_DB:-exl_cip}
+      DB_ECHO: ${DB_ECHO:-false}
+
+      # -- Graph store --
+      # Override to `memory` to run the compose stack on the in-process graph.
+      GRAPH_BACKEND: ${GRAPH_BACKEND:-neo4j}
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-exl_password}
+      NEO4J_DATABASE: ${NEO4J_DATABASE:-neo4j}
+
+      # -- LLM -- defaults to offline: the stack needs no key to be useful.
+      LLM_PROVIDER: ${LLM_PROVIDER:-offline}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4.1}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.1}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-2000}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+      # -- Security -- MUST be overridden outside a laptop.
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-exl-change-intelligence-dev-secret-change-in-production}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-480}
+      SEED_DEMO_USERS: ${SEED_DEMO_USERS:-true}
+
+      # -- Risk policy -- see docs/ARCHITECTURE.md for what each factor measures.
+      RISK_WEIGHT_BREAKING_CHANGES: ${RISK_WEIGHT_BREAKING_CHANGES:-0.28}
+      RISK_WEIGHT_ASSET_BLAST_RADIUS: ${RISK_WEIGHT_ASSET_BLAST_RADIUS:-0.20}
+      RISK_WEIGHT_CRITICALITY: ${RISK_WEIGHT_CRITICALITY:-0.22}
+      RISK_WEIGHT_ML_MODELS: ${RISK_WEIGHT_ML_MODELS:-0.12}
+      RISK_WEIGHT_DATA_CONTRACTS: ${RISK_WEIGHT_DATA_CONTRACTS:-0.10}
+      RISK_WEIGHT_PII: ${RISK_WEIGHT_PII:-0.08}
+      RISK_REJECT_THRESHOLD: ${RISK_REJECT_THRESHOLD:-85.0}
+      RISK_APPROVAL_THRESHOLD: ${RISK_APPROVAL_THRESHOLD:-55.0}
+
+      # -- Migration defaults --
+      DEFAULT_DEPRECATION_WINDOW_DAYS: ${DEFAULT_DEPRECATION_WINDOW_DAYS:-30}
+      DEFAULT_BACKFILL_BATCH_SIZE: ${DEFAULT_BACKFILL_BATCH_SIZE:-50000}
+
+      # -- Paths inside the image --
+      METADATA_DIR: /app/metadata
+      SEED_DATA_DIR: /app/seed/data
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      # Catalog mounted read-only: edit `metadata/*.json` on the host, restart
+      # the container, and the lineage graph rebuilds — no rebuild needed.
+      - ./metadata:/app/metadata:ro
+      - backend_seed:/app/seed
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 45s
+      retries: 5
+
+  # ------------------------------------------------------------------------- #
+  # Frontend — built SPA served by nginx, /api proxied to the backend.
+  # ------------------------------------------------------------------------- #
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+      args:
+        # Relative: same origin, proxied by nginx. No backend host in the bundle.
+        VITE_API_BASE_URL: /api
+    container_name: exl-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        # `service_started`, not `service_healthy`: nginx serves the shell fine
+        # while the backend finishes bootstrapping, and the SPA's loading and
+        # error states are built to handle an API that is not up yet.
+        condition: service_started
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+
+# --------------------------------------------------------------------------- #
+# Named volumes — survive `docker compose down`, removed by `down -v`
+# (which is what `make docker-down-clean` and scripts/demo-reset do).
+# --------------------------------------------------------------------------- #
+volumes:
+  postgres_data:
+  neo4j_data:
+  neo4j_logs:
+  neo4j_plugins:
+  redis_data:
+  backend_seed:

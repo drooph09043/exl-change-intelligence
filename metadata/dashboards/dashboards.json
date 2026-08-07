@@ -1,0 +1,369 @@
+{
+  "dashboards": [
+    {
+      "id": "dash_sales",
+      "name": "Sales Performance",
+      "description": "Daily trading dashboard used by the commercial team and regional directors to track bookings, basket economics and promotional efficiency by channel, region and category. Reviewed every morning in the 08:30 trading call.",
+      "owner": "analytics@retailx.com",
+      "domain": "sales",
+      "criticality": "tier_1",
+      "tool": "PowerBI",
+      "refresh_schedule": "hourly",
+      "monthly_views": 41280,
+      "upstream_dashboards": [],
+      "kpis": [
+        {
+          "id": "kpi_gross_revenue",
+          "name": "Gross Revenue",
+          "description": "Total booked order value for shipped and delivered orders, before returns. The headline trading number.",
+          "formula": "SUM(CASE WHEN orders.order_status IN ('shipped','delivered') THEN orders.total_amount ELSE 0 END)",
+          "depends_on": ["orders.total_amount", "orders.order_status", "orders.order_date"]
+        },
+        {
+          "id": "kpi_net_revenue",
+          "name": "Net Revenue",
+          "description": "Gross revenue less refunds settled in the period. The figure reconciled to the finance ledger.",
+          "formula": "SUM(orders.total_amount) - SUM(returns.refund_amount)",
+          "depends_on": ["orders.total_amount", "orders.order_status", "returns.refund_amount", "returns.return_status"]
+        },
+        {
+          "id": "kpi_average_order_value",
+          "name": "Average Order Value",
+          "description": "Mean order grand total across all non-cancelled orders in the period, split by channel.",
+          "formula": "SUM(orders.total_amount) / NULLIF(COUNT(DISTINCT orders.order_id), 0)",
+          "depends_on": ["orders.total_amount", "orders.order_id", "orders.channel", "orders.order_status"]
+        },
+        {
+          "id": "kpi_units_sold",
+          "name": "Units Sold",
+          "description": "Total units shipped in the period, sliced by merchandising category.",
+          "formula": "SUM(orders.item_count)",
+          "depends_on": ["orders.item_count", "orders.order_status", "products.category"]
+        },
+        {
+          "id": "kpi_discount_rate",
+          "name": "Discount Rate",
+          "description": "Share of gross merchandise value given away as promotional or loyalty discount.",
+          "formula": "SUM(orders.discount_amount) / NULLIF(SUM(orders.subtotal_amount), 0)",
+          "depends_on": ["orders.discount_amount", "orders.subtotal_amount", "orders.promo_code"]
+        },
+        {
+          "id": "kpi_sales_per_square_foot",
+          "name": "Sales per Square Foot",
+          "description": "Store productivity measure for physical locations, used in the estate review.",
+          "formula": "SUM(orders.total_amount) / NULLIF(SUM(stores.square_footage), 0)",
+          "depends_on": ["orders.total_amount", "orders.store_id", "stores.square_footage", "stores.region"]
+        }
+      ],
+      "depends_on": [
+        "orders.total_amount",
+        "orders.subtotal_amount",
+        "orders.discount_amount",
+        "orders.item_count",
+        "orders.order_id",
+        "orders.order_date",
+        "orders.order_status",
+        "orders.channel",
+        "orders.store_id",
+        "orders.promo_code",
+        "returns.refund_amount",
+        "returns.return_status",
+        "products.category",
+        "stores.region",
+        "stores.square_footage"
+      ]
+    },
+    {
+      "id": "dash_customer_analytics",
+      "name": "Customer Analytics",
+      "description": "Customer base health dashboard covering demographic mix, loyalty progression, lifetime value and voice-of-customer sentiment. Primary consumer of the Customer 360 mart and the churn model scores; used by CRM, loyalty and growth teams.",
+      "owner": "customer-insights@retailx.com",
+      "domain": "customer",
+      "criticality": "tier_1",
+      "tool": "Tableau",
+      "refresh_schedule": "daily",
+      "monthly_views": 22940,
+      "upstream_dashboards": [],
+      "kpis": [
+        {
+          "id": "kpi_active_customers",
+          "name": "Active Customers",
+          "description": "Distinct customers with at least one non-cancelled order in the trailing 90 days.",
+          "formula": "COUNT(DISTINCT CASE WHEN orders.order_date >= CURRENT_DATE - INTERVAL '90 days' THEN orders.customer_id END)",
+          "depends_on": ["orders.customer_id", "orders.order_date", "orders.order_status", "customers.customer_id"]
+        },
+        {
+          "id": "kpi_avg_customer_age",
+          "name": "Average Customer Age",
+          "description": "Mean age of the active customer base, tracked against the 34-42 year strategic target band.",
+          "formula": "AVG(customers.age)",
+          "depends_on": ["customers.age", "customers.customer_id"]
+        },
+        {
+          "id": "kpi_age_band_mix",
+          "name": "Age Band Mix",
+          "description": "Share of active customers in each demographic band (18-24, 25-34, 35-44, 45-54, 55+). Drives creative and assortment planning.",
+          "formula": "COUNT(*) FILTER (WHERE customers.age BETWEEN band_low AND band_high) / NULLIF(COUNT(*), 0)",
+          "depends_on": ["customers.age", "customers.customer_id", "customers.country_code"]
+        },
+        {
+          "id": "kpi_customer_lifetime_value",
+          "name": "Average Lifetime Value",
+          "description": "Mean cumulative net revenue per customer, segmented by loyalty tier.",
+          "formula": "AVG(customers.lifetime_value)",
+          "depends_on": ["customers.lifetime_value", "customers.loyalty_tier", "customers.customer_id"]
+        },
+        {
+          "id": "kpi_repeat_purchase_rate",
+          "name": "Repeat Purchase Rate",
+          "description": "Share of customers with two or more orders in the trailing 12 months.",
+          "formula": "COUNT(DISTINCT CASE WHEN order_count >= 2 THEN orders.customer_id END) / NULLIF(COUNT(DISTINCT orders.customer_id), 0)",
+          "depends_on": ["orders.customer_id", "orders.order_id", "orders.order_date", "customers.created_at"]
+        },
+        {
+          "id": "kpi_review_sentiment",
+          "name": "Review Sentiment",
+          "description": "Mean model-derived sentiment across approved product reviews, a leading indicator of churn.",
+          "formula": "AVG(CASE WHEN reviews.moderation_status = 'approved' THEN reviews.sentiment_score END)",
+          "depends_on": ["reviews.sentiment_score", "reviews.moderation_status", "reviews.rating"]
+        }
+      ],
+      "depends_on": [
+        "customers.age",
+        "customers.customer_id",
+        "customers.lifetime_value",
+        "customers.loyalty_tier",
+        "customers.created_at",
+        "customers.country_code",
+        "customers.marketing_opt_in",
+        "orders.customer_id",
+        "orders.order_id",
+        "orders.order_date",
+        "orders.order_status",
+        "orders.total_amount",
+        "reviews.sentiment_score",
+        "reviews.rating",
+        "reviews.moderation_status"
+      ]
+    },
+    {
+      "id": "dash_inventory",
+      "name": "Inventory & Availability",
+      "description": "Supply-chain control tower showing stock cover, stockout exposure, turnover and supplier reliability across the store and fulfilment-centre estate. Drives the weekly replenishment review.",
+      "owner": "supply-chain-analytics@retailx.com",
+      "domain": "supply_chain",
+      "criticality": "tier_2",
+      "tool": "Looker",
+      "refresh_schedule": "every 4 hours",
+      "monthly_views": 13760,
+      "upstream_dashboards": [],
+      "kpis": [
+        {
+          "id": "kpi_stock_availability",
+          "name": "Stock Availability",
+          "description": "Share of active SKU-location combinations with sellable stock above the safety level.",
+          "formula": "COUNT(*) FILTER (WHERE inventory.quantity_available > inventory.safety_stock) / NULLIF(COUNT(*), 0)",
+          "depends_on": ["inventory.quantity_available", "inventory.safety_stock", "products.is_active"]
+        },
+        {
+          "id": "kpi_stockout_rate",
+          "name": "Stockout Rate",
+          "description": "Share of SKU-location combinations at zero sellable stock, weighted by trailing demand.",
+          "formula": "COUNT(*) FILTER (WHERE inventory.stock_status = 'out_of_stock') / NULLIF(COUNT(*), 0)",
+          "depends_on": ["inventory.stock_status", "inventory.quantity_available", "inventory.store_id"]
+        },
+        {
+          "id": "kpi_inventory_turnover",
+          "name": "Inventory Turnover",
+          "description": "Annualised cost of goods sold divided by average inventory at cost.",
+          "formula": "SUM(orders.item_count * products.unit_cost) / NULLIF(AVG(inventory.quantity_on_hand * products.unit_cost), 0)",
+          "depends_on": ["inventory.quantity_on_hand", "products.unit_cost", "orders.item_count"]
+        },
+        {
+          "id": "kpi_days_of_supply",
+          "name": "Days of Supply",
+          "description": "Sellable stock divided by average daily unit demand, plus the supplier lead time buffer.",
+          "formula": "SUM(inventory.quantity_available) / NULLIF(AVG(daily_units), 0) + AVG(suppliers.lead_time_days)",
+          "depends_on": ["inventory.quantity_available", "suppliers.lead_time_days", "products.product_id"]
+        },
+        {
+          "id": "kpi_supplier_on_time_delivery",
+          "name": "Supplier On-Time Delivery",
+          "description": "Weighted on-time delivery rate across preferred suppliers over the trailing 90 days.",
+          "formula": "AVG(suppliers.on_time_delivery_rate)",
+          "depends_on": ["suppliers.on_time_delivery_rate", "suppliers.is_preferred", "suppliers.quality_score"]
+        },
+        {
+          "id": "kpi_delivery_exception_rate",
+          "name": "Delivery Exception Rate",
+          "description": "Share of outbound parcels in an exception or returned state with the carrier.",
+          "formula": "COUNT(*) FILTER (WHERE shipments.shipment_status IN ('exception','returned')) / NULLIF(COUNT(*), 0)",
+          "depends_on": ["shipments.shipment_status", "shipments.carrier", "shipments.estimated_delivery_date"]
+        }
+      ],
+      "depends_on": [
+        "inventory.quantity_available",
+        "inventory.quantity_on_hand",
+        "inventory.quantity_reserved",
+        "inventory.safety_stock",
+        "inventory.reorder_point",
+        "inventory.stock_status",
+        "inventory.store_id",
+        "products.unit_cost",
+        "products.is_active",
+        "products.category",
+        "products.product_id",
+        "suppliers.lead_time_days",
+        "suppliers.on_time_delivery_rate",
+        "suppliers.is_preferred",
+        "suppliers.quality_score",
+        "shipments.shipment_status",
+        "shipments.carrier",
+        "stores.region"
+      ]
+    },
+    {
+      "id": "dash_finance",
+      "name": "Finance & Payments",
+      "description": "Controller-facing dashboard for settled revenue, payment acceptance, refund leakage, fraud loss and gross margin. Feeds the month-end close pack and the quarterly audit evidence file.",
+      "owner": "finance-analytics@retailx.com",
+      "domain": "finance",
+      "criticality": "tier_1",
+      "tool": "PowerBI",
+      "refresh_schedule": "daily",
+      "monthly_views": 18450,
+      "upstream_dashboards": [],
+      "kpis": [
+        {
+          "id": "kpi_settled_payments",
+          "name": "Settled Payments",
+          "description": "Total captured payment value reconciled against acquirer settlement files.",
+          "formula": "SUM(CASE WHEN payments.payment_status = 'captured' THEN payments.amount ELSE 0 END)",
+          "depends_on": ["payments.amount", "payments.payment_status", "payments.captured_at", "payments.currency_code"]
+        },
+        {
+          "id": "kpi_payment_success_rate",
+          "name": "Payment Success Rate",
+          "description": "Share of payment attempts reaching authorised or captured state, split by processor and method.",
+          "formula": "COUNT(*) FILTER (WHERE payments.payment_status IN ('authorized','captured')) / NULLIF(COUNT(*), 0)",
+          "depends_on": ["payments.payment_status", "payments.processor", "payments.payment_method"]
+        },
+        {
+          "id": "kpi_refund_ratio",
+          "name": "Refund Ratio",
+          "description": "Refunded value as a share of settled payment value. Tracked against the 4.5% tolerance.",
+          "formula": "SUM(payments.refunded_amount) / NULLIF(SUM(payments.amount), 0)",
+          "depends_on": ["payments.refunded_amount", "payments.amount", "returns.refund_amount"]
+        },
+        {
+          "id": "kpi_gross_margin",
+          "name": "Gross Margin",
+          "description": "Revenue less cost of goods sold, in absolute currency, by category.",
+          "formula": "SUM(orders.total_amount) - SUM(orders.item_count * products.unit_cost)",
+          "depends_on": ["orders.total_amount", "orders.item_count", "products.unit_cost", "products.category"]
+        },
+        {
+          "id": "kpi_fraud_loss",
+          "name": "Fraud Loss Exposure",
+          "description": "Value of transactions flagged by the real-time fraud model that were nonetheless captured.",
+          "formula": "SUM(CASE WHEN payments.is_fraud_flagged AND payments.payment_status = 'captured' THEN payments.amount ELSE 0 END)",
+          "depends_on": ["payments.is_fraud_flagged", "payments.amount", "payments.payment_status"]
+        }
+      ],
+      "depends_on": [
+        "payments.amount",
+        "payments.refunded_amount",
+        "payments.payment_status",
+        "payments.payment_method",
+        "payments.processor",
+        "payments.captured_at",
+        "payments.currency_code",
+        "payments.is_fraud_flagged",
+        "orders.total_amount",
+        "orders.item_count",
+        "orders.currency_code",
+        "orders.order_date",
+        "products.unit_cost",
+        "products.category",
+        "returns.refund_amount",
+        "returns.restocking_fee"
+      ]
+    },
+    {
+      "id": "dash_executive",
+      "name": "Executive Scorecard",
+      "description": "Board-level scorecard rolling up the sales, customer, inventory and finance dashboards into eight company metrics. Distributed to the executive committee every Monday and shown on the office lobby screens; the most politically visible asset in the estate.",
+      "owner": "bi-cto@retailx.com",
+      "domain": "executive",
+      "criticality": "tier_1",
+      "tool": "PowerBI",
+      "refresh_schedule": "daily",
+      "monthly_views": 9310,
+      "upstream_dashboards": ["dash_sales", "dash_customer_analytics", "dash_inventory", "dash_finance"],
+      "kpis": [
+        {
+          "id": "kpi_revenue_run_rate",
+          "name": "Revenue Run Rate",
+          "description": "Annualised revenue based on the trailing 30 days of settled orders.",
+          "formula": "SUM(orders.total_amount) * 365.0 / 30.0",
+          "depends_on": ["orders.total_amount", "orders.order_date", "orders.order_status"]
+        },
+        {
+          "id": "kpi_customer_health_index",
+          "name": "Customer Health Index",
+          "description": "Composite 0-100 index blending demographic balance, lifetime value growth and predicted churn. The demographic component is computed directly from customer age.",
+          "formula": "0.4 * NORMALISE(AVG(customers.lifetime_value)) + 0.3 * AGE_BALANCE(customers.age) + 0.3 * (1 - AVG(churn_probability))",
+          "depends_on": ["customers.age", "customers.lifetime_value", "customers.customer_id", "customers.loyalty_tier"]
+        },
+        {
+          "id": "kpi_gross_margin_pct",
+          "name": "Gross Margin %",
+          "description": "Company gross margin as a percentage of revenue, the primary profitability guardrail.",
+          "formula": "(SUM(orders.total_amount) - SUM(orders.item_count * products.unit_cost)) / NULLIF(SUM(orders.total_amount), 0)",
+          "depends_on": ["orders.total_amount", "orders.item_count", "products.unit_cost"]
+        },
+        {
+          "id": "kpi_marketing_roi",
+          "name": "Marketing ROI",
+          "description": "Attributed revenue per dollar of media spend across all in-market campaigns.",
+          "formula": "SUM(marketing.attributed_revenue) / NULLIF(SUM(marketing.spend_amount), 0)",
+          "depends_on": ["marketing.attributed_revenue", "marketing.spend_amount", "marketing.channel"]
+        },
+        {
+          "id": "kpi_supply_chain_reliability",
+          "name": "Supply Chain Reliability",
+          "description": "Composite of stock availability and on-time delivery, expressed as a single reliability percentage.",
+          "formula": "0.5 * AVG(availability_pct) + 0.5 * AVG(suppliers.on_time_delivery_rate)",
+          "depends_on": ["inventory.quantity_available", "suppliers.on_time_delivery_rate", "shipments.delivered_at"]
+        },
+        {
+          "id": "kpi_cash_collected",
+          "name": "Cash Collected",
+          "description": "Total captured payment value net of refunds, the cash-basis counterpart to revenue.",
+          "formula": "SUM(payments.amount) - SUM(payments.refunded_amount)",
+          "depends_on": ["payments.amount", "payments.refunded_amount", "payments.payment_status"]
+        }
+      ],
+      "depends_on": [
+        "customers.age",
+        "customers.lifetime_value",
+        "customers.customer_id",
+        "customers.loyalty_tier",
+        "orders.total_amount",
+        "orders.item_count",
+        "orders.order_date",
+        "orders.order_status",
+        "payments.amount",
+        "payments.refunded_amount",
+        "payments.payment_status",
+        "products.unit_cost",
+        "inventory.quantity_available",
+        "suppliers.on_time_delivery_rate",
+        "shipments.delivered_at",
+        "marketing.attributed_revenue",
+        "marketing.spend_amount",
+        "marketing.channel"
+      ]
+    }
+  ]
+}

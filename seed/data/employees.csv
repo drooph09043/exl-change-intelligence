@@ -1,0 +1,301 @@
+employee_id,employee_number,first_name,last_name,work_email,store_id,job_title,department,hire_date,termination_date,employment_status,annual_salary,manager_id
+1,EMP000001,Roger,Ramos,roger.ramos1@retailx.com,1,Store Manager,Store Operations,2020-07-02,,active,225382.74,
+2,EMP000002,Matthew,Vaughan,matthew.vaughan2@retailx.com,2,Store Manager,Store Operations,2018-05-05,,on_leave,46654.01,
+3,EMP000003,Priscilla,Jones,priscilla.jones3@retailx.com,3,Store Manager,Store Operations,2018-03-23,,active,171963.00,
+4,EMP000004,Elizabeth,Sullivan,elizabeth.sullivan4@retailx.com,4,Store Manager,Store Operations,2026-04-11,,on_leave,58137.33,2
+5,EMP000005,Andrea,Brewer,andrea.brewer5@retailx.com,5,Store Manager,Store Operations,2025-09-30,,active,53102.24,3
+6,EMP000006,Sherri,Vance,sherri.vance6@retailx.com,6,Store Manager,Store Operations,2019-07-15,,active,153006.68,2
+7,EMP000007,Corey,French,corey.french7@retailx.com,7,Store Manager,Store Operations,2022-08-28,2025-08-04,terminated,52049.43,1
+8,EMP000008,Kevin,Hill,kevin.hill8@retailx.com,8,Store Manager,Store Operations,2021-03-05,,active,203019.29,1
+9,EMP000009,Timothy,Hale,timothy.hale9@retailx.com,9,Store Manager,Store Operations,2018-09-06,,active,123251.67,2
+10,EMP000010,Brian,Garza,brian.garza10@retailx.com,10,Store Manager,Store Operations,2019-12-14,,on_leave,61922.98,2
+11,EMP000011,Lisa,Harris,lisa.harris11@retailx.com,11,Store Manager,Store Operations,2019-02-12,2022-08-29,terminated,203868.88,2
+12,EMP000012,Tommy,Cole,tommy.cole12@retailx.com,12,Store Manager,Store Operations,2020-08-05,,active,98199.29,2
+13,EMP000013,Anthony,Davies,anthony.davies13@retailx.com,13,Store Manager,Store Operations,2023-09-01,,active,125435.38,7
+14,EMP000014,Brittany,Ball,brittany.ball14@retailx.com,14,Store Manager,Store Operations,2021-08-05,,active,205227.23,3
+15,EMP000015,David,Sullivan,david.sullivan15@retailx.com,15,Store Manager,Store Operations,2021-06-21,,active,118054.35,2
+16,EMP000016,Elizabeth,Shea,elizabeth.shea16@retailx.com,16,Store Manager,Store Operations,2018-02-09,,active,238728.66,7
+17,EMP000017,Tasha,Townsend,tasha.townsend17@retailx.com,17,Store Manager,Store Operations,2024-05-27,,active,,9
+18,EMP000018,Anthony,Hernandez,anthony.hernandez18@retailx.com,18,Store Manager,Store Operations,2017-06-22,,active,121244.10,11
+19,EMP000019,Suzanne,Walters,suzanne.walters19@retailx.com,19,Store Manager,Store Operations,2017-11-05,,active,69375.15,7
+20,EMP000020,Tanya,Curry,tanya.curry20@retailx.com,20,Store Manager,Store Operations,2020-03-14,,active,125341.83,12
+21,EMP000021,Barbara,Brewer,barbara.brewer21@retailx.com,21,Store Manager,Store Operations,2019-11-05,,active,46611.13,5
+22,EMP000022,Patrick,Fuentes,patrick.fuentes22@retailx.com,22,Store Manager,Store Operations,2017-06-26,,active,31935.26,11
+23,EMP000023,Darryl,Macdonald,darryl.macdonald23@retailx.com,23,Store Manager,Store Operations,2018-04-26,,active,129754.38,5
+24,EMP000024,Robert,Chavez,robert.chavez24@retailx.com,24,Store Manager,Store Operations,2015-02-25,,active,,6
+25,EMP000025,David,Francis,david.francis25@retailx.com,25,Store Manager,Store Operations,2025-05-30,,on_leave,215900.05,3
+26,EMP000026,Veronica,Gutierrez,veronica.gutierrez26@retailx.com,26,Store Manager,Store Operations,2021-07-18,,active,74572.92,1
+27,EMP000027,Stephanie,Smith,stephanie.smith27@retailx.com,27,Store Manager,Store Operations,2018-01-06,,active,210947.45,8
+28,EMP000028,Wendy,Francis,wendy.francis28@retailx.com,28,Store Manager,Store Operations,2018-03-29,,active,187463.23,4
+29,EMP000029,Rose,Ramirez,rose.ramirez29@retailx.com,29,Store Manager,Store Operations,2018-07-06,,active,88721.40,10
+30,EMP000030,Lisa,Dorsey,lisa.dorsey30@retailx.com,30,Store Manager,Store Operations,2016-06-12,,active,194910.58,7
+31,EMP000031,Dennis,Sweeney,dennis.sweeney31@retailx.com,31,Store Manager,Store Operations,2024-12-30,,active,78017.88,4
+32,EMP000032,David,Frazier,david.frazier32@retailx.com,32,Store Manager,Store Operations,2018-03-01,,on_leave,31929.68,9
+33,EMP000033,Tiffany,Adams,tiffany.adams33@retailx.com,33,Store Manager,Store Operations,2016-07-09,2026-06-04,terminated,234117.75,3
+34,EMP000034,Brianna,Williams,brianna.williams34@retailx.com,34,Store Manager,Store Operations,2016-02-10,2024-03-08,terminated,138723.28,11
+35,EMP000035,Rachel,Clark,rachel.clark35@retailx.com,35,Store Manager,Store Operations,2021-01-11,,active,217111.06,5
+36,EMP000036,Samuel,Henderson,samuel.henderson36@retailx.com,36,Store Manager,Store Operations,2019-07-30,,active,127590.80,4
+37,EMP000037,Jeffrey,Fisher,jeffrey.fisher37@retailx.com,37,Store Manager,Store Operations,2023-07-23,,active,240145.05,9
+38,EMP000038,Michael,Yang,michael.yang38@retailx.com,38,Store Manager,Store Operations,2024-02-08,,active,180224.74,12
+39,EMP000039,Clayton,Lin,clayton.lin39@retailx.com,39,Store Manager,Store Operations,2023-07-24,,active,85183.64,6
+40,EMP000040,Christina,Murphy,christina.murphy40@retailx.com,40,Store Manager,Store Operations,2021-06-05,2026-05-05,terminated,151330.33,10
+41,EMP000041,Cynthia,Hill,cynthia.hill41@retailx.com,41,Store Manager,Store Operations,2023-04-27,2024-11-20,terminated,42127.69,10
+42,EMP000042,Richard,Hill,richard.hill42@retailx.com,42,Store Manager,Store Operations,2019-03-23,,active,216573.45,10
+43,EMP000043,Anthony,Martin,anthony.martin43@retailx.com,43,Store Manager,Store Operations,2019-11-02,,active,,11
+44,EMP000044,John,Garrison,john.garrison44@retailx.com,44,Store Manager,Store Operations,2015-01-12,,active,54481.03,6
+45,EMP000045,Bryan,Torres,bryan.torres45@retailx.com,45,Store Manager,Store Operations,2022-10-01,,active,222439.45,9
+46,EMP000046,Randall,Ward,randall.ward46@retailx.com,46,Store Manager,Store Operations,2016-05-10,,active,143119.45,1
+47,EMP000047,Nicole,Taylor,nicole.taylor47@retailx.com,47,Store Manager,Store Operations,2026-06-10,,active,92170.03,12
+48,EMP000048,Lisa,Li,lisa.li48@retailx.com,48,Store Manager,Store Operations,2016-07-16,,active,44669.12,1
+49,EMP000049,Daniel,Reyes,daniel.reyes49@retailx.com,49,Store Manager,Store Operations,2024-02-10,,active,178040.17,9
+50,EMP000050,Tracy,Anderson,tracy.anderson50@retailx.com,50,Store Manager,Store Operations,2022-06-01,,active,89730.26,11
+51,EMP000051,Jeffery,Bradley,jeffery.bradley51@retailx.com,1,Stock Associate,Store Operations,2019-11-19,,active,139216.77,8
+52,EMP000052,Kimberly,Kelly,kimberly.kelly52@retailx.com,2,Sales Associate,Store Operations,2015-12-15,,active,117309.60,1
+53,EMP000053,Rebecca,James,rebecca.james53@retailx.com,3,Senior Sales Associate,Store Operations,2023-07-26,,active,205547.33,2
+54,EMP000054,Cheryl,Rogers,cheryl.rogers54@retailx.com,4,Visual Merchandiser,Store Operations,2020-11-22,,active,221155.53,10
+55,EMP000055,Brandi,Moore,brandi.moore55@retailx.com,5,Shift Supervisor,Store Operations,2017-04-25,,active,150573.47,10
+56,EMP000056,Ian,Jennings,ian.jennings56@retailx.com,6,Stock Associate,Store Operations,2019-08-04,,active,53834.46,2
+57,EMP000057,Nicholas,Gilmore,nicholas.gilmore57@retailx.com,7,Visual Merchandiser,Store Operations,2023-09-28,,active,,9
+58,EMP000058,Lisa,Evans,lisa.evans58@retailx.com,8,Assistant Store Manager,Store Operations,2016-12-02,,active,113471.34,8
+59,EMP000059,Brady,Robinson,brady.robinson59@retailx.com,9,Senior Sales Associate,Store Operations,2019-07-17,,active,132968.95,3
+60,EMP000060,Michele,Mcguire,michele.mcguire60@retailx.com,10,Assistant Store Manager,Store Operations,2022-03-17,,on_leave,,6
+61,EMP000061,Lisa,Morris,lisa.morris61@retailx.com,11,Visual Merchandiser,Store Operations,2019-08-30,,active,146371.36,5
+62,EMP000062,Teresa,Paul,teresa.paul62@retailx.com,12,Visual Merchandiser,Store Operations,2022-10-23,,active,147722.52,8
+63,EMP000063,Matthew,Brown,matthew.brown63@retailx.com,13,Sales Associate,Store Operations,2023-03-11,2024-07-29,terminated,195879.24,10
+64,EMP000064,Jennifer,Clark,jennifer.clark64@retailx.com,14,Visual Merchandiser,Store Operations,2018-09-02,,active,61393.62,7
+65,EMP000065,Sharon,Schmitt,sharon.schmitt65@retailx.com,15,Cashier,Store Operations,2025-10-27,,active,101673.69,1
+66,EMP000066,Kimberly,Schaefer,kimberly.schaefer66@retailx.com,16,Shift Supervisor,Store Operations,2021-01-05,2023-05-31,terminated,216967.49,9
+67,EMP000067,Jonathan,Dunn,jonathan.dunn67@retailx.com,17,Assistant Store Manager,Store Operations,2019-07-21,,active,64724.32,9
+68,EMP000068,Timothy,White,timothy.white68@retailx.com,18,Shift Supervisor,Store Operations,2025-05-16,,active,150877.58,7
+69,EMP000069,Renee,Perez,renee.perez69@retailx.com,19,Stock Associate,Store Operations,2019-12-28,,active,204555.31,2
+70,EMP000070,Aaron,Harrison,aaron.harrison70@retailx.com,20,Stock Associate,Store Operations,2016-05-20,,active,110311.97,3
+71,EMP000071,John,Hall,john.hall71@retailx.com,21,Senior Sales Associate,Store Operations,2024-07-29,,active,147494.86,4
+72,EMP000072,Johnny,Ward,johnny.ward72@retailx.com,22,Shift Supervisor,Store Operations,2019-04-14,2019-05-15,terminated,,9
+73,EMP000073,Nicholas,Stevenson,nicholas.stevenson73@retailx.com,23,Cashier,Store Operations,2017-10-25,2017-11-26,terminated,208331.40,11
+74,EMP000074,Christopher,Parks,christopher.parks74@retailx.com,24,Visual Merchandiser,Store Operations,2018-10-03,2024-01-31,terminated,190835.63,8
+75,EMP000075,Kelly,Gallegos,kelly.gallegos75@retailx.com,25,Shift Supervisor,Store Operations,2017-08-11,,active,99274.44,9
+76,EMP000076,Eduardo,Davis,eduardo.davis76@retailx.com,26,Stock Associate,Store Operations,2025-10-17,,active,197969.81,7
+77,EMP000077,Jose,Harrington,jose.harrington77@retailx.com,27,Assistant Store Manager,Store Operations,2015-03-16,,active,41282.69,2
+78,EMP000078,Stephen,Holmes,stephen.holmes78@retailx.com,28,Sales Associate,Store Operations,2021-04-05,,active,135616.00,5
+79,EMP000079,Brittany,Stewart,brittany.stewart79@retailx.com,29,Stock Associate,Store Operations,2016-03-04,,active,206833.27,11
+80,EMP000080,Bryan,Golden,bryan.golden80@retailx.com,30,Stock Associate,Store Operations,2025-01-14,2025-04-20,terminated,198712.49,10
+81,EMP000081,Alan,Smith,alan.smith81@retailx.com,31,Cashier,Store Operations,2017-09-16,,active,54184.00,10
+82,EMP000082,Marco,Sanchez,marco.sanchez82@retailx.com,32,Senior Sales Associate,Store Operations,2024-10-03,,active,128425.42,7
+83,EMP000083,Tyler,Graham,tyler.graham83@retailx.com,33,Senior Sales Associate,Store Operations,2015-12-04,,active,143139.25,12
+84,EMP000084,Cody,Lee,cody.lee84@retailx.com,34,Sales Associate,Store Operations,2019-05-19,,active,162608.56,5
+85,EMP000085,Holly,Brock,holly.brock85@retailx.com,35,Senior Sales Associate,Store Operations,2018-06-05,,active,,5
+86,EMP000086,Wayne,Brown,wayne.brown86@retailx.com,36,Stock Associate,Store Operations,2023-07-13,,active,129203.11,6
+87,EMP000087,Jennifer,Herrera,jennifer.herrera87@retailx.com,37,Sales Associate,Store Operations,2019-02-06,,active,193691.16,2
+88,EMP000088,Tammy,Miller,tammy.miller88@retailx.com,38,Sales Associate,Store Operations,2015-04-23,,active,133343.52,6
+89,EMP000089,Jamie,Miller,jamie.miller89@retailx.com,39,Sales Associate,Store Operations,2024-06-17,,active,199758.44,2
+90,EMP000090,Christopher,Brown,christopher.brown90@retailx.com,40,Visual Merchandiser,Store Operations,2017-07-29,,active,181249.19,6
+91,EMP000091,Jeremy,Olson,jeremy.olson91@retailx.com,41,Assistant Store Manager,Store Operations,2016-07-25,,active,37576.22,3
+92,EMP000092,Robert,Welch,robert.welch92@retailx.com,42,Assistant Store Manager,Store Operations,2018-01-11,,active,75712.07,9
+93,EMP000093,Sierra,Smith,sierra.smith93@retailx.com,43,Senior Sales Associate,Store Operations,2025-07-10,2026-05-12,terminated,227561.96,8
+94,EMP000094,Lauren,Jones,lauren.jones94@retailx.com,44,Sales Associate,Store Operations,2019-12-17,,active,75301.42,9
+95,EMP000095,Stephen,Williams,stephen.williams95@retailx.com,45,Cashier,Store Operations,2017-01-05,,active,117224.81,2
+96,EMP000096,Emily,Mccoy,emily.mccoy96@retailx.com,46,Visual Merchandiser,Store Operations,2017-01-21,,active,222796.75,7
+97,EMP000097,Luke,Turner,luke.turner97@retailx.com,47,Visual Merchandiser,Store Operations,2024-04-11,2025-05-12,terminated,82373.94,5
+98,EMP000098,Mark,Gibson,mark.gibson98@retailx.com,48,Sales Associate,Store Operations,2015-07-11,,on_leave,,2
+99,EMP000099,Brian,May,brian.may99@retailx.com,49,Cashier,Store Operations,2018-02-14,,active,62298.08,7
+100,EMP000100,Denise,Smith,denise.smith100@retailx.com,50,Visual Merchandiser,Store Operations,2018-03-13,,active,214678.65,9
+101,EMP000101,Michelle,Short,michelle.short101@retailx.com,1,Visual Merchandiser,Store Operations,2018-09-29,2024-04-30,terminated,31559.34,11
+102,EMP000102,Diane,Sanchez,diane.sanchez102@retailx.com,2,Shift Supervisor,Store Operations,2015-10-13,,active,61227.55,12
+103,EMP000103,Lindsey,Jones,lindsey.jones103@retailx.com,3,Visual Merchandiser,Store Operations,2023-10-14,,active,190704.56,2
+104,EMP000104,Sheri,White,sheri.white104@retailx.com,4,Shift Supervisor,Store Operations,2015-05-28,,active,194857.69,10
+105,EMP000105,Julia,Smith,julia.smith105@retailx.com,5,Senior Sales Associate,Store Operations,2019-09-08,,on_leave,116737.90,8
+106,EMP000106,Arthur,Lopez,arthur.lopez106@retailx.com,6,Stock Associate,Store Operations,2019-07-25,,active,73403.56,11
+107,EMP000107,Brian,Haley,brian.haley107@retailx.com,7,Sales Associate,Store Operations,2022-03-12,2025-11-13,terminated,183532.43,4
+108,EMP000108,Ryan,Rogers,ryan.rogers108@retailx.com,8,Shift Supervisor,Store Operations,2019-07-07,,active,,2
+109,EMP000109,Deborah,Dunlap,deborah.dunlap109@retailx.com,9,Assistant Store Manager,Store Operations,2015-11-09,,active,156969.88,9
+110,EMP000110,Renee,Smith,renee.smith110@retailx.com,10,Assistant Store Manager,Store Operations,2024-12-15,,active,232269.66,12
+111,EMP000111,Mark,Guerra,mark.guerra111@retailx.com,11,Shift Supervisor,Store Operations,2016-01-07,,active,,11
+112,EMP000112,Gary,Yang,gary.yang112@retailx.com,12,Sales Associate,Store Operations,2022-07-18,,active,147363.60,5
+113,EMP000113,Cody,Kramer,cody.kramer113@retailx.com,13,Visual Merchandiser,Store Operations,2019-01-16,,active,80244.64,1
+114,EMP000114,Anthony,Ortiz,anthony.ortiz114@retailx.com,14,Senior Sales Associate,Store Operations,2019-12-17,,active,82882.48,7
+115,EMP000115,Benjamin,Edwards,benjamin.edwards115@retailx.com,15,Cashier,Store Operations,2023-11-05,,active,199818.11,11
+116,EMP000116,Jonathan,Rodgers,jonathan.rodgers116@retailx.com,16,Assistant Store Manager,Store Operations,2018-02-27,2025-09-20,terminated,45290.88,11
+117,EMP000117,Ashley,Smith,ashley.smith117@retailx.com,17,Shift Supervisor,Store Operations,2021-10-22,,active,,12
+118,EMP000118,Tonya,Morales,tonya.morales118@retailx.com,18,Shift Supervisor,Store Operations,2025-04-13,,on_leave,,6
+119,EMP000119,Patricia,Harris,patricia.harris119@retailx.com,19,Sales Associate,Store Operations,2016-08-30,2026-05-05,terminated,105654.23,2
+120,EMP000120,Jody,Taylor,jody.taylor120@retailx.com,20,Visual Merchandiser,Store Operations,2019-10-08,,active,215471.84,12
+121,EMP000121,Derek,Taylor,derek.taylor121@retailx.com,21,Cashier,Store Operations,2026-03-01,2026-06-23,terminated,240448.64,10
+122,EMP000122,Benjamin,Esparza,benjamin.esparza122@retailx.com,22,Assistant Store Manager,Store Operations,2017-10-23,,active,160770.48,3
+123,EMP000123,Jesse,Madden,jesse.madden123@retailx.com,23,Cashier,Store Operations,2024-03-01,,active,193098.18,6
+124,EMP000124,David,Ortega,david.ortega124@retailx.com,24,Assistant Store Manager,Store Operations,2024-02-09,,active,216489.62,7
+125,EMP000125,Brandon,Gray,brandon.gray125@retailx.com,25,Visual Merchandiser,Store Operations,2026-02-13,,active,147136.26,3
+126,EMP000126,Diana,Davis,diana.davis126@retailx.com,26,Sales Associate,Store Operations,2024-03-09,2025-05-25,terminated,173267.49,9
+127,EMP000127,Elizabeth,Austin,elizabeth.austin127@retailx.com,27,Senior Sales Associate,Store Operations,2015-07-25,,active,197050.48,11
+128,EMP000128,Brandon,Jones,brandon.jones128@retailx.com,28,Stock Associate,Store Operations,2018-08-19,,active,65007.88,7
+129,EMP000129,Katherine,Scott,katherine.scott129@retailx.com,29,Cashier,Store Operations,2024-09-15,,active,141184.04,9
+130,EMP000130,Kristopher,Walker,kristopher.walker130@retailx.com,30,Visual Merchandiser,Store Operations,2019-05-19,,active,115567.13,7
+131,EMP000131,Craig,Perez,craig.perez131@retailx.com,31,Shift Supervisor,Store Operations,2022-04-19,,active,,9
+132,EMP000132,Grant,White,grant.white132@retailx.com,32,Visual Merchandiser,Store Operations,2015-01-10,,active,204002.63,10
+133,EMP000133,Nicholas,Dudley,nicholas.dudley133@retailx.com,33,Visual Merchandiser,Store Operations,2017-05-23,,active,133778.26,6
+134,EMP000134,Laura,Moore,laura.moore134@retailx.com,34,Sales Associate,Store Operations,2024-09-27,,active,112358.93,10
+135,EMP000135,Jessica,King,jessica.king135@retailx.com,35,Assistant Store Manager,Store Operations,2019-03-24,2023-05-14,terminated,98856.78,12
+136,EMP000136,Marisa,Jenkins,marisa.jenkins136@retailx.com,36,Assistant Store Manager,Store Operations,2021-07-15,,active,233706.05,8
+137,EMP000137,Justin,Martinez,justin.martinez137@retailx.com,37,Cashier,Store Operations,2022-05-28,,active,45973.80,10
+138,EMP000138,Kevin,Mason,kevin.mason138@retailx.com,38,Shift Supervisor,Store Operations,2018-02-17,,active,106096.64,6
+139,EMP000139,Kenneth,Brock,kenneth.brock139@retailx.com,39,Assistant Store Manager,Store Operations,2024-11-28,,active,96991.15,2
+140,EMP000140,Chelsea,Patterson,chelsea.patterson140@retailx.com,40,Cashier,Store Operations,2015-11-23,,active,40327.59,11
+141,EMP000141,Adam,Baker,adam.baker141@retailx.com,41,Stock Associate,Store Operations,2019-02-17,,active,69722.67,10
+142,EMP000142,William,Jordan,william.jordan142@retailx.com,42,Cashier,Store Operations,2026-01-11,,active,,8
+143,EMP000143,Joseph,Mcgee,joseph.mcgee143@retailx.com,43,Stock Associate,Store Operations,2020-03-27,,active,34855.82,3
+144,EMP000144,Jessica,Aguilar,jessica.aguilar144@retailx.com,44,Assistant Store Manager,Store Operations,2018-05-17,,active,139535.62,1
+145,EMP000145,Michael,Kim,michael.kim145@retailx.com,45,Shift Supervisor,Store Operations,2015-10-27,,active,238374.38,3
+146,EMP000146,Shawn,Santiago,shawn.santiago146@retailx.com,46,Cashier,Store Operations,2022-09-28,,active,213110.16,3
+147,EMP000147,Colleen,Camacho,colleen.camacho147@retailx.com,47,Cashier,Store Operations,2019-09-28,,on_leave,113270.54,11
+148,EMP000148,John,Stanley,john.stanley148@retailx.com,48,Assistant Store Manager,Store Operations,2015-04-26,,active,35239.97,8
+149,EMP000149,Andrea,Weber,andrea.weber149@retailx.com,49,Sales Associate,Store Operations,2020-11-17,,active,121623.55,7
+150,EMP000150,Gregory,Kennedy,gregory.kennedy150@retailx.com,50,Senior Sales Associate,Store Operations,2025-02-17,,active,,8
+151,EMP000151,Jesse,Sullivan,jesse.sullivan151@retailx.com,1,Stock Associate,Store Operations,2021-06-23,2025-05-21,terminated,198325.45,6
+152,EMP000152,Kim,Cook,kim.cook152@retailx.com,2,Assistant Store Manager,Store Operations,2021-03-23,,active,,11
+153,EMP000153,Gregory,Reyes,gregory.reyes153@retailx.com,3,Senior Sales Associate,Store Operations,2024-02-29,,active,185157.28,8
+154,EMP000154,Susan,Watson,susan.watson154@retailx.com,4,Visual Merchandiser,Store Operations,2026-01-25,,active,85174.53,6
+155,EMP000155,Marvin,Boone,marvin.boone155@retailx.com,5,Senior Sales Associate,Store Operations,2019-12-02,,active,112494.89,12
+156,EMP000156,Joseph,Gallagher,joseph.gallagher156@retailx.com,6,Cashier,Store Operations,2024-05-28,,active,190973.20,9
+157,EMP000157,Peter,Moore,peter.moore157@retailx.com,7,Senior Sales Associate,Store Operations,2026-05-17,,active,214216.02,5
+158,EMP000158,Kristin,Brennan,kristin.brennan158@retailx.com,8,Stock Associate,Store Operations,2022-12-07,,active,213900.66,7
+159,EMP000159,William,Harvey,william.harvey159@retailx.com,9,Shift Supervisor,Store Operations,2026-02-07,,active,141763.23,7
+160,EMP000160,Robert,Evans,robert.evans160@retailx.com,10,Sales Associate,Store Operations,2018-06-21,,active,132171.13,11
+161,EMP000161,Joseph,Patton,joseph.patton161@retailx.com,11,Visual Merchandiser,Store Operations,2025-07-29,,active,,9
+162,EMP000162,Mike,Wright,mike.wright162@retailx.com,12,Senior Sales Associate,Store Operations,2020-06-23,,active,203094.92,11
+163,EMP000163,Melinda,Wolfe,melinda.wolfe163@retailx.com,13,Visual Merchandiser,Store Operations,2019-11-29,,active,83184.98,11
+164,EMP000164,Erik,Humphrey,erik.humphrey164@retailx.com,14,Stock Associate,Store Operations,2024-09-01,2025-08-12,terminated,36088.75,9
+165,EMP000165,Kimberly,Rush,kimberly.rush165@retailx.com,15,Stock Associate,Store Operations,2021-11-12,,active,185236.43,1
+166,EMP000166,Sandra,Long,sandra.long166@retailx.com,16,Visual Merchandiser,Store Operations,2018-12-07,,active,187822.70,7
+167,EMP000167,Jennifer,Estrada,jennifer.estrada167@retailx.com,17,Assistant Store Manager,Store Operations,2016-02-27,,active,241963.68,5
+168,EMP000168,Matthew,Hoffman,matthew.hoffman168@retailx.com,18,Visual Merchandiser,Store Operations,2019-05-30,,active,79637.18,12
+169,EMP000169,Holly,Lyons,holly.lyons169@retailx.com,19,Stock Associate,Store Operations,2026-01-01,2026-06-01,terminated,199732.36,6
+170,EMP000170,Rickey,Gill,rickey.gill170@retailx.com,20,Senior Sales Associate,Store Operations,2015-02-13,,active,60469.35,1
+171,EMP000171,Nicole,Ray,nicole.ray171@retailx.com,21,Visual Merchandiser,Store Operations,2022-11-20,,active,178473.32,1
+172,EMP000172,Pamela,Adkins,pamela.adkins172@retailx.com,22,Stock Associate,Store Operations,2015-02-13,,active,70588.16,6
+173,EMP000173,Eric,Harris,eric.harris173@retailx.com,23,Visual Merchandiser,Store Operations,2017-02-14,,active,44852.26,6
+174,EMP000174,Renee,Fischer,renee.fischer174@retailx.com,24,Cashier,Store Operations,2020-12-13,,active,80763.64,11
+175,EMP000175,Paul,Bradshaw,paul.bradshaw175@retailx.com,25,Sales Associate,Store Operations,2026-01-13,,active,201662.27,6
+176,EMP000176,Edward,Garcia,edward.garcia176@retailx.com,26,Stock Associate,Store Operations,2017-04-07,,active,154286.35,4
+177,EMP000177,Thomas,Moore,thomas.moore177@retailx.com,27,Senior Sales Associate,Store Operations,2018-10-02,,active,205862.62,3
+178,EMP000178,Stephen,Newman,stephen.newman178@retailx.com,28,Sales Associate,Store Operations,2024-09-30,,on_leave,,7
+179,EMP000179,Sarah,Tapia,sarah.tapia179@retailx.com,29,Shift Supervisor,Store Operations,2022-09-22,,active,137124.78,1
+180,EMP000180,Julie,Payne,julie.payne180@retailx.com,30,Visual Merchandiser,Store Operations,2019-04-30,,active,93606.90,11
+181,EMP000181,Jeffrey,Nelson,jeffrey.nelson181@retailx.com,31,Assistant Store Manager,Store Operations,2020-10-31,,active,,7
+182,EMP000182,Shelby,Mitchell,shelby.mitchell182@retailx.com,32,Shift Supervisor,Store Operations,2016-10-28,,active,133000.20,6
+183,EMP000183,Amy,Porter,amy.porter183@retailx.com,33,Senior Sales Associate,Store Operations,2022-09-23,,on_leave,78062.78,6
+184,EMP000184,Ruben,Barnett,ruben.barnett184@retailx.com,34,Cashier,Store Operations,2015-09-18,2020-05-25,terminated,147376.68,3
+185,EMP000185,Anthony,Glover,anthony.glover185@retailx.com,35,Assistant Store Manager,Store Operations,2024-05-02,,active,113448.05,4
+186,EMP000186,Phillip,Ryan,phillip.ryan186@retailx.com,36,Shift Supervisor,Store Operations,2018-02-28,,on_leave,132784.33,11
+187,EMP000187,Kenneth,Ruiz,kenneth.ruiz187@retailx.com,37,Cashier,Store Operations,2018-10-02,,active,68193.16,5
+188,EMP000188,Danielle,Gilbert,danielle.gilbert188@retailx.com,38,Cashier,Store Operations,2015-08-28,,active,239801.26,9
+189,EMP000189,Karen,Blake,karen.blake189@retailx.com,39,Stock Associate,Store Operations,2024-12-04,,active,230642.59,1
+190,EMP000190,Kristin,Jones,kristin.jones190@retailx.com,40,Cashier,Store Operations,2020-04-05,,active,200081.32,7
+191,EMP000191,Cole,Dalton,cole.dalton191@retailx.com,41,Sales Associate,Store Operations,2022-07-19,2024-12-27,terminated,43693.69,12
+192,EMP000192,Emily,Porter,emily.porter192@retailx.com,42,Senior Sales Associate,Store Operations,2015-09-28,,active,157297.02,12
+193,EMP000193,Craig,Prince,craig.prince193@retailx.com,43,Sales Associate,Store Operations,2017-10-25,2025-09-16,terminated,79698.70,12
+194,EMP000194,Zachary,Gonzalez,zachary.gonzalez194@retailx.com,44,Shift Supervisor,Store Operations,2017-04-02,2025-10-12,terminated,80038.47,4
+195,EMP000195,Steven,Johnson,steven.johnson195@retailx.com,45,Shift Supervisor,Store Operations,2015-11-16,,active,50356.62,6
+196,EMP000196,Andrew,Drake,andrew.drake196@retailx.com,46,Senior Sales Associate,Store Operations,2018-06-05,,active,82850.40,6
+197,EMP000197,Thomas,Gray,thomas.gray197@retailx.com,47,Senior Sales Associate,Store Operations,2023-03-24,,active,68600.71,11
+198,EMP000198,Thomas,Martin,thomas.martin198@retailx.com,48,Stock Associate,Store Operations,2020-05-03,,active,108427.74,5
+199,EMP000199,Maria,Smith,maria.smith199@retailx.com,49,Senior Sales Associate,Store Operations,2024-11-30,,active,44679.60,3
+200,EMP000200,Cody,Herrera,cody.herrera200@retailx.com,50,Stock Associate,Store Operations,2022-06-10,,active,165544.11,1
+201,EMP000201,Rodney,Olson,rodney.olson201@retailx.com,1,Sales Associate,Store Operations,2016-12-01,,active,95019.09,12
+202,EMP000202,Angela,Dawson,angela.dawson202@retailx.com,2,Cashier,Store Operations,2023-05-14,,active,177734.66,2
+203,EMP000203,Angela,Taylor,angela.taylor203@retailx.com,3,Shift Supervisor,Store Operations,2018-07-12,,active,56402.30,10
+204,EMP000204,Jessica,Berry,jessica.berry204@retailx.com,4,Stock Associate,Store Operations,2017-06-01,,active,156092.97,7
+205,EMP000205,David,Krause,david.krause205@retailx.com,5,Stock Associate,Store Operations,2025-07-02,,active,,7
+206,EMP000206,Tiffany,Sanders,tiffany.sanders206@retailx.com,6,Senior Sales Associate,Store Operations,2016-06-14,2018-11-06,terminated,211156.52,3
+207,EMP000207,James,Tate,james.tate207@retailx.com,7,Sales Associate,Store Operations,2016-11-18,,active,79917.83,12
+208,EMP000208,Krista,Ramos,krista.ramos208@retailx.com,8,Visual Merchandiser,Store Operations,2018-07-02,,active,115973.03,10
+209,EMP000209,Ivan,Day,ivan.day209@retailx.com,9,Assistant Store Manager,Store Operations,2022-03-28,,active,197495.01,11
+210,EMP000210,Mary,Goodman,mary.goodman210@retailx.com,10,Assistant Store Manager,Store Operations,2015-08-13,,active,127561.27,10
+211,EMP000211,Victoria,Chen,victoria.chen211@retailx.com,11,Assistant Store Manager,Store Operations,2024-12-04,,active,189463.81,6
+212,EMP000212,Paul,Park,paul.park212@retailx.com,12,Shift Supervisor,Store Operations,2016-10-29,,active,89671.11,4
+213,EMP000213,Maxwell,Sullivan,maxwell.sullivan213@retailx.com,13,Assistant Store Manager,Store Operations,2015-03-30,,active,197088.34,3
+214,EMP000214,Sally,Lee,sally.lee214@retailx.com,14,Cashier,Store Operations,2020-06-26,,active,220829.63,9
+215,EMP000215,Daniel,Taylor,daniel.taylor215@retailx.com,15,Stock Associate,Store Operations,2021-12-15,,active,98668.59,1
+216,EMP000216,Sarah,Valencia,sarah.valencia216@retailx.com,16,Cashier,Store Operations,2025-02-28,,active,197729.84,1
+217,EMP000217,Brianna,Lam,brianna.lam217@retailx.com,17,Senior Sales Associate,Store Operations,2015-03-15,,active,89452.50,12
+218,EMP000218,Alexander,Foster,alexander.foster218@retailx.com,18,Stock Associate,Store Operations,2025-04-24,,active,145804.47,5
+219,EMP000219,Ashley,Wagner,ashley.wagner219@retailx.com,19,Stock Associate,Store Operations,2018-04-16,,active,51599.27,7
+220,EMP000220,Elizabeth,Holder,elizabeth.holder220@retailx.com,20,Assistant Store Manager,Store Operations,2020-06-22,,on_leave,67919.96,11
+221,EMP000221,Daniel,May,daniel.may221@retailx.com,21,Assistant Store Manager,Store Operations,2022-01-16,,active,43862.78,4
+222,EMP000222,Jacqueline,Reyes,jacqueline.reyes222@retailx.com,22,Visual Merchandiser,Store Operations,2021-12-22,,active,145579.28,1
+223,EMP000223,Kelly,Stevens,kelly.stevens223@retailx.com,23,Visual Merchandiser,Store Operations,2018-10-20,,active,195982.92,4
+224,EMP000224,Christine,Hayes,christine.hayes224@retailx.com,24,Stock Associate,Store Operations,2019-06-06,,active,174833.33,2
+225,EMP000225,Emily,Jenkins,emily.jenkins225@retailx.com,25,Visual Merchandiser,Store Operations,2017-09-26,,active,119881.89,11
+226,EMP000226,Pamela,Walker,pamela.walker226@retailx.com,26,Assistant Store Manager,Store Operations,2020-05-04,,active,49394.09,11
+227,EMP000227,Mark,Greene,mark.greene227@retailx.com,27,Stock Associate,Store Operations,2025-10-02,2026-04-14,terminated,191304.44,10
+228,EMP000228,Antonio,Blanchard,antonio.blanchard228@retailx.com,28,Visual Merchandiser,Store Operations,2021-11-17,,active,40881.02,7
+229,EMP000229,Daniel,Bell,daniel.bell229@retailx.com,29,Assistant Store Manager,Store Operations,2022-12-10,,active,52340.75,5
+230,EMP000230,Kiara,Johnson,kiara.johnson230@retailx.com,30,Assistant Store Manager,Store Operations,2025-08-22,2026-04-12,terminated,88564.77,2
+231,EMP000231,Richard,Higgins,richard.higgins231@retailx.com,31,Senior Sales Associate,Store Operations,2015-08-18,,active,160824.41,11
+232,EMP000232,Ashley,Nelson,ashley.nelson232@retailx.com,32,Assistant Store Manager,Store Operations,2019-01-21,,active,48318.37,1
+233,EMP000233,Brenda,Juarez,brenda.juarez233@retailx.com,33,Assistant Store Manager,Store Operations,2016-10-25,,active,86541.93,11
+234,EMP000234,Christopher,Perez,christopher.perez234@retailx.com,34,Senior Sales Associate,Store Operations,2024-06-09,,active,104641.07,3
+235,EMP000235,Joseph,Nelson,joseph.nelson235@retailx.com,35,Cashier,Store Operations,2017-08-03,,active,47744.93,8
+236,EMP000236,Thomas,Wade,thomas.wade236@retailx.com,36,Cashier,Store Operations,2025-01-06,,active,175606.14,2
+237,EMP000237,Martha,Douglas,martha.douglas237@retailx.com,37,Visual Merchandiser,Store Operations,2024-04-28,,active,106836.34,7
+238,EMP000238,Jamie,Jennings,jamie.jennings238@retailx.com,38,Assistant Store Manager,Store Operations,2018-01-10,,active,,7
+239,EMP000239,Amanda,Garcia,amanda.garcia239@retailx.com,39,Cashier,Store Operations,2019-12-02,2024-02-03,terminated,129176.01,6
+240,EMP000240,Brandon,Elliott,brandon.elliott240@retailx.com,40,Sales Associate,Store Operations,2025-09-23,,active,60915.03,1
+241,EMP000241,Laura,Baker,laura.baker241@retailx.com,,People Operations Lead,People,2021-06-26,,active,199516.20,2
+242,EMP000242,Jessica,Friedman,jessica.friedman242@retailx.com,,Growth Marketer,Marketing,2026-02-04,,active,94527.37,12
+243,EMP000243,Michelle,Snyder,michelle.snyder243@retailx.com,,HR Business Partner,People,2016-08-13,,active,177418.33,7
+244,EMP000244,Jay,Jones,jay.jones244@retailx.com,,Inventory Manager,Supply Chain,2017-04-21,,active,55116.65,5
+245,EMP000245,John,Stephens,john.stephens245@retailx.com,,Brand Strategist,Marketing,2024-06-18,,active,36823.62,7
+246,EMP000246,Dale,Smith,dale.smith246@retailx.com,,Controller,Finance,2022-01-13,,active,140249.96,10
+247,EMP000247,Justin,Pena,justin.pena247@retailx.com,,Growth Marketer,Marketing,2019-11-13,,active,80503.89,9
+248,EMP000248,Brittany,Sandoval,brittany.sandoval248@retailx.com,,Category Manager,Merchandising,2019-12-11,,active,,10
+249,EMP000249,Kelsey,Williams,kelsey.williams249@retailx.com,,Logistics Analyst,Supply Chain,2020-02-07,,active,154403.77,2
+250,EMP000250,Larry,Nolan,larry.nolan250@retailx.com,,Inventory Manager,Supply Chain,2018-04-06,,active,,12
+251,EMP000251,Evan,Buck,evan.buck251@retailx.com,,Software Engineer,Technology,2018-10-09,,active,159038.36,1
+252,EMP000252,Edward,Hoffman,edward.hoffman252@retailx.com,,Financial Analyst,Finance,2015-12-28,2016-07-19,terminated,177716.53,7
+253,EMP000253,Nicole,Castaneda,nicole.castaneda253@retailx.com,,Software Engineer,Technology,2016-11-06,,active,64571.93,3
+254,EMP000254,Sara,Powell,sara.powell254@retailx.com,,Growth Marketer,Marketing,2019-05-01,,active,180055.99,9
+255,EMP000255,Amy,Johnson,amy.johnson255@retailx.com,,Brand Strategist,Marketing,2016-03-17,,on_leave,126914.71,8
+256,EMP000256,Tammie,Walter,tammie.walter256@retailx.com,,Platform Architect,Technology,2020-08-30,,on_leave,155469.95,8
+257,EMP000257,Carrie,Wright,carrie.wright257@retailx.com,,Brand Strategist,Marketing,2016-04-14,,active,57587.11,3
+258,EMP000258,Drew,Blevins,drew.blevins258@retailx.com,,Accounts Payable Clerk,Finance,2024-03-10,,active,188882.64,7
+259,EMP000259,Kayla,Scott,kayla.scott259@retailx.com,,Platform Architect,Technology,2017-04-19,2017-05-27,terminated,76209.49,7
+260,EMP000260,Paula,Michael,paula.michael260@retailx.com,,People Operations Lead,People,2022-01-15,,active,118298.01,4
+261,EMP000261,Kevin,Green,kevin.green261@retailx.com,,Buyer,Merchandising,2025-05-08,2025-11-11,terminated,69093.81,6
+262,EMP000262,Eric,Brown,eric.brown262@retailx.com,,Growth Marketer,Marketing,2024-05-25,,active,135432.76,10
+263,EMP000263,Luis,Jones,luis.jones263@retailx.com,,Platform Architect,Technology,2016-08-08,,active,178604.68,4
+264,EMP000264,Bryan,Woods,bryan.woods264@retailx.com,,Platform Architect,Technology,2016-03-18,,active,55359.33,3
+265,EMP000265,Tracey,Davis,tracey.davis265@retailx.com,,Inventory Manager,Supply Chain,2015-04-21,,active,,7
+266,EMP000266,Mary,Hebert,mary.hebert266@retailx.com,,Financial Analyst,Finance,2018-11-11,,active,178885.37,4
+267,EMP000267,Cory,Mccall,cory.mccall267@retailx.com,,Growth Marketer,Marketing,2020-06-10,,active,101496.51,10
+268,EMP000268,Patrick,Miller,patrick.miller268@retailx.com,,Software Engineer,Technology,2016-01-11,,active,82931.94,10
+269,EMP000269,Kristin,Garcia,kristin.garcia269@retailx.com,,HR Business Partner,People,2023-01-09,,active,102242.37,6
+270,EMP000270,Jacqueline,Miller,jacqueline.miller270@retailx.com,,Logistics Analyst,Supply Chain,2024-06-15,2025-02-10,terminated,156403.27,11
+271,EMP000271,Tyler,Harris,tyler.harris271@retailx.com,,Buyer,Merchandising,2025-10-26,,on_leave,166273.16,12
+272,EMP000272,Derek,Thornton,derek.thornton272@retailx.com,,Logistics Analyst,Supply Chain,2022-09-06,,active,159442.56,5
+273,EMP000273,Brandi,Parker,brandi.parker273@retailx.com,,HR Business Partner,People,2022-04-01,,active,211411.14,2
+274,EMP000274,Melanie,Smith,melanie.smith274@retailx.com,,Controller,Finance,2024-06-14,2024-09-30,terminated,,12
+275,EMP000275,Derek,Escobar,derek.escobar275@retailx.com,,HR Business Partner,People,2024-02-11,,active,115565.30,2
+276,EMP000276,Elizabeth,Smith,elizabeth.smith276@retailx.com,,Platform Architect,Technology,2020-11-13,,active,185792.17,2
+277,EMP000277,Tara,Meyer,tara.meyer277@retailx.com,,Data Engineer,Technology,2022-02-24,,active,197059.91,6
+278,EMP000278,Leah,Davis,leah.davis278@retailx.com,,Software Engineer,Technology,2015-03-17,2025-10-02,terminated,172556.19,10
+279,EMP000279,Christopher,Anderson,christopher.anderson279@retailx.com,,Accounts Payable Clerk,Finance,2016-01-17,,active,96452.72,7
+280,EMP000280,Amanda,Rosales,amanda.rosales280@retailx.com,,Platform Architect,Technology,2025-06-08,,active,,5
+281,EMP000281,Kerry,Taylor,kerry.taylor281@retailx.com,,Merchandise Planner,Merchandising,2018-12-15,,active,197149.56,8
+282,EMP000282,Todd,Terry,todd.terry282@retailx.com,,Logistics Analyst,Supply Chain,2017-02-04,,active,218751.79,9
+283,EMP000283,Kendra,Lawson,kendra.lawson283@retailx.com,,Inventory Manager,Supply Chain,2025-07-25,,active,133338.88,7
+284,EMP000284,Tara,Alvarez,tara.alvarez284@retailx.com,,Demand Planner,Supply Chain,2025-10-01,,active,33397.91,12
+285,EMP000285,William,Henry,william.henry285@retailx.com,,Logistics Analyst,Supply Chain,2017-12-26,,active,213110.57,11
+286,EMP000286,Kelly,Patterson,kelly.patterson286@retailx.com,,Financial Analyst,Finance,2020-02-28,,active,226245.62,1
+287,EMP000287,Cassie,Allen,cassie.allen287@retailx.com,,Inventory Manager,Supply Chain,2020-04-10,,active,,5
+288,EMP000288,Kristina,Miller,kristina.miller288@retailx.com,,Merchandise Planner,Merchandising,2017-04-02,,active,66993.92,5
+289,EMP000289,Samantha,Porter,samantha.porter289@retailx.com,,Data Engineer,Technology,2018-06-30,,active,179329.23,11
+290,EMP000290,Christina,Rodriguez,christina.rodriguez290@retailx.com,,Logistics Analyst,Supply Chain,2015-03-05,,active,106121.98,5
+291,EMP000291,Valerie,Martinez,valerie.martinez291@retailx.com,,Buyer,Merchandising,2024-07-24,,active,89628.39,6
+292,EMP000292,Becky,Mitchell,becky.mitchell292@retailx.com,,Platform Architect,Technology,2021-05-27,,active,163893.39,8
+293,EMP000293,John,Hernandez,john.hernandez293@retailx.com,,Platform Architect,Technology,2016-06-20,2021-09-16,terminated,208795.06,1
+294,EMP000294,Michael,Wiley,michael.wiley294@retailx.com,,Logistics Analyst,Supply Chain,2022-04-18,2026-02-17,terminated,139834.17,11
+295,EMP000295,Charles,Young,charles.young295@retailx.com,,Logistics Analyst,Supply Chain,2016-09-19,,active,73721.68,2
+296,EMP000296,Samantha,Robinson,samantha.robinson296@retailx.com,,Campaign Manager,Marketing,2021-01-01,,active,68541.68,10
+297,EMP000297,Brett,Carlson,brett.carlson297@retailx.com,,HR Business Partner,People,2020-06-08,,active,155780.41,12
+298,EMP000298,Ryan,Stanley,ryan.stanley298@retailx.com,,Brand Strategist,Marketing,2018-11-24,,active,80586.54,10
+299,EMP000299,Paul,Russell,paul.russell299@retailx.com,,Growth Marketer,Marketing,2020-08-14,,active,146937.92,2
+300,EMP000300,Jon,Cooper,jon.cooper300@retailx.com,,Inventory Manager,Supply Chain,2015-05-18,,on_leave,96386.36,4

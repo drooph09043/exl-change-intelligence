@@ -1,0 +1,121 @@
+supplier_id,supplier_code,supplier_name,contact_name,contact_email,contact_phone,country_code,lead_time_days,quality_score,on_time_delivery_rate,contract_start_date,contract_end_date,is_preferred
+1,SUP-00001,"Rodriguez, Figueroa and Sanchez",Brian Yang,brian.1@rodriguezfigueroaa.com,+1-819-600-1338,CA,6,8.06,0.7462,2025-04-26,2027-07-27,true
+2,SUP-00002,"Johnson, Gonzalez and Santos",Connie Lawrence,connie.2@johnsongonzalezand.com,+1-026-542-3511,US,74,5.43,0.9151,2019-03-26,2024-02-29,false
+3,SUP-00003,Davis-Abbott,Renee Blair,renee.3@davisabbott.com,+1-816-184-9593,US,46,7.47,0.9778,2018-02-23,2019-09-09,true
+4,SUP-00004,"Jones, Stanley and Mejia",Dr. Sharon James,dr..4@jonesstanleyandmej.com,+1-752-553-4192,US,49,6.45,0.7977,2023-06-23,2024-11-11,false
+5,SUP-00005,"Daniel, Martin and Gray",Margaret Hawkins DDS,margaret.5@danielmartinandgra.com,+1-030-564-1395,US,50,7.80,0.8492,2020-12-26,2023-06-25,true
+6,SUP-00006,Rios Group,Maria Thomas,maria.6@riosgroup.com,+1-238-849-6965,AU,74,6.35,,2019-06-19,2020-10-10,false
+7,SUP-00007,Osborn and Sons,Ann Williams,ann.7@osbornandsons.com,+1-122-691-6697,US,66,7.83,0.8397,2021-06-09,,false
+8,SUP-00008,"King, Tran and Dunlap",Ashley Dyer,ashley.8@kingtrananddunlap.com,+1-451-462-7048,US,20,8.08,0.8866,2022-09-19,2023-12-24,false
+9,SUP-00009,Romero Inc,Elizabeth Fowler,elizabeth.9@romeroinc.com,+1-932-528-8095,US,73,5.90,0.8468,2017-02-17,2018-10-09,false
+10,SUP-00010,Smith-Hickman,Sandra Parker,sandra.10@smithhickman.com,+1-039-117-1822,FR,36,7.68,0.8245,2022-08-13,,true
+11,SUP-00011,"Alvarez, Pierce and Baker",Jenny Lewis,jenny.11@alvarezpierceandba.com,,IN,70,6.78,0.9654,2017-01-03,2020-09-29,false
+12,SUP-00012,"Campos, Vaughn and Marquez",Michael Brooks,michael.12@camposvaughnandmar.com,+1-871-331-5098,US,65,6.59,0.8383,2026-02-25,2030-02-19,true
+13,SUP-00013,Chapman Inc,Mark Perez,mark.13@chapmaninc.com,+1-051-834-7382,US,28,6.41,0.8844,2024-12-30,2029-10-05,true
+14,SUP-00014,"Walls, Duncan and Kennedy",Rhonda Lee,rhonda.14@wallsduncanandkenn.com,+1-165-667-0106,US,12,6.65,0.8707,2024-12-09,2027-03-22,false
+15,SUP-00015,"Morgan, Hensley and Wright",Jerry Henderson,jerry.15@morganhensleyandwr.com,+1-473-178-1080,FR,63,7.31,0.9238,2019-09-23,,false
+16,SUP-00016,House and Sons,John Lewis,john.16@houseandsons.com,+1-602-606-4746,JP,15,6.03,0.8493,2017-09-06,2020-07-31,false
+17,SUP-00017,"Bernard, Cowan and Peters",Brittney Phillips,,,US,73,6.15,0.7797,2018-02-06,2022-02-17,false
+18,SUP-00018,Riley PLC,Erik Williams,erik.18@rileyplc.com,+1-788-208-1219,US,51,9.71,,2017-01-09,,false
+19,SUP-00019,Leonard and Sons,Todd Hudson,todd.19@leonardandsons.com,+1-990-916-9985,GB,22,8.03,0.9583,2019-02-17,2020-06-15,true
+20,SUP-00020,Harris-Moran,James Powers,james.20@harrismoran.com,+1-475-107-9911,IN,13,,0.8818,2026-07-20,2030-11-19,true
+21,SUP-00021,"Lewis, Baker and Mahoney",Sherry Wood,sherry.21@lewisbakerandmahon.com,+1-278-498-0841,US,75,8.42,0.8084,2022-11-12,2025-04-29,false
+22,SUP-00022,Baker Inc,,,,US,61,6.36,0.9808,2023-12-20,,false
+23,SUP-00023,"Tran, Nelson and Jacobs",Christina Walters,christina.23@trannelsonandjacob.com,,FR,50,5.44,0.8037,2020-03-13,2024-03-29,false
+24,SUP-00024,Wagner-King,Amber Walters,amber.24@wagnerking.com,+1-400-524-2786,AU,20,6.94,0.9584,2019-12-20,2021-07-26,false
+25,SUP-00025,"Smith, Jones and Ware",Kimberly Davenport,kimberly.25@smithjonesandware.com,+1-982-620-4505,US,9,,0.8435,2018-01-14,2020-08-02,false
+26,SUP-00026,Fleming Ltd,Richard Henson,richard.26@flemingltd.com,+1-692-322-6025,US,17,7.89,0.7317,2017-11-05,,false
+27,SUP-00027,Pham-Shields,Debra Cobb,debra.27@phamshields.com,+1-160-733-7543,AU,8,9.78,0.9788,2021-01-05,2023-05-31,true
+28,SUP-00028,Johnson and Sons,Donald Jones,donald.28@johnsonandsons.com,+1-458-685-0142,US,25,6.52,0.9160,2021-08-16,2024-06-26,false
+29,SUP-00029,"Estes, Baker and Rodriguez",Nicholas Edwards,nicholas.29@estesbakerandrodri.com,,US,63,8.37,0.7979,2019-07-01,2023-01-28,true
+30,SUP-00030,"Joyce, Wilson and Lam",,,,GB,47,9.63,0.9912,2024-03-12,2029-01-01,true
+31,SUP-00031,Scott Ltd,Joseph Drake,joseph.31@scottltd.com,+1-356-159-5148,IN,36,,0.9714,2017-06-06,2020-11-11,true
+32,SUP-00032,Estrada-Nguyen,Kristen Lee,,+1-629-946-8044,US,58,7.34,,2017-01-07,2021-01-13,false
+33,SUP-00033,Jordan PLC,Erica Ramos,erica.33@jordanplc.com,+1-387-214-8951,CA,18,7.89,0.9058,2025-01-27,,false
+34,SUP-00034,Chambers and Sons,Brittany Williams,brittany.34@chambersandsons.com,+1-791-769-3676,GB,25,8.01,0.8500,2023-11-27,2027-03-07,false
+35,SUP-00035,Hernandez Ltd,Paul Carrillo,paul.35@hernandezltd.com,+1-163-287-0831,US,63,8.25,0.9487,2025-11-26,,false
+36,SUP-00036,Anderson-Marshall,Kristin Stewart,,+1-798-687-2774,CA,31,7.45,0.8809,2026-01-17,2027-03-08,false
+37,SUP-00037,Larsen LLC,Kelly Sims,kelly.37@larsenllc.com,+1-471-434-5581,US,54,7.31,0.9878,2019-09-27,2024-08-04,false
+38,SUP-00038,Hernandez Group,Michelle Brown,michelle.38@hernandezgroup.com,,US,34,9.68,0.8912,2026-07-07,2028-04-05,false
+39,SUP-00039,Rivera-Owens,Ross Price,ross.39@riveraowens.com,+1-909-670-5466,US,73,8.27,0.8657,2022-01-01,,false
+40,SUP-00040,"Adkins, Payne and Morrison",Daniel Graham,daniel.40@adkinspayneandmorr.com,+1-065-627-2980,US,12,7.12,0.7798,2025-01-01,2027-07-11,false
+41,SUP-00041,Vargas-Alvarado,Jeffrey Camacho,jeffrey.41@vargasalvarado.com,,US,62,9.36,0.8533,2021-08-31,2025-01-07,false
+42,SUP-00042,Williams Group,Jesse Rogers,jesse.42@williamsgroup.com,+1-646-417-0805,US,52,9.44,0.7963,2026-07-28,,false
+43,SUP-00043,Santos Ltd,,,,US,54,,0.9735,2025-02-14,2028-09-28,false
+44,SUP-00044,Webster and Sons,Alex Hernandez,alex.44@websterandsons.com,+1-271-937-4529,CA,13,6.92,0.7978,2024-03-17,2027-10-18,false
+45,SUP-00045,"Stuart, Higgins and Strickland",Eric Lane,,+1-496-631-9314,US,13,9.71,0.7287,2022-04-11,2026-04-19,true
+46,SUP-00046,"Burke, Martinez and Riggs",Hannah Patterson,,+1-518-506-7165,DE,22,7.06,0.9894,2019-09-05,2024-06-06,false
+47,SUP-00047,"Snow, Stevens and Hernandez",,,,GB,23,9.49,0.9831,2020-06-28,2021-08-19,true
+48,SUP-00048,Gross Ltd,Robert Medina,robert.48@grossltd.com,+1-776-945-3147,US,34,,0.8170,2018-02-22,2020-10-31,false
+49,SUP-00049,Christensen PLC,Jamie Johnson,jamie.49@christensenplc.com,,US,67,9.13,0.8417,2024-04-06,2027-08-14,false
+50,SUP-00050,White-Lewis,Gina Beard,gina.50@whitelewis.com,+1-480-831-3678,IN,37,6.61,0.9522,2023-11-28,,true
+51,SUP-00051,Vaughn Ltd,Joan Smith,joan.51@vaughnltd.com,+1-436-349-5788,FR,34,7.59,0.7922,2025-06-01,2029-11-01,true
+52,SUP-00052,Coleman-Reese,Michael Nelson,michael.52@colemanreese.com,+1-431-351-8233,US,38,8.51,0.8572,2023-03-27,2025-04-21,false
+53,SUP-00053,"Washington, Hardy and Bray",Diane Garcia,diane.53@washingtonhardyand.com,+1-343-524-0824,US,31,9.88,0.8183,2021-07-15,2024-04-02,false
+54,SUP-00054,Mccann PLC,Tony Little,tony.54@mccannplc.com,,US,32,6.26,0.7973,2018-05-10,,false
+55,SUP-00055,Garcia-Smith,John Peterson,john.55@garciasmith.com,+1-047-116-7190,GB,39,5.97,0.7352,2018-02-16,,false
+56,SUP-00056,Hernandez PLC,Angela Wright,angela.56@hernandezplc.com,+1-869-993-8677,AU,65,5.63,,2018-02-25,,false
+57,SUP-00057,Dalton-Branch,Marc Lynch,marc.57@daltonbranch.com,+1-133-412-3281,DE,54,,0.7894,2022-07-08,2027-01-17,false
+58,SUP-00058,Smith Group,,,,US,31,8.05,0.8789,2025-09-13,2029-03-23,true
+59,SUP-00059,"Wheeler, Carter and Hall",Michele Gibson,michele.59@wheelercarterandha.com,+1-349-361-8324,IN,15,6.10,0.9127,2025-07-22,2027-09-27,false
+60,SUP-00060,Jones and Sons,Linda Holloway,linda.60@jonesandsons.com,+1-471-746-4887,US,39,8.05,0.7753,2024-12-05,2028-06-21,true
+61,SUP-00061,Miller-Williams,Frank Wright,frank.61@millerwilliams.com,+1-139-904-9027,US,22,7.96,0.7548,2019-12-25,,false
+62,SUP-00062,"Pearson, Moon and White",Madison Vasquez,madison.62@pearsonmoonandwhit.com,+1-175-655-1256,CA,37,6.53,0.9889,2022-08-12,2026-01-24,false
+63,SUP-00063,"Simpson, Bates and Morales",Amanda Miller,amanda.63@simpsonbatesandmor.com,+1-451-680-8760,US,5,7.39,0.9986,2025-07-30,2028-02-01,false
+64,SUP-00064,Stone PLC,Lori Wolf,lori.64@stoneplc.com,+1-348-247-7109,DE,14,7.63,0.8319,2022-04-10,2025-02-20,false
+65,SUP-00065,Mckinney LLC,,,,US,14,7.72,,2020-07-12,2022-03-06,false
+66,SUP-00066,"Smith, Russell and Walker",Ashley Valentine,ashley.66@smithrussellandwal.com,+1-274-846-7737,US,55,6.60,0.8005,2017-08-11,2020-08-20,false
+67,SUP-00067,"Thomas, Lee and Greene",Breanna Jones,breanna.67@thomasleeandgreene.com,+1-658-404-4997,US,6,6.41,0.7517,2024-01-25,2026-05-29,false
+68,SUP-00068,Griffin Group,Juan Daniels,juan.68@griffingroup.com,+1-753-396-3605,CA,22,7.52,0.7604,2022-08-04,,true
+69,SUP-00069,"Kennedy, Mcintyre and James",Rebecca Pearson MD,rebecca.69@kennedymcintyreand.com,+1-028-951-7187,US,20,8.67,0.8821,2017-10-13,2021-02-08,false
+70,SUP-00070,Bowen Group,Tracy Jones,tracy.70@bowengroup.com,+1-459-615-8657,FR,60,6.25,0.8798,2023-01-16,2025-11-26,true
+71,SUP-00071,"Johnson, Jones and Welch",Yolanda Francis,yolanda.71@johnsonjonesandwel.com,+1-611-724-0050,GB,8,9.09,,2020-07-27,,false
+72,SUP-00072,Howard-Jordan,Jason Maldonado,jason.72@howardjordan.com,+1-222-196-9379,US,67,8.65,0.9030,2023-08-15,2025-03-07,true
+73,SUP-00073,Hall Ltd,David Smith,david.73@hallltd.com,+1-748-217-5946,US,36,7.11,0.9209,2020-10-18,2024-01-10,false
+74,SUP-00074,"Wright, Bruce and Gonzalez",John Young,john.74@wrightbruceandgonz.com,+1-959-440-6409,FR,7,9.80,0.9167,2023-12-05,2028-06-18,true
+75,SUP-00075,"Osborne, Beltran and Lozano",Sandra Leach,sandra.75@osbornebeltranandl.com,+1-395-339-4210,US,41,7.95,0.7675,2017-04-29,2018-08-21,true
+76,SUP-00076,Kramer-Johnson,Carlos Browning,carlos.76@kramerjohnson.com,+1-562-328-5884,FR,33,5.44,0.9719,2022-08-01,,false
+77,SUP-00077,Scott Group,Elizabeth Harrell,,+1-171-236-8516,US,59,6.76,,2020-11-16,,false
+78,SUP-00078,Baker Inc,,,,US,51,9.80,0.7967,2023-06-01,2026-01-26,false
+79,SUP-00079,Richardson-Curry,James Little,james.79@richardsoncurry.com,+1-513-709-8593,CA,9,9.01,0.7731,2023-10-20,,true
+80,SUP-00080,"Brown, Colon and Blankenship",Jason Taylor,jason.80@browncolonandblank.com,+1-047-113-8267,GB,20,8.70,0.8025,2024-01-18,2028-07-25,false
+81,SUP-00081,Santiago-Paul,Jennifer Newton,jennifer.81@santiagopaul.com,+1-261-796-4053,US,19,9.11,0.9454,2025-10-27,2028-11-14,false
+82,SUP-00082,Wallace-Young,William Richardson,,,US,17,9.81,,2022-04-03,,false
+83,SUP-00083,"Howard, Sanders and Lopez",Ryan Gibson,ryan.83@howardsandersandlo.com,+1-390-053-2931,US,53,9.10,,2017-02-27,2018-11-07,true
+84,SUP-00084,"Clark, Robinson and Kane",Charles Lester,charles.84@clarkrobinsonandka.com,+1-042-284-2102,US,6,9.11,0.8045,2023-12-13,,false
+85,SUP-00085,Howard and Sons,Alexis Baker,alexis.85@howardandsons.com,+1-268-117-7589,US,7,7.07,,2020-05-31,,false
+86,SUP-00086,Hayes and Sons,Amanda Logan,amanda.86@hayesandsons.com,+1-847-007-6617,US,22,6.38,0.7860,2021-08-27,2025-05-25,false
+87,SUP-00087,"Browning, Jones and Miller",Ana Hill,ana.87@browningjonesandmi.com,+1-985-698-4789,JP,50,,,2023-02-09,,false
+88,SUP-00088,Garcia-Miles,Marilyn Mack,marilyn.88@garciamiles.com,,US,30,6.32,0.8749,2024-03-13,2025-04-25,false
+89,SUP-00089,"Glenn, Jordan and Beasley",Ronald Ross,ronald.89@glennjordanandbeas.com,+1-156-545-2711,DE,32,,,2020-09-07,,false
+90,SUP-00090,Davis Inc,Jacqueline Anderson,jacqueline.90@davisinc.com,+1-098-851-6560,GB,17,5.47,0.7554,2024-05-31,,false
+91,SUP-00091,Burke-Bell,Christy Douglas,christy.91@burkebell.com,+1-315-851-4936,US,11,,0.9389,2022-05-05,2025-05-15,false
+92,SUP-00092,"Villegas, Cardenas and Austin",Allison Hickman,allison.92@villegascardenasan.com,+1-402-445-5022,US,61,7.61,0.7405,2024-03-20,,true
+93,SUP-00093,"Sandoval, Jones and Figueroa",Anna Moreno,anna.93@sandovaljonesandfi.com,+1-667-525-4599,US,11,6.73,0.8402,2018-06-01,2022-12-18,false
+94,SUP-00094,Ware and Sons,Luke Craig,luke.94@wareandsons.com,+1-476-797-6438,US,73,7.19,0.8074,2025-01-31,,false
+95,SUP-00095,Reed Inc,Michael Tucker,michael.95@reedinc.com,+1-403-690-0343,US,22,8.72,0.8755,2024-09-14,,false
+96,SUP-00096,Duran LLC,Adam Burgess,,+1-226-838-8516,US,45,5.63,0.8073,2024-07-07,2027-07-01,true
+97,SUP-00097,"Williams, Smith and Morse",Laura Berry,laura.97@williamssmithandmo.com,+1-641-605-2975,US,22,6.42,0.8768,2024-05-13,2025-12-20,false
+98,SUP-00098,Kim Inc,Kevin Warren,kevin.98@kiminc.com,+1-645-352-1818,CA,74,6.79,0.7217,2017-04-18,2021-12-25,false
+99,SUP-00099,"Lee, Parsons and Bell",,,,US,54,7.79,0.8468,2017-10-13,2022-05-01,true
+100,SUP-00100,"Briggs, Young and Thomas",Lance Wolf,lance.100@briggsyoungandthom.com,+1-127-799-7995,US,44,5.62,0.8439,2025-09-17,,false
+101,SUP-00101,"Stewart, Gonzales and Harrison",Rebecca Vargas,rebecca.101@stewartgonzalesand.com,+1-581-477-0054,US,56,7.59,0.7327,2020-01-24,2023-12-08,false
+102,SUP-00102,Newman Inc,Katie Ford,katie.102@newmaninc.com,+1-807-935-9782,US,3,7.64,0.7561,2019-04-18,2021-06-23,false
+103,SUP-00103,Hayes LLC,Mrs. Maria Williams,mrs..103@hayesllc.com,+1-778-892-5546,US,74,9.55,0.8809,2026-05-07,2029-05-01,false
+104,SUP-00104,Schroeder-Shelton,,,,CA,56,9.66,0.9127,2020-03-31,2021-05-12,false
+105,SUP-00105,Mccormick Ltd,Gary Grant,gary.105@mccormickltd.com,+1-644-925-1925,US,16,6.90,0.8627,2019-09-24,2022-12-22,true
+106,SUP-00106,Ponce-Hale,Kurt Hurley,kurt.106@poncehale.com,+1-486-528-1685,US,47,6.29,0.9325,2020-12-09,,false
+107,SUP-00107,Cox and Sons,Gloria Miranda,gloria.107@coxandsons.com,,US,66,8.26,0.9616,2022-03-16,,false
+108,SUP-00108,Perez and Sons,Edward French,edward.108@perezandsons.com,+1-888-059-2962,US,11,7.48,0.8231,2022-04-05,2024-12-15,false
+109,SUP-00109,White Ltd,Rhonda Martin,rhonda.109@whiteltd.com,+1-706-537-9473,CA,14,7.42,0.9022,2023-11-25,2027-01-20,false
+110,SUP-00110,"Allen, Sheppard and Mueller",,,,US,22,8.31,0.9178,2017-09-11,2020-08-14,false
+111,SUP-00111,Richardson PLC,Mrs. Diane Reyes,mrs..111@richardsonplc.com,+1-862-392-4075,US,23,8.24,0.8121,2021-01-30,2023-09-01,false
+112,SUP-00112,"Villa, Dawson and Black",,,,US,35,6.08,0.9055,2025-02-12,,false
+113,SUP-00113,Mitchell and Sons,Taylor Hernandez,taylor.113@mitchellandsons.com,+1-613-750-6068,US,53,8.42,0.9265,2018-06-13,2019-12-03,false
+114,SUP-00114,Young-Vang,Alfred Galvan,,+1-522-047-2779,US,57,6.26,,2022-09-14,2025-09-25,true
+115,SUP-00115,Bullock Inc,Ruben Dunn,ruben.115@bullockinc.com,+1-986-143-4103,US,15,8.85,0.8253,2022-09-11,,true
+116,SUP-00116,Fowler-Dean,Russell Porter,russell.116@fowlerdean.com,,DE,24,8.79,0.7854,2025-02-01,2028-05-22,true
+117,SUP-00117,"Smith, Robertson and Allen",,,,IN,63,,0.7988,2026-05-14,2031-03-03,false
+118,SUP-00118,Carter Inc,Cynthia Butler,cynthia.118@carterinc.com,+1-185-188-8880,US,23,7.90,0.9564,2026-02-28,2030-07-20,false
+119,SUP-00119,Marks-Williams,James Burgess,james.119@markswilliams.com,,US,23,7.43,0.7275,2020-01-23,2023-12-09,true
+120,SUP-00120,Kramer-Cooper,Lori Ingram,lori.120@kramercooper.com,,US,33,8.32,0.7585,2021-05-01,,false
