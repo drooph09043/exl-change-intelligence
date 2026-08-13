@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.adapters.cache.base import CacheStore
+from app.adapters.cache.null_store import NullCacheStore
 from app.adapters.graph.base import GraphStore
+from app.core.config import get_settings
 from app.core.exceptions import NotFoundError
 from app.core.logging import get_logger
 from app.domain.models import LineageGraph, LineageNode
@@ -25,13 +28,18 @@ MAX_TRAVERSAL_DEPTH = 12
 class LineageService:
     """Answers lineage questions about the enterprise graph."""
 
-    def __init__(self, store: GraphStore) -> None:
+    def __init__(self, store: GraphStore, cache: CacheStore | None = None) -> None:
         """Initialise the service.
 
         Args:
             store: The graph store to query.
+            cache: Read-through cache for the whole-graph read, which is the
+                one traversal expensive enough to be worth caching. Defaults
+                to a no-op store, so callers that don't care about caching
+                (tests, the chat agent) need not supply one.
         """
         self._store = store
+        self._cache = cache or NullCacheStore()
 
     # -- whole-graph reads ---------------------------------------------------- #
 
@@ -44,7 +52,19 @@ class LineageService:
             asset_types: Restrict to these `AssetType` values.
             domain: Restrict to a single business domain.
         """
-        return self._store.get_graph(asset_types=asset_types, domain=domain)
+        key = self._graph_cache_key(asset_types, domain)
+        cached = self._cache.get(key)
+        if cached is not None:
+            return LineageGraph.model_validate_json(cached)
+
+        graph = self._store.get_graph(asset_types=asset_types, domain=domain)
+        self._cache.set(key, graph.model_dump_json(), ttl_seconds=get_settings().cache_ttl_seconds)
+        return graph
+
+    @staticmethod
+    def _graph_cache_key(asset_types: list[str] | None, domain: str | None) -> str:
+        types_key = ",".join(sorted(asset_types)) if asset_types else "*"
+        return f"lineage:graph:{types_key}:{domain or '*'}"
 
     def node(self, node_id: str) -> LineageNode:
         """Return one node.

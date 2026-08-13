@@ -1,0 +1,24 @@
+Alembic migrations for the EXL Change Intelligence Platform.
+
+`env.py` targets `app.db.session.Base.metadata` and always resolves the
+database URL from `app.core.config.get_settings().database_url` (never a
+static URL in `alembic.ini`), so migrations run against whatever database the
+application itself is configured for -- SQLite locally, Postgres in
+docker compose / production.
+
+Fresh SQLite installs still auto-create their schema via
+`Base.metadata.create_all()` on first run (see `app/db/session.py:init_db`) --
+that path is unchanged and needs no migration. Run migrations explicitly
+against Postgres deployments:
+
+    cd backend
+    alembic upgrade head          # or: ../scripts/migrate.sh
+
+To add a migration after changing a model in `app/db/models/`:
+
+    cd backend
+    alembic revision --autogenerate -m "describe the change"
+
+Then read the generated file in `versions/` before committing -- autogenerate
+gets table/column adds and drops right but does not infer data migrations
+(backfills, renames) on its own.

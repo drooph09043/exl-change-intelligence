@@ -90,6 +90,24 @@ docker-down-clean` wrap the compose commands; `scripts/demo-reset.sh -Docker`
 / `scripts/demo-reset.ps1 -Docker` also tear down and recreate the compose
 volumes.
 
+## Database migrations
+
+Fresh SQLite installs (Path 1, the default) need nothing here: `init_db()`
+still calls `Base.metadata.create_all()` on first run, unchanged. Postgres
+deployments (Path 2, or any real staging/production environment) should run
+Alembic instead:
+
+```bash
+make migrate                    # equivalently: ./scripts/migrate.sh
+# or, for a new migration after changing a model in backend/app/db/models/:
+cd backend && alembic revision --autogenerate -m "describe the change"
+```
+
+`backend/migrations/env.py` always resolves the database URL from
+`get_settings().database_url` — the same setting the running app uses — so
+there is nothing extra to configure; `alembic.ini`'s `sqlalchemy.url` is a
+placeholder that env.py overwrites. See `backend/migrations/README`.
+
 ## Configuration
 
 Every setting is a field of `Settings` in `backend/app/core/config.py`, read

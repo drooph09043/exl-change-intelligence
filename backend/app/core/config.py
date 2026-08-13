@@ -18,6 +18,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = BACKEND_ROOT.parent
 
+#: Shipped default -- fine for the zero-infra demo, never for a real deployment.
+#: `Settings.check_production_safety` refuses to boot on this in production.
+DEFAULT_JWT_SECRET_KEY = "exl-change-intelligence-dev-secret-change-in-production"
+
 
 class Settings(BaseSettings):
     """Runtime configuration for the EXL Change Intelligence Platform."""
@@ -63,6 +67,15 @@ class Settings(BaseSettings):
     neo4j_password: str = "exl_password"
     neo4j_database: str = "neo4j"
 
+    # -- Cache --------------------------------------------------------------- #
+    cache_enabled: bool = False
+    redis_url: str | None = Field(
+        default=None,
+        description="e.g. redis://localhost:6379/0. Unset or cache_enabled=False "
+        "both fall back to a no-op cache -- see app.adapters.cache.factory.",
+    )
+    cache_ttl_seconds: int = 300
+
     # -- LLM --------------------------------------------------------------- #
     llm_provider: Literal["offline", "openai", "azure_openai", "anthropic"] = "offline"
     llm_model: str = "gpt-4.1"
@@ -78,10 +91,12 @@ class Settings(BaseSettings):
     anthropic_api_key: str | None = None
 
     # -- Security ---------------------------------------------------------- #
-    jwt_secret_key: str = "exl-change-intelligence-dev-secret-change-in-production"
+    jwt_secret_key: str = DEFAULT_JWT_SECRET_KEY
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 8 * 60
     seed_demo_users: bool = True
+    login_rate_limit_max_attempts: int = 10
+    login_rate_limit_window_seconds: int = 60
 
     # -- Risk engine tuning ------------------------------------------------ #
     risk_weight_breaking_changes: float = 0.28
@@ -111,6 +126,22 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
+
+    def check_production_safety(self) -> None:
+        """Refuse to boot in production with the shipped default JWT secret.
+
+        Every other subsystem in this platform degrades gracefully when
+        misconfigured (see the graph/LLM/cache adapter factories) because a
+        demo should never crash on missing infrastructure. A default signing
+        secret in production is different in kind, not degree: anyone who has
+        read this repository can forge tokens for it, so this is the one
+        startup check that raises instead of falling back.
+        """
+        if self.is_production and self.jwt_secret_key == DEFAULT_JWT_SECRET_KEY:
+            raise RuntimeError(
+                "Refusing to start with ENVIRONMENT=production and the default "
+                "JWT_SECRET_KEY. Set a unique JWT_SECRET_KEY before deploying."
+            )
 
     @property
     def llm_enabled(self) -> bool:

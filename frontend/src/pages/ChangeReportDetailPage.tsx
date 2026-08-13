@@ -17,6 +17,7 @@ import {
   PlayCircle,
   Route,
   RotateCcw,
+  ShieldCheck,
   Target,
 } from 'lucide-react';
 
@@ -27,6 +28,7 @@ import { ImpactedAssetsView } from '@/components/report/ImpactedAssetsView';
 import { MigrationPlanView } from '@/components/report/MigrationPlanView';
 import { RiskFactorBars } from '@/components/report/RiskFactorBars';
 import { RollbackPlanView } from '@/components/report/RollbackPlanView';
+import { VerificationPanel } from '@/components/report/VerificationPanel';
 import { SchemaChangesTable } from '@/components/schema/SchemaChangesTable';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { LoadingState } from '@/components/shared/LoadingState';
@@ -167,6 +169,10 @@ export default function ChangeReportDetailPage(): JSX.Element {
             <FileDiff className="size-3.5" aria-hidden="true" />
             Schema changes ({formatNumber(report.diff.changes.length)})
           </TabsTrigger>
+          <TabsTrigger value="verification">
+            <ShieldCheck className="size-3.5" aria-hidden="true" />
+            Verified impact
+          </TabsTrigger>
           <TabsTrigger value="migration">
             <Route className="size-3.5" aria-hidden="true" />
             Migration plan
@@ -251,6 +257,10 @@ export default function ChangeReportDetailPage(): JSX.Element {
               <SchemaChangesTable changes={report.diff.changes} />
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="verification" className="pt-4">
+          <VerificationPanel report={report.verification} />
         </TabsContent>
 
         <TabsContent value="migration" className="pt-4">

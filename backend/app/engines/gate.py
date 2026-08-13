@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from app.core.config import Settings, get_settings
 from app.core.logging import get_logger
-from app.domain.enums import AssetType, Criticality, DeploymentDecision, RiskLevel
+from app.domain.enums import AssetType, Criticality, DeploymentDecision
 from app.domain.models import DeploymentGate, ImpactedAsset, RiskAssessment, SchemaDiff
 
 logger = get_logger(__name__)

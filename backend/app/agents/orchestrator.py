@@ -1,8 +1,8 @@
 """Orchestration of the change-analysis agent pipeline.
 
-`ChangeAnalysisPipeline` runs the six change-analysis agents in a fixed order
-and assembles their outputs into a `ChangeReport`. Two execution engines are
-supported:
+`ChangeAnalysisPipeline` runs the seven change-analysis agents in a fixed
+order and assembles their outputs into a `ChangeReport`. Two execution
+engines are supported:
 
 * **LangGraph** (`StateGraph`), used automatically when the `langgraph`
   package is importable. This is the "real" DAG runtime the platform is built
@@ -31,6 +31,8 @@ from app.agents.migration_agent import MigrationAgent
 from app.agents.pipeline_state import PipelineState
 from app.agents.rollback_agent import RollbackAgent
 from app.agents.schema_agent import SchemaAgent
+from app.agents.verification_agent import VerificationAgent
+from app.adapters.cache.factory import get_cache_store
 from app.adapters.graph.factory import get_graph_store
 from app.adapters.llm.factory import get_llm_provider
 from app.core.config import get_settings
@@ -59,6 +61,7 @@ _AGENT_ORDER: tuple[str, ...] = (
     "schema_agent",
     "lineage_agent",
     "impact_agent",
+    "verification_agent",
     "migration_agent",
     "rollback_agent",
     "explanation_agent",
@@ -71,8 +74,8 @@ def _default_title(from_version: str, to_version: str) -> str:
 
 
 class ChangeAnalysisPipeline:
-    """Runs the schema -> lineage -> impact -> migration -> rollback ->
-    explanation agent chain and assembles a `ChangeReport`.
+    """Runs the schema -> lineage -> impact -> verification -> migration ->
+    rollback -> explanation agent chain and assembles a `ChangeReport`.
     """
 
     def __init__(self, ctx: AgentContext) -> None:
@@ -87,6 +90,7 @@ class ChangeAnalysisPipeline:
             "schema_agent": SchemaAgent(ctx),
             "lineage_agent": LineageAgent(ctx),
             "impact_agent": ImpactAgent(ctx),
+            "verification_agent": VerificationAgent(ctx),
             "migration_agent": MigrationAgent(ctx),
             "rollback_agent": RollbackAgent(ctx),
             "explanation_agent": ExplanationAgent(ctx),
@@ -220,6 +224,7 @@ class ChangeAnalysisPipeline:
             rollback_plan=state.rollback,
             explanation=state.explanation,
             gate=state.gate,
+            verification=state.verification,
             agent_trace=list(state.trace),
         )
         logger.info(
@@ -255,5 +260,6 @@ def build_pipeline() -> ChangeAnalysisPipeline:
         populate_graph_store(store, catalog)
 
     llm = get_llm_provider()
-    ctx = AgentContext(catalog=catalog, store=store, llm=llm, settings=settings)
+    cache = get_cache_store()
+    ctx = AgentContext(catalog=catalog, store=store, llm=llm, settings=settings, cache=cache)
     return ChangeAnalysisPipeline(ctx)

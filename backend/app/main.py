@@ -27,6 +27,7 @@ from app.api.v1 import api_router
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
+from app.core.metrics import REQUEST_COUNT, REQUEST_LATENCY_SECONDS, render_latest, route_label
 from app.schemas.common import ComponentHealth, HealthResponse
 
 logger = get_logger(__name__)
@@ -69,6 +70,47 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
         get_graph_store().close()
     except Exception as exc:  # noqa: BLE001 - shutdown must not raise
         logger.warning("graph_store_close_failed", extra={"error": str(exc)})
+
+
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    """Attach standard hardening headers to every response.
+
+    HSTS is safe to send even over a plain-HTTP local dev server: browsers
+    only act on it once they've seen it over HTTPS at least once, so it is a
+    no-op for `scripts/dev.sh` and load-bearing the moment TLS terminates in
+    front of this app in production.
+    """
+
+    async def dispatch(
+        self, request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        return response
+
+
+class MetricsMiddleware(BaseHTTPMiddleware):
+    """Record a Prometheus request counter and latency histogram per route.
+
+    Uses the matched route's path template (`/api/assets/{asset_id}`), not
+    the raw URL, so per-request identifiers never explode metric cardinality.
+    """
+
+    async def dispatch(
+        self, request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        started = time.perf_counter()
+        response = await call_next(request)
+        duration = time.perf_counter() - started
+        path = route_label(request)
+        REQUEST_COUNT.labels(
+            method=request.method, path=path, status_code=str(response.status_code)
+        ).inc()
+        REQUEST_LATENCY_SECONDS.labels(method=request.method, path=path).observe(duration)
+        return response
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
@@ -139,6 +181,18 @@ def _llm_health() -> ComponentHealth:
         return ComponentHealth(healthy=False, detail=str(exc))
 
 
+def _cache_health() -> ComponentHealth:
+    try:
+        from app.adapters.cache.factory import get_cache_store
+
+        payload = get_cache_store().health()
+        return _component_health(
+            payload, healthy=bool(payload.get("healthy", False)), detail=payload.get("detail")
+        )
+    except Exception as exc:  # noqa: BLE001 - health must never 500
+        return ComponentHealth(healthy=False, detail=str(exc))
+
+
 def create_app() -> FastAPI:
     """Build and fully wire the FastAPI application.
 
@@ -149,6 +203,7 @@ def create_app() -> FastAPI:
     """
     configure_logging()
     settings = get_settings()
+    settings.check_production_safety()
 
     app = FastAPI(
         title=settings.app_name,
@@ -160,6 +215,8 @@ def create_app() -> FastAPI:
     )
 
     app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(MetricsMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -183,6 +240,7 @@ def create_app() -> FastAPI:
         database = _database_health()
         graph = _graph_health()
         llm = _llm_health()
+        cache = _cache_health()
         overall_ok = database.healthy and graph.healthy and llm.healthy
         return HealthResponse(
             status="ok" if overall_ok else "degraded",
@@ -194,8 +252,20 @@ def create_app() -> FastAPI:
             database=database,
             graph=graph,
             llm=llm,
+            cache=cache,
             checked_at=datetime.now(timezone.utc),
         )
+
+    @app.get(
+        "/metrics",
+        tags=["health"],
+        summary="Prometheus request metrics",
+        include_in_schema=False,
+    )
+    def metrics() -> Response:
+        """Expose request count and latency histograms for scraping."""
+        body, content_type = render_latest()
+        return Response(content=body, media_type=content_type)
 
     # Bootstrap immediately so the platform is demo-ready even when the ASGI
     # server (or a bare `TestClient`) never drives the lifespan context.

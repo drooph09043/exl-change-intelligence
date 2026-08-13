@@ -91,6 +91,18 @@ class LLMError(AppError):
     message = "The language model provider returned an error."
 
 
+class CacheError(AppError):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    code = "cache_unavailable"
+    message = "The cache store is unavailable."
+
+
+class RateLimitError(AppError):
+    status_code = status.HTTP_429_TOO_MANY_REQUESTS
+    code = "rate_limited"
+    message = "Too many attempts. Please wait before trying again."
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Attach handlers that normalise every error into the standard envelope."""
 

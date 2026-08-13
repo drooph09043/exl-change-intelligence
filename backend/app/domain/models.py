@@ -307,6 +307,73 @@ class RollbackPlan(DomainModel):
 
 
 # --------------------------------------------------------------------------- #
+# Verified impact engine (shadow lineage + executable proof)
+# --------------------------------------------------------------------------- #
+
+
+class ShadowDependency(DomainModel):
+    """One `table.column` reference found by parsing an asset's real SQL/formula
+    that disagrees with its declared `depends_on` metadata."""
+
+    asset_id: str
+    reference: str = Field(description="The `table.column` reference in question.")
+    kind: str = Field(description="'undeclared' (found in SQL, not declared) or 'stale' "
+                       "(declared, not found in SQL).")
+    detail: str
+
+
+class LineageVerification(DomainModel):
+    """Static verification of one asset's declared dependencies against the
+    real SQL/formula the asset actually executes."""
+
+    asset_id: str
+    asset_name: str
+    confirmed: list[str] = Field(default_factory=list)
+    shadow_dependencies: list[ShadowDependency] = Field(default_factory=list)
+    trust_score: float = Field(
+        default=100.0, ge=0.0, le=100.0,
+        description="100 * confirmed / (confirmed + undeclared + stale).",
+    )
+    parsed: bool = Field(
+        default=True, description="False when the asset's SQL/formula could not be "
+        "parsed; trust_score is then undefined (reported as 100 with a note).",
+    )
+    note: str | None = None
+
+
+class ExecutionProof(DomainModel):
+    """Result of actually running one pipeline's real SQL against a sandbox
+    database, before and after a proposed schema change."""
+
+    pipeline_id: str
+    pipeline_name: str
+    transpiled_sql: str
+    baseline_status: str = Field(description="'success' or 'error'.")
+    baseline_row_count: int | None = None
+    baseline_error: str | None = None
+    post_change_status: str = Field(description="'success' or 'error'.")
+    post_change_row_count: int | None = None
+    post_change_error: str | None = None
+    breaks: bool = False
+    proof_summary: str
+
+
+class VerificationReport(DomainModel):
+    """Output of the Verified Impact Engine: static shadow-lineage detection
+    plus dynamic executable proof, layered on top of the declarative graph."""
+
+    lineage_verifications: list[LineageVerification] = Field(default_factory=list)
+    execution_proofs: list[ExecutionProof] = Field(default_factory=list)
+    overall_trust_score: float = Field(default=100.0, ge=0.0, le=100.0)
+    shadow_dependency_count: int = 0
+    stale_dependency_count: int = 0
+    confirmed_breakages: int = Field(
+        default=0, description="Number of executable proofs that reproduced a real failure."
+    )
+    generated_at: datetime = Field(default_factory=_utcnow)
+
+
+# --------------------------------------------------------------------------- #
 # Aggregate report
 # --------------------------------------------------------------------------- #
 
@@ -348,6 +415,7 @@ class ChangeReport(DomainModel):
     rollback_plan: RollbackPlan | None = None
     explanation: AIExplanation | None = None
     gate: DeploymentGate | None = None
+    verification: VerificationReport | None = None
     agent_trace: list["AgentTraceEntry"] = Field(default_factory=list)
     generated_at: datetime = Field(default_factory=_utcnow)
 

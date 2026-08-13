@@ -22,6 +22,7 @@ from app.domain.models import (
     RiskAssessment,
     RollbackPlan,
     SchemaDiff,
+    VerificationReport,
 )
 
 
@@ -37,6 +38,8 @@ class PipelineState(BaseModel):
         impacted: Output of the lineage agent, sorted most severe first.
         lineage: Subgraph reachable from the changed columns.
         risk: Output of the impact agent's risk engine.
+        verification: Output of the verification agent's Verified Impact
+            Engine -- shadow lineage detection plus executable proof.
         migration: Output of the migration agent, `None` when unavailable.
         rollback: Output of the rollback agent, `None` when unavailable.
         explanation: Output of the explanation agent.
@@ -57,6 +60,7 @@ class PipelineState(BaseModel):
     impacted: list[ImpactedAsset] = Field(default_factory=list)
     lineage: LineageGraph | None = None
     risk: RiskAssessment | None = None
+    verification: VerificationReport | None = None
     migration: MigrationPlan | None = None
     rollback: RollbackPlan | None = None
     explanation: AIExplanation | None = None

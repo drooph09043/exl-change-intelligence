@@ -132,6 +132,7 @@ def test_agent_trace_covers_every_pipeline_agent_in_order(pipeline):
         AgentName.SCHEMA.value,
         AgentName.LINEAGE.value,
         AgentName.IMPACT.value,
+        AgentName.VERIFICATION.value,
         AgentName.MIGRATION.value,
         AgentName.ROLLBACK.value,
         AgentName.EXPLANATION.value,
@@ -139,6 +140,33 @@ def test_agent_trace_covers_every_pipeline_agent_in_order(pipeline):
     for entry in report.agent_trace:
         assert entry.duration_ms >= 0
         assert entry.status in {"completed", "skipped", "failed"}
+
+
+def test_verification_agent_populates_the_verified_impact_report(pipeline):
+    """The Verified Impact Engine must run as part of every pipeline execution
+    and produce a real, non-empty report -- not a stub."""
+    report = pipeline.run("v1", "v2")
+
+    assert report.verification is not None
+    assert 0.0 <= report.verification.overall_trust_score <= 100.0
+    assert report.verification.lineage_verifications
+    assert report.verification.execution_proofs
+
+    verification_entry = next(
+        e for e in report.agent_trace if e.agent == AgentName.VERIFICATION.value
+    )
+    assert verification_entry.status == "completed"
+
+    age_proof = next(
+        (
+            p
+            for p in report.verification.execution_proofs
+            if p.breaks
+        ),
+        None,
+    )
+    assert age_proof is not None, "the customers.age removal must reproduce a real failure"
+    assert age_proof.post_change_status == "error"
 
 
 def test_rollback_agent_degrades_gracefully_when_generator_is_unavailable(pipeline):

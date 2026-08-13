@@ -91,14 +91,11 @@ services:
       start_period: 40s
 
   # ------------------------------------------------------------------------- #
-  # Redis — provisioned for caching and background work.
-  #
-  # HONEST NOTE: no code path reads Redis today. There is no Redis setting in
-  # `app/core/config.py`; catalog and graph are process-local caches. It is here
-  # because it is where analysis-result caching and the async re-analysis queue
-  # belong (see docs/FUTURE_WORK.md), and standing it up now keeps the topology
-  # truthful about the intended shape. Comment the service out if you want a
-  # leaner stack — nothing depends on it.
+  # Redis — read-through cache for the dashboard summary, lineage graph reads
+  # and the verification (Verified Impact Engine) sandbox result, plus the
+  # login rate limiter. See `app/adapters/cache/`. Comment the service out (and
+  # leave CACHE_ENABLED unset) for a leaner stack — every cache-backed read
+  # degrades to "compute it every time" with no code change.
   # ------------------------------------------------------------------------- #
   redis:
     image: redis:7-alpine
@@ -158,6 +155,11 @@ services:
       NEO4J_PASSWORD: ${NEO4J_PASSWORD:-exl_password}
       NEO4J_DATABASE: ${NEO4J_DATABASE:-neo4j}
 
+      # -- Cache -- service name, not localhost: separate netns.
+      CACHE_ENABLED: ${CACHE_ENABLED:-true}
+      REDIS_URL: redis://redis:6379/0
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-300}
+
       # -- LLM -- defaults to offline: the stack needs no key to be useful.
       LLM_PROVIDER: ${LLM_PROVIDER:-offline}
       LLM_MODEL: ${LLM_MODEL:-gpt-4.1}
@@ -177,6 +179,8 @@ services:
       JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-480}
       SEED_DEMO_USERS: ${SEED_DEMO_USERS:-true}
+      LOGIN_RATE_LIMIT_MAX_ATTEMPTS: ${LOGIN_RATE_LIMIT_MAX_ATTEMPTS:-10}
+      LOGIN_RATE_LIMIT_WINDOW_SECONDS: ${LOGIN_RATE_LIMIT_WINDOW_SECONDS:-60}
 
       # -- Risk policy -- see docs/ARCHITECTURE.md for what each factor measures.
       RISK_WEIGHT_BREAKING_CHANGES: ${RISK_WEIGHT_BREAKING_CHANGES:-0.28}

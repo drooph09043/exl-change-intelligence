@@ -18,7 +18,7 @@ from app.agents.pipeline_state import PipelineState
 from app.agents.prompts.templates import build_context_block, system_prompt_for
 from app.core.logging import get_logger
 from app.domain.enums import AgentName, ChangeType, RiskLevel
-from app.domain.models import MigrationPlan, RollbackPlan, SchemaDiff
+from app.domain.models import RollbackPlan, SchemaDiff
 
 try:  # pragma: no cover - availability depends on a parallel workstream
     from app.engines.rollback_generator import RollbackGenerator

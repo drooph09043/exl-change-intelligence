@@ -25,6 +25,7 @@ from app.domain.models import (
     RiskAssessment,
     RiskFactor,
     RollbackPlan,
+    VerificationReport,
 )
 from app.schemas.schema import SchemaDiffResponse
 
@@ -190,6 +191,7 @@ class ChangeReportResponse(BaseModel):
     rollback_plan: RollbackPlan | None = None
     explanation: AIExplanation | None = None
     gate: DeploymentGate | None = None
+    verification: VerificationReport | None = None
     agent_trace: list[AgentTraceEntry] = Field(default_factory=list)
     generated_at: datetime
 
@@ -209,6 +211,7 @@ class ChangeReportResponse(BaseModel):
             rollback_plan=report.rollback_plan,
             explanation=report.explanation,
             gate=report.gate,
+            verification=report.verification,
             agent_trace=list(report.agent_trace),
             generated_at=report.generated_at,
         )

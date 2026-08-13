@@ -8,7 +8,7 @@
 
 .DEFAULT_GOAL := help
 .PHONY: help setup setup-dev seed seed-force dev dev-backend dev-frontend \
-        test test-backend test-frontend demo-reset docker-up docker-down \
+        test test-backend test-frontend migrate demo-reset docker-up docker-down \
         docker-down-clean docker-logs clean
 
 help: ## Show this help
@@ -46,6 +46,9 @@ test-backend: ## Backend tests only (pytest, ruff, mypy)
 
 test-frontend: ## Frontend checks only (tsc --noEmit, eslint)
 	./scripts/test.sh --frontend
+
+migrate: ## Apply Alembic migrations (alembic upgrade head; SQLite auto-creates tables anyway)
+	./scripts/migrate.sh
 
 demo-reset: ## Wipe local DB, regenerate synthetic data with the demo seed
 	./scripts/demo-reset.sh

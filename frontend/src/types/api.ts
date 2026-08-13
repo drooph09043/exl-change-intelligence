@@ -327,6 +327,7 @@ export interface ChangeReport {
   risk: RiskAssessment;
   migration_plan: MigrationPlan | null;
   rollback_plan: RollbackPlan | null;
+  verification: VerificationReport | null;
   explanation: AIExplanation | null;
   gate: DeploymentGate | null;
   agent_trace: AgentTraceEntry[];
@@ -396,6 +397,52 @@ export interface RollbackPlan {
 export interface PlanGenerateRequest {
   from_version: string;
   to_version: string;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2.6b Verified Impact Engine                                                 */
+/* -------------------------------------------------------------------------- */
+
+export interface ShadowDependency {
+  asset_id: string;
+  reference: string;
+  /** `'undeclared'` (found in SQL, not declared) or `'stale'` (declared, not found in SQL). */
+  kind: 'undeclared' | 'stale' | string;
+  detail: string;
+}
+
+export interface LineageVerification {
+  asset_id: string;
+  asset_name: string;
+  confirmed: string[];
+  shadow_dependencies: ShadowDependency[];
+  trust_score: number;
+  parsed: boolean;
+  note: string | null;
+}
+
+export interface ExecutionProof {
+  pipeline_id: string;
+  pipeline_name: string;
+  transpiled_sql: string;
+  baseline_status: 'success' | 'error' | string;
+  baseline_row_count: number | null;
+  baseline_error: string | null;
+  post_change_status: 'success' | 'error' | string;
+  post_change_row_count: number | null;
+  post_change_error: string | null;
+  breaks: boolean;
+  proof_summary: string;
+}
+
+export interface VerificationReport {
+  lineage_verifications: LineageVerification[];
+  execution_proofs: ExecutionProof[];
+  overall_trust_score: number;
+  shadow_dependency_count: number;
+  stale_dependency_count: number;
+  confirmed_breakages: number;
+  generated_at: string;
 }
 
 /* -------------------------------------------------------------------------- */

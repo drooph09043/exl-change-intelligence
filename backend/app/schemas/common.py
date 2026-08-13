@@ -72,13 +72,19 @@ class ComponentHealth(BaseModel):
 
 
 class HealthResponse(BaseModel):
-    """Payload of the unauthenticated ``GET /health`` probe."""
+    """Payload of the unauthenticated ``GET /health`` probe.
 
-    status: str = Field(description="``ok`` when every component is healthy.")
+    `cache` is informational only and never affects `status`: every
+    cache-backed read degrades to "compute it every time" when the cache is
+    unavailable, so a down cache is never a readiness problem.
+    """
+
+    status: str = Field(description="``ok`` when every load-bearing component is healthy.")
     app: dict[str, Any]
     database: ComponentHealth
     graph: ComponentHealth
     llm: ComponentHealth
+    cache: ComponentHealth = Field(default_factory=ComponentHealth)
     checked_at: datetime
 
 

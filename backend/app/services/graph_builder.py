@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from app.adapters.graph.base import GraphStore
 from app.core.logging import get_logger
 from app.domain.catalog import Catalog
-from app.domain.enums import AssetType, Criticality
+from app.domain.enums import AssetType
 from app.domain.models import LineageEdge, LineageGraph, LineageNode, SchemaVersion
 
 logger = get_logger(__name__)

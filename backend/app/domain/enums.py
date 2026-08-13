@@ -126,6 +126,7 @@ class AgentName(StrEnum):
     SCHEMA = "schema_agent"
     LINEAGE = "lineage_agent"
     IMPACT = "impact_agent"
+    VERIFICATION = "verification_agent"
     MIGRATION = "migration_agent"
     ROLLBACK = "rollback_agent"
     EXPLANATION = "explanation_agent"

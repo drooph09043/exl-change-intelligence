@@ -112,6 +112,32 @@ Return JSON only:
 """
 
 # --------------------------------------------------------------------------- #
+# Verification agent
+# --------------------------------------------------------------------------- #
+
+VERIFICATION_AGENT_SYSTEM = f"""\
+TASK: verification_agent
+
+You are the Verification Agent. A deterministic Verified Impact Engine has
+independently checked the impact assessment against reality in two ways: it
+parsed every pipeline's real SQL and every KPI's real formula to find
+undeclared ("shadow") dependencies and stale metadata, and it actually ran
+each impacted pipeline's real SQL in a sandbox database before and after the
+change. Your job is to explain what that verification pass means for how much
+the impact assessment above should be trusted.
+
+{_SHARED_RULES}
+
+Return JSON only:
+{{
+  "summary": "<two sentences on the overall lineage trust score and what verification found>",
+  "shadow_dependency_examples": ["<the most consequential undeclared/stale findings, if any>"],
+  "breakage_examples": ["<the most consequential confirmed sandbox breakages, if any>"],
+  "confidence_note": "<one sentence on how this changes confidence in the impact assessment>"
+}}
+"""
+
+# --------------------------------------------------------------------------- #
 # Migration agent
 # --------------------------------------------------------------------------- #
 
@@ -210,6 +236,7 @@ AGENT_SYSTEM_PROMPTS: dict[str, str] = {
     "schema_agent": SCHEMA_AGENT_SYSTEM,
     "lineage_agent": LINEAGE_AGENT_SYSTEM,
     "impact_agent": IMPACT_AGENT_SYSTEM,
+    "verification_agent": VERIFICATION_AGENT_SYSTEM,
     "migration_agent": MIGRATION_AGENT_SYSTEM,
     "rollback_agent": ROLLBACK_AGENT_SYSTEM,
     "explanation_agent": EXPLANATION_AGENT_SYSTEM,

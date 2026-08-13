@@ -18,11 +18,15 @@ service builds, and they are computed very differently on purpose:
 
 from __future__ import annotations
 
+import json
 import random
 from datetime import date, timedelta
 from typing import TYPE_CHECKING, Any
 
+from app.adapters.cache.base import CacheStore
+from app.adapters.cache.null_store import NullCacheStore
 from app.adapters.graph.base import GraphStore
+from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.db.repositories import ChangeReportRepository, DeploymentRepository
 from app.db.session import utcnow
@@ -40,12 +44,19 @@ __all__ = ["DashboardService"]
 _TREND_SEED = 481_516
 _TREND_DAYS = 30
 _RECENT_CHANGES_LIMIT = 8
+_CACHE_KEY = "dashboard:summary:v1"
 
 
 class DashboardService:
     """Assemble the single payload the landing page renders."""
 
-    def __init__(self, session: "Session", catalog: Catalog, store: GraphStore) -> None:
+    def __init__(
+        self,
+        session: "Session",
+        catalog: Catalog,
+        store: GraphStore,
+        cache: CacheStore | None = None,
+    ) -> None:
         """Bind the service to one request's dependencies.
 
         Args:
@@ -55,15 +66,35 @@ class DashboardService:
                 for parity with the pinned constructor signature and future
                 catalog-derived KPIs).
             store: Populated lineage graph, used for the asset census.
+            cache: Read-through cache for the assembled payload. Defaults to
+                a no-op store.
         """
         self._session = session
         self._catalog = catalog
         self._store = store
+        self._cache = cache or NullCacheStore()
 
     # -- public API --------------------------------------------------------- #
 
     def summary(self) -> dict[str, Any]:
-        """Return the dashboard payload, exactly the keys in CONTRACTS.md §2.2."""
+        """Return the dashboard payload, exactly the keys in CONTRACTS.md §2.2.
+
+        Cached whole: every field is either a 30-day-in-the-past DB aggregate
+        or a deterministic-per-day synthetic trend, so a short TTL only ever
+        serves a slightly stale, never a wrong, number.
+        """
+        cached = self._cache.get(_CACHE_KEY)
+        if cached is not None:
+            return json.loads(cached)
+
+        payload = self._build_summary()
+        self._cache.set(
+            _CACHE_KEY, json.dumps(payload, default=str), ttl_seconds=get_settings().cache_ttl_seconds
+        )
+        return payload
+
+    def _build_summary(self) -> dict[str, Any]:
+        """Compute the dashboard payload from the database and graph store."""
         change_repo = ChangeReportRepository(self._session)
         deploy_repo = DeploymentRepository(self._session)
 

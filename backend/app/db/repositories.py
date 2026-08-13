@@ -30,7 +30,7 @@ from app.db.models import (
     NotificationRecord,
     User,
 )
-from app.db.session import ensure_utc, to_iso, utcnow
+from app.db.session import ensure_utc, utcnow
 from app.domain.enums import DeploymentDecision, DeploymentStatus, NotificationChannel, RiskLevel
 from app.domain.models import ChangeReport
 

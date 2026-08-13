@@ -1,63 +1,14 @@
 # Future Work
 
-Honest, concrete list. Split into "finishing the pinned spec" (work already
-scoped in `docs/BUILD_SPEC.md`, being built by parallel streams as this is
-written — check `docs/BUILD_STATUS.md` for current state) and "beyond the
-spec" (genuinely new work, not yet designed in detail).
+Honest, concrete list of what is intentionally not built, and why. Everything
+in the original `docs/BUILD_SPEC.md` build-out is now complete and verified
+(`docs/BUILD_STATUS.md`); this document covers what's genuinely beyond that
+spec. See `docs/PRODUCTION_READINESS.md` for the fuller inventory of what
+*was* added for production-readiness in the most recent round of work, and
+what from that list was deliberately deferred.
 
-## Finishing the pinned spec
+## Roadmap — not attempted, and why
 
-Ordered by dependency, mirroring `docs/BUILD_STATUS.md`'s "not yet built"
-table at the time this document was written:
-
-1. **`app/engines/rollback_generator.py`** — deterministic inverse of the
-   migration plan, in reverse order, naming the first irreversible step
-   (`point_of_no_return`). `MigrationGenerator` is complete; this is a
-   comparatively contained follow-on.
-2. **`app/services/deployment_service.py`** — the simulate/approve/reject/history
-   surface backing `POST /api/deployment/simulate` and friends. Needs the DB
-   repositories, which exist (`app/db/repositories.py`).
-3. **`app/agents/orchestrator.py`** and **`app/agents/chat_agent.py`** — the
-   LangGraph `StateGraph` wiring the six pipeline agents (schema, lineage,
-   impact, migration, rollback, explanation — five of which already exist as
-   standalone agent classes) into one `ChangeAnalysisPipeline.run()`, plus the
-   retrieval-grounded chat agent, which is a different shape (no pipeline
-   state, direct entity resolution against the graph).
-4. **`app/main.py` + the remaining routers** — `app/api/v1/routers/{auth,
-   dashboard,lineage,schema}.py` exist and match `docs/CONTRACTS.md`;
-   `change_report.py`, `migration.py`, `rollback.py`, `assets.py`,
-   `deployment.py`, `chat.py`, `notifications.py`, `audit.py`, `webhooks.py`
-   plus the `api_router` combiner and the FastAPI `create_app()` lifespan do
-   not exist yet. This is the single highest-leverage remaining piece: most of
-   the engine and service layer beneath it is already done and tested.
-5. **`app/services/{audit_service,notification_service,dashboard_service}.py`** —
-   `AuditService`/`NotificationService` are referenced defensively by
-   `auth.py` (best-effort, catches `ImportError`) but not yet implemented;
-   `DashboardService` backs `GET /api/dashboard/summary`'s live aggregation
-   (the router exists, but its illustrative response in `docs/API.md` §2
-   needs this service to become real).
-6. **Frontend pages beyond lineage** — `SchemaDiffPage`, `ChangeReportListPage`,
-   `ChangeReportDetailPage`, `AssetsPage`, `ChatPage`, `SettingsPage`, plus
-   `components/report/*`, `components/assets/*`, `components/chat/*`. The
-   foundation (`lib/api.ts`, `types/api.ts`, `hooks/queries.ts`, `useAuth`,
-   all UI primitives, `App.tsx`/`main.tsx`) is built; these are the remaining
-   page-level assemblies.
-7. **`app/db/seed/demo_seed.py`** — creates the three demo users and ~30 days
-   of synthetic deployment/audit history. `scripts/seed.sh`/`.ps1` already
-   call it defensively and explain what's missing if it isn't there yet.
-
-## Beyond the spec
-
-Concrete, not yet designed in detail:
-
-- **Redis is provisioned, not used.** `docker-compose.yml` stands up a Redis
-  container specifically so the deployment topology is honest about where
-  this belongs, but no code path reads it today (`docs/ARCHITECTURE.md` §8).
-  The two obvious uses: (a) caching `ChangeReport` and lineage-graph query
-  results so repeated dashboard/report loads don't re-run the full traversal,
-  and (b) a background job queue so `POST /api/change-report/analyze` can
-  return immediately with a `PENDING` status and let the frontend poll or
-  subscribe, instead of blocking on the full agent pipeline synchronously.
 - **Real schema-change sources.** The webhook simulator
   (`POST /api/webhooks/github`) takes a hand-built payload naming two
   already-loaded schema versions. A real integration would connect to an
@@ -68,7 +19,8 @@ Concrete, not yet designed in detail:
   where it actually lives: a BI tool's API for dashboards, an MLflow/SageMaker
   registry for models, an API gateway's OpenAPI specs, an orchestrator's DAG
   definitions for pipelines — reconciled into the same `Catalog` shape so
-  none of the downstream engines need to change.
+  none of the downstream engines need to change. Not attempted: needs real
+  credentials against real external systems, which this sandbox doesn't have.
 - **Multi-schema / multi-database support.** The diff and impact engines
   operate on one `SchemaVersion` pair at a time, scoped to a single logical
   database. Real estates span multiple databases and multiple schema
@@ -88,14 +40,43 @@ Concrete, not yet designed in detail:
 - **RBAC beyond role labels.** `UserRole` (admin / data_engineer / analyst /
   viewer) exists, but fine-grained authorization (who can approve which
   tier's deployments, who can see which domain's assets) is not yet designed.
-- **Historical trend accuracy.** `DashboardService.summary().trends` is
-  specified to generate 30 days of deterministic synthetic points
-  (`docs/BUILD_SPEC.md` §5) so the dashboard looks populated from a fresh
-  seed. Real trend data — actual risk scores and deployment outcomes over
-  time — only starts accumulating once the platform is used continuously;
-  the synthetic trend generator should be retired once real history exists.
-- **Load and scale testing of the graph traversal.** `impact_paths()` is
-  proven correct and fast on a 236-node/691-edge demo graph. Enterprise
-  estates can have orders of magnitude more assets; the in-memory adapter's
-  traversal algorithm and the Neo4j adapter's Cypher have not been profiled
-  at that scale.
+  Documented in `docs/PRODUCTION_READINESS.md` alongside refresh-token
+  rotation, which has the same "no real IdP to integrate with here" blocker.
+- **Historical trend accuracy.** `DashboardService.summary().trends` generates
+  30 days of deterministic synthetic points so the dashboard looks populated
+  from a fresh seed. Real trend data — actual risk scores and deployment
+  outcomes over time — only starts accumulating once the platform is used
+  continuously; the synthetic trend generator should be retired once real
+  history exists.
+- **Load and scale testing.** `impact_paths()` is proven correct and fast on
+  a 236-node/691-edge demo graph, and the Verified Impact Engine's sandbox
+  rebuild is proven cheap at the demo's 12-table scale. Enterprise estates can
+  be orders of magnitude larger; neither the in-memory adapter's traversal,
+  the Neo4j adapter's Cypher, nor the sandbox DB approach have been profiled
+  at that scale. Not attempted: needs real production-scale infrastructure to
+  measure against, not a bigger synthetic fixture.
+- **Deployment target (k8s manifests, real TLS termination, autoscaling).**
+  `docker-compose.yml` is the only deployment artifact. There is no target
+  cluster in this environment to design against, so container orchestration
+  manifests would be speculative rather than tested.
+- **Pre-existing lint/type debt.** 21 `mypy` errors and 11 `eslint` warnings
+  predate this round of work (see `docs/PRODUCTION_READINESS.md` for the
+  breakdown) and are non-blocking in CI rather than silently ignored. Clearing
+  them is mechanical but touches many files outside this round's scope.
+
+## Verified Impact Engine — natural extensions
+
+The engine added in this round (`docs/VERIFIED_IMPACT_ENGINE.md`) has two
+concrete next steps, deliberately out of scope for the first version:
+
+- **Executable proof for dashboards and ML models.** Only pipelines get the
+  dynamic (`ExecutableProofEngine`) treatment today, because they're the only
+  asset type with a full, runnable `SELECT` on file — dashboards have bare KPI
+  formulas and models have no SQL at all. Proving a dashboard's KPI or a
+  model's feature query would need a synthetic "wrap it in a runnable query"
+  step, not just a transpile.
+- **Confidence-weighted shadow lineage.** The static detector currently treats
+  every undeclared/stale finding equally. Weighting by how central the
+  column is (e.g. read by 5 pipelines vs. 1) would let a future risk score
+  incorporate lineage trust directly, not just report it alongside the risk
+  score.

@@ -22,13 +22,15 @@ import re
 import time
 from abc import ABC, abstractmethod
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import TYPE_CHECKING, Any, Iterator
 
+from app.adapters.cache.base import CacheStore
+from app.adapters.cache.null_store import NullCacheStore
 from app.adapters.graph.base import GraphStore
 from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse
-from app.core.config import Settings, get_settings
+from app.core.config import Settings
 from app.core.logging import get_logger
 from app.domain.catalog import Catalog
 from app.domain.enums import AgentName
@@ -110,12 +112,15 @@ class AgentContext:
         store: Populated lineage graph store.
         llm: Language provider; may be the deterministic offline analyser.
         settings: Runtime configuration.
+        cache: Read-through cache; a no-op store when Redis is unconfigured,
+            so agents built without one behave exactly as before it existed.
     """
 
     catalog: Catalog
     store: GraphStore
     llm: LLMProvider
     settings: Settings
+    cache: CacheStore = field(default_factory=NullCacheStore)
 
 
 @dataclass(slots=True)
@@ -172,6 +177,11 @@ class BaseAgent(ABC):
     def settings(self) -> Settings:
         """Runtime settings."""
         return self._ctx.settings
+
+    @property
+    def cache(self) -> CacheStore:
+        """The read-through cache (a no-op store when Redis is unconfigured)."""
+        return self._ctx.cache
 
     @property
     def last_response(self) -> LLMResponse | None:

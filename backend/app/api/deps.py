@@ -20,6 +20,8 @@ from typing import TYPE_CHECKING, Any
 from fastapi import Depends, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
+from app.adapters.cache.base import CacheStore
+from app.adapters.cache.factory import get_cache_store
 from app.adapters.graph.base import GraphStore
 from app.adapters.graph.factory import get_graph_store
 from app.adapters.llm.base import LLMProvider
@@ -152,11 +154,17 @@ def get_llm_provider_dep() -> LLMProvider:
     return get_llm_provider()
 
 
+def get_cache_store_dep() -> CacheStore:
+    """Return the process-wide cache store (a no-op when Redis is absent)."""
+    return get_cache_store()
+
+
 def get_lineage_service(
     store: GraphStore = Depends(get_graph_store_dep),
+    cache: CacheStore = Depends(get_cache_store_dep),
 ) -> LineageService:
     """Return the read-side lineage query service."""
-    return LineageService(store)
+    return LineageService(store, cache)
 
 
 def get_impact_engine(
@@ -187,6 +195,7 @@ def get_agent_context() -> Any:
         store=get_graph_store_dep(),
         llm=get_llm_provider(),
         settings=get_settings(),
+        cache=get_cache_store(),
     )
 
 

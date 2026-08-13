@@ -63,6 +63,7 @@ class OfflineLLMProvider(LLMProvider):
             "schema_agent": self._schema,
             "lineage_agent": self._lineage,
             "impact_agent": self._impact,
+            "verification_agent": self._verification,
             "migration_agent": self._migration,
             "rollback_agent": self._rollback,
             "explanation_agent": self._explanation,
@@ -318,7 +319,6 @@ class OfflineLLMProvider(LLMProvider):
         models = [a for a in assets if a.get("node", {}).get("asset_type") == "ml_model"]
         dashboards = [a for a in assets if a.get("node", {}).get("asset_type") == "dashboard"]
         apis = [a for a in assets if a.get("node", {}).get("asset_type") == "api"]
-        pipelines = [a for a in assets if a.get("node", {}).get("asset_type") == "pipeline"]
 
         summary = (
             f"Scored {score:.0f}/100 ({str(level).upper()}), driven by "
@@ -414,6 +414,58 @@ class OfflineLLMProvider(LLMProvider):
             "published SLA with consuming teams.",
             "report": "The report generates with missing sections or fails to build.",
         }.get(asset_type, "Detected when a dependent process next executes.")
+
+    def _verification(self, ctx: dict[str, Any]) -> dict[str, Any]:
+        trust_score = float(ctx.get("overall_trust_score", 100.0))
+        shadow_count = int(ctx.get("shadow_dependency_count", 0))
+        stale_count = int(ctx.get("stale_dependency_count", 0))
+        proofs: list[dict[str, Any]] = ctx.get("execution_proofs", [])
+        breakages = [p for p in proofs if p.get("breaks")]
+        verifications: list[dict[str, Any]] = ctx.get("lineage_verifications", [])
+
+        summary = (
+            f"Independently verified the impact assessment against real SQL and formulas: "
+            f"lineage trust score is {trust_score:.1f}/100, with "
+            f"{_plural(shadow_count, 'undeclared dependency', 'undeclared dependencies')} and "
+            f"{_plural(stale_count, 'stale declaration')} found. "
+        )
+        if proofs:
+            summary += (
+                f"A live sandbox run against real pipeline SQL confirmed "
+                f"{_plural(len(breakages), 'pipeline')} of {_plural(len(proofs), 'impacted pipeline')} "
+                f"actually breaks."
+            )
+        else:
+            summary += "No pipelines with runnable SQL were in the impacted set to prove dynamically."
+
+        shadow_examples: list[str] = []
+        for lv in verifications:
+            for sd in lv.get("shadow_dependencies", []):
+                shadow_examples.append(f"{sd.get('reference')} ({sd.get('kind')}): {sd.get('detail')}")
+        breakage_examples = [p.get("proof_summary", "") for p in breakages]
+
+        if shadow_count == 0 and stale_count == 0 and not breakages:
+            confidence_note = (
+                "Nothing above is guesswork: every declared dependency was checked against the "
+                "code that actually runs, and every impacted pipeline that could be run was run "
+                "— this raises confidence in the impact assessment beyond what a declarative "
+                "graph alone could support."
+            )
+        else:
+            confidence_note = (
+                "The findings above are gaps between what the catalog declares and what the code "
+                "actually does or does not survive — resolve them before treating the impact "
+                "assessment as complete."
+            )
+
+        return {
+            "summary": summary,
+            "shadow_dependency_examples": shadow_examples[:5]
+            or ["No undeclared or stale dependencies were found."],
+            "breakage_examples": breakage_examples[:5]
+            or ["No impacted pipeline reproduced a failure in the sandbox."],
+            "confidence_note": confidence_note,
+        }
 
     def _migration(self, ctx: dict[str, Any]) -> dict[str, Any]:
         plan = ctx.get("migration_plan", {})
@@ -578,11 +630,11 @@ class OfflineLLMProvider(LLMProvider):
         business_impact = (
             f"{_plural(len(tier1), 'business-critical system')} would be affected"
             + (f", including {_join([a['node'].get('name', '') for a in tier1], limit=3)}. " if tier1 else ". ")
-            + f"The commercial exposure is not the outage itself but the delay in noticing it: "
-            f"reporting failures are typically found by the person reading the report, and model "
-            f"degradation shows up in business metrics weeks later. Handled with the staged "
-            f"migration described here, the same change carries near-zero customer impact and "
-            f"costs a few days of coordination instead."
+            + "The commercial exposure is not the outage itself but the delay in noticing it: "
+            "reporting failures are typically found by the person reading the report, and model "
+            "degradation shows up in business metrics weeks later. Handled with the staged "
+            "migration described here, the same change carries near-zero customer impact and "
+            "costs a few days of coordination instead."
         )
 
         return {

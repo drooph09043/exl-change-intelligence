@@ -457,10 +457,10 @@ class RollbackGenerator:
             _Draft(
                 title=f"Restore {table}.{column} from {archive} if it was already dropped",
                 description=(
-                    f"Recreates the column and repopulates it from the pre-drop "
-                    f"snapshot. Any row written after the snapshot -- or after the "
-                    f"drop, if the table kept accepting writes -- is not recoverable "
-                    f"this way."
+                    "Recreates the column and repopulates it from the pre-drop "
+                    "snapshot. Any row written after the snapshot -- or after the "
+                    "drop, if the table kept accepting writes -- is not recoverable "
+                    "this way."
                 ),
                 sql=(
                     f"ALTER TABLE {t} ADD COLUMN IF NOT EXISTS {c} {old_type.strip().upper()};\n\n"

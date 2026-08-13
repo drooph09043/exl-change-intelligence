@@ -867,7 +867,7 @@ class MigrationGenerator:
                 phase=PHASE_EXPAND,
                 title=f"Add {table}.{column}",
                 description=(
-                    f"Additive change. The column is created NULLable"
+                    "Additive change. The column is created NULLable"
                     + (f" with default {default}" if default else "")
                     + (
                         "; the NOT NULL constraint is applied in the contract phase "
@@ -917,10 +917,10 @@ class MigrationGenerator:
                 phase=PHASE_CONTRACT,
                 title=f"Enforce NOT NULL on {table}.{column}",
                 description=(
-                    f"Adding the constraint as NOT VALID first, then validating it, "
-                    f"takes only a SHARE UPDATE EXCLUSIVE lock instead of blocking all "
-                    f"writes for a full table scan. PostgreSQL 12+ then recognises the "
-                    f"validated CHECK and skips the scan when SET NOT NULL runs."
+                    "Adding the constraint as NOT VALID first, then validating it, "
+                    "takes only a SHARE UPDATE EXCLUSIVE lock instead of blocking all "
+                    "writes for a full table scan. PostgreSQL 12+ then recognises the "
+                    "validated CHECK and skips the scan when SET NOT NULL runs."
                 ),
                 sql=(
                     f"ALTER TABLE {t}\n"
@@ -955,10 +955,10 @@ class MigrationGenerator:
                 phase=PHASE_EXPAND,
                 title=f"Archive {table}.{column} before dropping it",
                 description=(
-                    f"Snapshot the column next to its key so the drop is recoverable "
-                    f"without restoring a full backup. Cheap insurance: the archive is "
-                    f"two columns wide and is itself dropped once the change has been "
-                    f"stable in production."
+                    "Snapshot the column next to its key so the drop is recoverable "
+                    "without restoring a full backup. Cheap insurance: the archive is "
+                    "two columns wide and is itself dropped once the change has been "
+                    "stable in production."
                 ),
                 sql=(
                     f"CREATE TABLE IF NOT EXISTS {archive} AS\n"
@@ -1149,9 +1149,9 @@ class MigrationGenerator:
                     phase=PHASE_MIGRATE,
                     title=f"Allow NULL on {table}.{column}",
                     description=(
-                        f"Relaxing a constraint is instant and takes no rewrite, but it "
-                        f"is not invisible: consumers that assumed a value is always "
-                        f"present will start seeing NULLs and must handle them."
+                        "Relaxing a constraint is instant and takes no rewrite, but it "
+                        "is not invisible: consumers that assumed a value is always "
+                        "present will start seeing NULLs and must handle them."
                     ),
                     sql=f"ALTER TABLE {t} ALTER COLUMN {c} DROP NOT NULL;",
                     estimated_duration_minutes=1,
@@ -1330,9 +1330,9 @@ class MigrationGenerator:
                     phase=PHASE_EXPAND,
                     title=f"Add the foreign key on {table}.{column} as NOT VALID",
                     description=(
-                        f"NOT VALID means the constraint applies to new rows "
-                        f"immediately while existing rows are left unchecked, so no "
-                        f"long lock is taken. It is validated in the migrate phase."
+                        "NOT VALID means the constraint applies to new rows "
+                        "immediately while existing rows are left unchecked, so no "
+                        "long lock is taken. It is validated in the migrate phase."
                     ),
                     sql=(
                         f"ALTER TABLE {t}\n"
@@ -1416,10 +1416,10 @@ class MigrationGenerator:
                 phase=PHASE_CONTRACT,
                 title=f"Swap the primary key on {table}",
                 description=(
-                    f"Requires a brief ACCESS EXCLUSIVE lock -- the only step in this "
-                    f"plan that is not zero-downtime. Schedule it in a maintenance "
-                    f"window with a short lock_timeout. Every foreign key pointing at "
-                    f"the old key must be re-pointed in the same transaction."
+                    "Requires a brief ACCESS EXCLUSIVE lock -- the only step in this "
+                    "plan that is not zero-downtime. Schedule it in a maintenance "
+                    "window with a short lock_timeout. Every foreign key pointing at "
+                    "the old key must be re-pointed in the same transaction."
                 ),
                 sql=(
                     f"SET lock_timeout = '5s';\n"
@@ -1446,9 +1446,9 @@ class MigrationGenerator:
                 phase=PHASE_EXPAND,
                 title=f"Create table {table}",
                 description=(
-                    f"Purely additive: no existing consumer can be affected. Grants "
-                    f"and row-level security policies must be applied before any "
-                    f"pipeline is pointed at it."
+                    "Purely additive: no existing consumer can be affected. Grants "
+                    "and row-level security policies must be applied before any "
+                    "pipeline is pointed at it."
                 ),
                 sql=self._create_table_sql(ctx, str(table)),
                 estimated_duration_minutes=3,
@@ -1468,8 +1468,8 @@ class MigrationGenerator:
                 phase=PHASE_EXPAND,
                 title=f"Snapshot {table} before dropping it",
                 description=(
-                    f"A full copy taken while the table is still live, so the drop can "
-                    f"be undone without a point-in-time restore of the whole cluster."
+                    "A full copy taken while the table is still live, so the drop can "
+                    "be undone without a point-in-time restore of the whole cluster."
                 ),
                 sql=f"CREATE TABLE IF NOT EXISTS {archive} AS TABLE {t};",
                 estimated_duration_minutes=20,

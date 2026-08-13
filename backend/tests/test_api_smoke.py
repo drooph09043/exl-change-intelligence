@@ -72,6 +72,75 @@ def test_health_is_unauthenticated_and_well_shaped() -> None:
 
 
 # --------------------------------------------------------------------------- #
+# Observability & security hardening
+# --------------------------------------------------------------------------- #
+
+
+def test_metrics_endpoint_exposes_prometheus_text_format() -> None:
+    # Generate at least one prior request so a sample is guaranteed to exist.
+    client.get("/health")
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/plain")
+    assert "http_requests_total" in response.text
+    assert "http_request_duration_seconds" in response.text
+
+
+def test_security_headers_are_present_on_every_response() -> None:
+    response = client.get("/health")
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
+    assert "max-age=" in response.headers["strict-transport-security"]
+
+
+def test_login_rate_limit_blocks_after_the_configured_attempt_budget() -> None:
+    """With caching disabled (this environment's default) the limiter must
+    no-op to "unlimited". Overriding the cache dependency with a real counter
+    proves the counting/threshold logic itself blocks once exceeded."""
+    from app.adapters.cache.base import CacheStore
+    from app.api.deps import get_cache_store_dep
+
+    class _FakeCounterCache(CacheStore):
+        def __init__(self) -> None:
+            self._counts: dict[str, int] = {}
+
+        def get(self, key: str):
+            return None
+
+        def set(self, key: str, value, *, ttl_seconds: int | None = None) -> None:
+            return None
+
+        def delete(self, key: str) -> None:
+            return None
+
+        def incr(self, key: str, *, ttl_seconds: int) -> int:
+            self._counts[key] = self._counts.get(key, 0) + 1
+            return self._counts[key]
+
+        def health(self) -> dict:
+            return {"healthy": True, "backend": "fake"}
+
+    shared_cache = _FakeCounterCache()
+    app.dependency_overrides[get_cache_store_dep] = lambda: shared_cache
+    try:
+        from app.core.config import get_settings
+
+        max_attempts = get_settings().login_rate_limit_max_attempts
+        statuses = [
+            client.post(
+                "/api/auth/login", json={"username": "admin", "password": "wrong"}
+            ).status_code
+            for _ in range(max_attempts + 3)
+        ]
+    finally:
+        app.dependency_overrides.pop(get_cache_store_dep, None)
+
+    assert statuses[:max_attempts] == [401] * max_attempts
+    assert 429 in statuses[max_attempts:]
+
+
+# --------------------------------------------------------------------------- #
 # Auth gate
 # --------------------------------------------------------------------------- #
 
