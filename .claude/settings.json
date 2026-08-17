@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/tmp/exl_venv_check/bin/python3 -c ' *)",
+      "Bash(/tmp/exl_venv_check/bin/python3 -m pytest tests/test_api_smoke.py -q)",
+      "Bash(/tmp/exl_ci_check/bin/python -m ruff check .)"
+    ]
+  }
+}
