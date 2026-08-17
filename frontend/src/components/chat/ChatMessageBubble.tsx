@@ -22,6 +22,18 @@ interface ChatMessageBubbleProps {
   userColor?: string;
 }
 
+/** Renders `**bold**` segments from the offline answer composer as <strong>; everything else stays literal text. */
+function renderInlineMarkdown(text: string): (string | JSX.Element)[] {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, index) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={index}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function ChatMessageBubble({ message, userName, userColor }: ChatMessageBubbleProps): JSX.Element {
   const isUser = message.role === 'user';
 
@@ -59,7 +71,7 @@ export function ChatMessageBubble({ message, userName, userColor }: ChatMessageB
               </span>
             </span>
           ) : (
-            <p className="whitespace-pre-wrap break-words">{message.content}</p>
+            <p className="whitespace-pre-wrap break-words">{renderInlineMarkdown(message.content)}</p>
           )}
         </div>
 
