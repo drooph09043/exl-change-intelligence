@@ -3,7 +3,9 @@ import { Outlet } from 'react-router-dom';
 
 import { Sidebar } from '@/components/layout/Sidebar';
 import { TopBar } from '@/components/layout/TopBar';
+import { LiveImpactBanner } from '@/components/shared/LiveImpactBanner';
 import { Sheet, SheetContent } from '@/components/ui/sheet';
+import { LiveEventsProvider } from '@/hooks/useLiveEvents';
 
 const SIDEBAR_STORAGE_KEY = 'exl.sidebar.collapsed';
 
@@ -33,6 +35,7 @@ export function AppShell(): JSX.Element {
   }, []);
 
   return (
+    <LiveEventsProvider>
     <div className="flex h-full w-full overflow-hidden bg-background">
       <Sidebar collapsed={collapsed} onToggleCollapse={toggleCollapsed} className="hidden lg:flex" />
 
@@ -46,11 +49,13 @@ export function AppShell(): JSX.Element {
         <TopBar onOpenMobileNav={() => setMobileNavOpen(true)} />
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
+            <LiveImpactBanner />
             <Outlet />
           </div>
         </main>
       </div>
     </div>
+    </LiveEventsProvider>
   );
 }
 

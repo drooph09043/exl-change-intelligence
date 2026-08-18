@@ -3,9 +3,12 @@
 Two routers are mounted without the global bearer-token dependency because
 they are, by contract, unauthenticated: `POST /api/auth/login` (the auth router
 also exposes `/me`, which enforces its own `get_current_user` dependency) and
-`POST /api/webhooks/github` (a simulated CI push carries no user token). Every
-other router is included with `Depends(get_current_user)` attached at
-inclusion time, so individual route modules do not need to repeat it.
+`POST /api/webhooks/github` (a simulated CI push carries no user token). The
+SSE stream at `GET /api/events` is mounted the same way for a different reason:
+`EventSource` cannot send an `Authorization` header, so that route validates a
+token passed as a query parameter itself. Every other router is included with
+`Depends(get_current_user)` attached at inclusion time, so individual route
+modules do not need to repeat it.
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ from app.api.v1.routers import (
     chat,
     dashboard,
     deployment,
+    events,
     lineage,
     migration,
     notifications,
@@ -36,6 +40,8 @@ api_router = APIRouter()
 # -- Unauthenticated ---------------------------------------------------------- #
 api_router.include_router(auth.router)
 api_router.include_router(webhooks.router)
+# Authenticates itself: see the module docstring.
+api_router.include_router(events.router)
 
 # -- Everything else requires a valid bearer token ---------------------------- #
 _protected_routers = (

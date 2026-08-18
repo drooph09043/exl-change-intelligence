@@ -37,6 +37,10 @@ import type {
   SchemaDiff,
   SchemaVersion,
   SchemaVersionSummary,
+  SchemaMutationResponse,
+  UpdateColumnRequest,
+  CreateDraftRequest,
+  ColumnDefinition,
 } from '@/types/api';
 
 /** Stable, hierarchical cache keys so partial invalidation is possible. */
@@ -393,5 +397,90 @@ export function useNotifications(): UseQueryResult<NotificationRecord[], ApiErro
     queryKey: queryKeys.notifications,
     queryFn: () => api.get<NotificationRecord[]>('/notifications'),
     staleTime: MINUTE,
+  });
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Draft schema editing                                                        */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Column edits target a draft version; published versions are immutable.
+ *
+ * None of these hooks invalidate caches themselves. The server announces every
+ * applied mutation over the event stream, and `useEventStream` invalidates on
+ * receipt -- so the refresh happens once, for every open tab, rather than only
+ * in the one that issued the request.
+ */
+
+const encode = encodeURIComponent;
+
+function columnPath(version: string, table: string, column?: string): string {
+  const base = `/schema/versions/${encode(version)}/tables/${encode(table)}/columns`;
+  return column ? `${base}/${encode(column)}` : base;
+}
+
+export function useCreateDraft() {
+  return useMutation<SchemaVersion, ApiError, CreateDraftRequest>({
+    mutationFn: (body) => api.post<SchemaVersion>('/schema/versions', body),
+  });
+}
+
+export interface AddColumnVars {
+  version: string;
+  table: string;
+  column: ColumnDefinition;
+  baseline?: string;
+  dryRun?: boolean;
+}
+
+export function useAddColumn() {
+  return useMutation<SchemaMutationResponse, ApiError, AddColumnVars>({
+    mutationFn: ({ version, table, column, baseline, dryRun }) =>
+      api.post<SchemaMutationResponse>(
+        `${columnPath(version, table)}?${new URLSearchParams({
+          ...(baseline ? { baseline } : {}),
+          ...(dryRun ? { dry_run: 'true' } : {}),
+        }).toString()}`,
+        { column },
+      ),
+  });
+}
+
+export interface UpdateColumnVars {
+  version: string;
+  table: string;
+  column: string;
+  changes: UpdateColumnRequest;
+  baseline?: string;
+  dryRun?: boolean;
+}
+
+export function useUpdateColumn() {
+  return useMutation<SchemaMutationResponse, ApiError, UpdateColumnVars>({
+    mutationFn: ({ version, table, column, changes, baseline, dryRun }) =>
+      api.patch<SchemaMutationResponse>(columnPath(version, table, column), changes, {
+        baseline,
+        dry_run: dryRun ? 'true' : undefined,
+      }),
+  });
+}
+
+export interface DropColumnVars {
+  version: string;
+  table: string;
+  column: string;
+  baseline?: string;
+  dryRun?: boolean;
+}
+
+export function useDropColumn() {
+  return useMutation<SchemaMutationResponse, ApiError, DropColumnVars>({
+    mutationFn: ({ version, table, column, baseline, dryRun }) =>
+      api.del<SchemaMutationResponse>(columnPath(version, table, column), {
+        baseline,
+        dry_run: dryRun ? 'true' : undefined,
+      }),
   });
 }

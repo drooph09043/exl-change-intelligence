@@ -9,6 +9,7 @@ import { ArrowLeftRight, FileDiff, GitCompare } from 'lucide-react';
 
 import { SchemaChangesTable } from '@/components/schema/SchemaChangesTable';
 import { SchemaSideBySide } from '@/components/schema/SchemaSideBySide';
+import { SchemaColumnEditor } from '@/components/schema/SchemaColumnEditor';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { LoadingState } from '@/components/shared/LoadingState';
 import { PageHeader } from '@/components/shared/PageHeader';
@@ -212,6 +213,12 @@ export default function SchemaDiffPage(): JSX.Element {
           </div>
         </CardContent>
       </Card>
+
+      <SchemaColumnEditor
+        version={toVersion}
+        baseline={fromVersion}
+        onDraftCreated={setToVersion}
+      />
 
       {versionsMismatched ? (
         <EmptyState

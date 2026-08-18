@@ -168,7 +168,10 @@ export const api = {
   put<T>(path: string, body?: unknown): Promise<T> {
     return request<T>({ method: 'PUT', url: path, data: body });
   },
-  del<T>(path: string): Promise<T> {
-    return request<T>({ method: 'DELETE', url: path });
+  patch<T>(path: string, body?: unknown, params?: Record<string, unknown>): Promise<T> {
+    return request<T>({ method: 'PATCH', url: path, data: body, params: cleanParams(params) });
+  },
+  del<T>(path: string, params?: Record<string, unknown>): Promise<T> {
+    return request<T>({ method: 'DELETE', url: path, params: cleanParams(params) });
   },
 };

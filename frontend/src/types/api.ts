@@ -572,3 +572,40 @@ export interface GithubWebhookResponse {
   status: string;
   risk_level: RiskLevel;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Draft schema editing (V2 workstream A/B)                                    */
+/* -------------------------------------------------------------------------- */
+
+/** One applied or previewed catalog mutation. */
+export interface SchemaMutationResponse {
+  kind: 'add_column' | 'update_column' | 'drop_column';
+  version: string;
+  table: string;
+  column: string;
+  before: ColumnDefinition | null;
+  after: ColumnDefinition | null;
+  dry_run: boolean;
+  summary: string;
+  diff: SchemaDiff | null;
+}
+
+/** Fields a caller may change on a column. Only supplied keys are applied. */
+export interface UpdateColumnRequest {
+  name?: string;
+  data_type?: string;
+  nullable?: boolean;
+  primary_key?: boolean;
+  unique?: boolean;
+  default?: string | null;
+  foreign_key?: string | null;
+  description?: string | null;
+  pii?: boolean;
+  tags?: string[];
+}
+
+export interface CreateDraftRequest {
+  from_version: string;
+  version?: string;
+  description?: string;
+}
