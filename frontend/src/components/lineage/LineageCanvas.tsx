@@ -15,6 +15,8 @@ import ReactFlow, {
 } from 'reactflow';
 import 'reactflow/dist/style.css';
 
+import { useLiveEvents } from '@/hooks/useLiveEvents';
+
 import { ASSET_TYPE_META } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import type { LineageGraph } from '@/types/api';
@@ -69,6 +71,12 @@ function LineageCanvasInner({
   className,
 }: LineageCanvasProps) {
   const [nodes, setNodes, onNodesChange] = useNodesState<AssetNodeData>([]);
+
+  // Blast radius of the most recent schema change, pushed over SSE. The graph
+  // materialises the live baseline, so an edit never adds or removes a node --
+  // it changes which of these would break.
+  const { impactedNodeIds } = useLiveEvents();
+  const impactedIds = useMemo(() => new Set(impactedNodeIds), [impactedNodeIds]);
   const [edges, setEdges, onEdgesChange] = useEdgesState<LineageEdgeData>([]);
   const { fitView, setCenter } = useReactFlow();
   const lastFocusNonce = useRef<number>(-1);
@@ -117,6 +125,7 @@ function LineageCanvasInner({
         isRoot: false,
         inSubtree: false,
         isSearchMatch: false,
+        isImpacted: false,
       },
     }));
 
@@ -148,6 +157,7 @@ function LineageCanvasInner({
           isRoot: flowNode.id === selectedNodeId,
           inSubtree,
           isSearchMatch: matchedIds.has(flowNode.id),
+          isImpacted: impactedIds.has(flowNode.id),
           depth: subtree ? subtree.depths.get(flowNode.id) : undefined,
         };
         return { ...flowNode, data: next, selected: flowNode.id === selectedNodeId };
@@ -171,7 +181,7 @@ function LineageCanvasInner({
         };
       }),
     );
-  }, [subtree, selectedNodeId, matchedIds, setNodes, setEdges]);
+  }, [subtree, selectedNodeId, matchedIds, impactedIds, setNodes, setEdges]);
 
   // Fit once per graph shape.
   const fitKey = `${graph.nodes.length}:${graph.edges.length}`;

@@ -51,9 +51,11 @@ def test_catalog_loads_every_declared_asset_type(catalog):
 
 
 def test_baseline_and_latest_versions_differ(catalog):
+    # Published versions only: editing the app writes drafts into the same
+    # directory, and having used the app must not fail the test suite.
     assert catalog.baseline_version().version == "v1"
     assert catalog.latest_version().version == "v2"
-    assert catalog.version_names() == ["v1", "v2"]
+    assert catalog.published_version_names() == ["v1", "v2"]
 
 
 def test_version_lookup_rejects_unknown_name(catalog):

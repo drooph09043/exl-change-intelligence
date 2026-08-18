@@ -21,10 +21,17 @@ from app.services.catalog_writer import DRAFT_SUFFIX, CatalogWriter, is_draft
 
 @pytest.fixture
 def metadata_dir(tmp_path: Path) -> Path:
-    """A disposable copy of the real metadata directory."""
+    """A disposable copy of the real metadata directory, published versions only.
+
+    Drafts are working state produced by using the app. Copying them in would
+    make these tests depend on whatever the developer last clicked, so they are
+    stripped and every test starts from the shipped catalog.
+    """
     source = get_settings().metadata_dir
     destination = tmp_path / "metadata"
     shutil.copytree(source, destination)
+    for draft in (destination / "schemas").glob(f"*{DRAFT_SUFFIX}.json"):
+        draft.unlink()
     return destination
 
 

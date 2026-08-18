@@ -16,6 +16,14 @@ export interface AssetNodeData {
   inSubtree: boolean;
   /** Matches the active search term. */
   isSearchMatch: boolean;
+  /**
+   * In the blast radius of the most recent schema change.
+   *
+   * The graph materialises the live baseline, so an edit to a draft never adds
+   * or removes a node. What it changes is which of these existing nodes would
+   * break -- this flag is how that becomes visible.
+   */
+  isImpacted: boolean;
   /** Hops from the highlighted root, when known. */
   depth?: number;
 }
@@ -31,7 +39,7 @@ export const ASSET_NODE_HEIGHT = 76;
  * labelled dot so tier_1 assets are findable at a glance.
  */
 function AssetNodeComponent({ data }: NodeProps<AssetNodeData>) {
-  const { node, dimmed, isRoot, inSubtree, isSearchMatch, depth } = data;
+  const { node, dimmed, isRoot, inSubtree, isSearchMatch, isImpacted, depth } = data;
   const typeMeta = ASSET_TYPE_META[node.asset_type];
   const criticalityMeta = CRITICALITY_META[node.criticality];
   const accent = typeMeta?.hex ?? '#0B3D91';
@@ -41,12 +49,13 @@ function AssetNodeComponent({ data }: NodeProps<AssetNodeData>) {
       className={cn(
         'group relative flex items-center gap-3 rounded-lg border bg-white pl-3 pr-3 py-2.5 shadow-sm transition-all duration-200',
         'dark:bg-slate-900',
-        dimmed
+        dimmed && !isImpacted
           ? 'border-slate-200 opacity-25 dark:border-slate-800'
           : 'border-slate-200 dark:border-slate-700',
         inSubtree && !isRoot && 'border-slate-300 shadow-md dark:border-slate-600',
         isRoot && 'ring-2 ring-offset-2 ring-offset-transparent shadow-lg',
         isSearchMatch && !isRoot && 'ring-2 ring-amber-400 ring-offset-1',
+        isImpacted && !isRoot && 'ring-2 ring-red-500 ring-offset-1 shadow-md',
       )}
       style={{
         width: ASSET_NODE_WIDTH,
