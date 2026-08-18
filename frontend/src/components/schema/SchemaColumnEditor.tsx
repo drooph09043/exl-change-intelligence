@@ -13,7 +13,7 @@
  * them to.
  */
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
@@ -57,6 +57,15 @@ export function SchemaColumnEditor({ version, baseline, onDraftCreated }: Props)
   const [newColumnName, setNewColumnName] = useState('');
   const [newColumnType, setNewColumnType] = useState('TEXT');
   const [renaming, setRenaming] = useState<{ column: string; value: string } | null>(null);
+
+  // The confirmation step is the whole point of previewing, so it must be
+  // impossible to miss. The column list scrolls inside a fixed-height box, so
+  // a preview rendered after it can land below the fold -- it looked like
+  // clicking Drop did nothing at all.
+  const pendingRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (pending) pendingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [pending]);
 
   const createDraft = useCreateDraft();
   const addColumn = useAddColumn();
@@ -166,6 +175,31 @@ export function SchemaColumnEditor({ version, baseline, onDraftCreated }: Props)
           </>
         )}
       </header>
+
+      {pending && (
+        <div
+          ref={pendingRef}
+          className="rounded-lg border-2 border-amber-500/60 bg-amber-500/10 p-3 shadow-sm"
+        >
+          <p className="text-sm font-semibold text-foreground">{pending.preview.summary}</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {pending.preview.diff
+              ? `${pending.preview.diff.changes.length} change(s) vs ${baseline}`
+              : `Compared against ${baseline}`}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Nothing has been written yet. Applying edits the draft only.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <Button size="sm" onClick={() => void apply()}>
+              Apply
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setPending(null)}>
+              Cancel
+            </Button>
+          </div>
+        </div>
+      )}
 
       <label className="flex items-center gap-2 text-xs text-muted-foreground">
         Table
@@ -283,27 +317,6 @@ export function SchemaColumnEditor({ version, baseline, onDraftCreated }: Props)
         </Button>
       </div>
 
-      {pending && (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3">
-          <p className="text-sm font-semibold text-foreground">{pending.preview.summary}</p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {pending.preview.diff
-              ? `${pending.preview.diff.changes.length} change(s) vs ${baseline}`
-              : `Compared against ${baseline}`}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Nothing has been written yet. Applying edits the draft only.
-          </p>
-          <div className="mt-3 flex gap-2">
-            <Button size="sm" onClick={() => void apply()}>
-              Apply
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setPending(null)}>
-              Cancel
-            </Button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

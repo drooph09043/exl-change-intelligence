@@ -59,3 +59,6 @@ pnpm-debug.log*
 Thumbs.db
 desktop.ini
 .research/
+
+# Draft schema versions are transient working state, not source.
+metadata/schemas/*-draft.json
