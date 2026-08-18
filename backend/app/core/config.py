@@ -12,11 +12,20 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = BACKEND_ROOT.parent
+
+#: Environments that must never run on development defaults. `local` and
+#: `development` keep the zero-configuration behaviour the quickstart relies on.
+HARDENED_ENVIRONMENTS: frozenset[str] = frozenset({"staging", "production"})
+
+#: The shipped development values. Booting a hardened environment on any of
+#: these is a deployment mistake, not a preference, so it fails fast.
+DEV_JWT_SECRET = "exl-change-intelligence-dev-secret-change-in-production"
+DEV_NEO4J_PASSWORD = "exl_password"
 
 
 class Settings(BaseSettings):
@@ -107,6 +116,60 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
+
+    @model_validator(mode="after")
+    def _harden_deployed_environments(self) -> "Settings":
+        """Refuse to boot a deployed environment on development defaults.
+
+        `local` and `development` are left exactly as shipped so that a fresh
+        clone still runs with zero configuration -- SQLite, in-memory graph,
+        offline LLM and the seeded demo users. In `staging` and `production`
+        the same defaults are deployment mistakes, so they are either forced to
+        the safe value (`debug`, `seed_demo_users`) or rejected outright
+        (`jwt_secret_key`, `neo4j_password`), which turns a silent security hole
+        into a startup failure with a named remedy.
+
+        Raises:
+            ValueError: When a hardened environment is configured with a
+                development secret that has no safe automatic replacement.
+        """
+        if self.environment not in HARDENED_ENVIRONMENTS:
+            return self
+
+        problems: list[str] = []
+
+        if self.jwt_secret_key == DEV_JWT_SECRET:
+            problems.append(
+                "JWT_SECRET_KEY is still the shipped development value; tokens "
+                "signed with it are forgeable by anyone who has read the source. "
+                "Set JWT_SECRET_KEY to a random secret (e.g. `openssl rand -hex 32`)."
+            )
+
+        if self.graph_backend == "neo4j" and self.neo4j_password == DEV_NEO4J_PASSWORD:
+            problems.append(
+                "NEO4J_PASSWORD is still the shipped development value. "
+                "Set NEO4J_PASSWORD to the deployed database's real password."
+            )
+
+        if self.graph_backend != "neo4j":
+            problems.append(
+                "GRAPH_BACKEND is 'memory', which keeps the lineage graph in one "
+                "process. Schema edits made by one worker would be invisible to "
+                "the others, so the graph would appear to update intermittently. "
+                "Set GRAPH_BACKEND=neo4j for any multi-worker deployment."
+            )
+
+        if problems:
+            raise ValueError(
+                f"Refusing to start in environment '{self.environment}':\n  - "
+                + "\n  - ".join(problems)
+            )
+
+        # Safe to correct automatically rather than fail: neither carries a
+        # value the operator could have meant in a deployed environment.
+        object.__setattr__(self, "debug", False)
+        object.__setattr__(self, "seed_demo_users", False)
+        return self
 
     @property
     def is_production(self) -> bool:
