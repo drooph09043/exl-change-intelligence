@@ -78,6 +78,21 @@ class TableSchema(DomainModel):
         return [c.name for c in self.columns]
 
 
+#: Suffix marking a schema version as an in-progress draft. Drafts are
+#: proposals: they live in the catalog so they can be diffed and analysed, but
+#: they are never "what is live in production" and never the latest published
+#: version. `Catalog.baseline_version` and `Catalog.latest_version` both filter
+#: them out -- without that, a draft whose name sorts before `v1` would silently
+#: become the baseline the whole lineage graph is built from.
+DRAFT_SUFFIX = "-draft"
+
+
+def is_draft(version: str) -> bool:
+    """Whether a version name refers to an editable draft rather than a
+    published version."""
+    return version.endswith(DRAFT_SUFFIX)
+
+
 class SchemaVersion(DomainModel):
     """A named, immutable snapshot of a whole database schema."""
 

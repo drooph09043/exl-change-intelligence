@@ -19,7 +19,7 @@ from pydantic import Field
 
 from app.core.exceptions import NotFoundError
 from app.domain.enums import Criticality
-from app.domain.models import DomainModel, SchemaVersion
+from app.domain.models import DomainModel, SchemaVersion, is_draft
 
 
 def _dependency_matches(declared: str, target: str) -> bool:
@@ -220,12 +220,14 @@ class Catalog(DomainModel):
         return found
 
     def latest_version(self) -> SchemaVersion:
-        """Return the highest-numbered schema version.
+        """Return the highest-numbered published schema version.
+
+        Drafts are excluded: a draft is a proposal, not a released version.
 
         Raises:
             NotFoundError: When the catalog holds no schema versions at all.
         """
-        names = self.version_names()
+        names = self.published_version_names() or self.version_names()
         if not names:
             raise NotFoundError("The catalog contains no schema versions.")
         return self.schema_versions[names[-1]]
@@ -236,10 +238,15 @@ class Catalog(DomainModel):
         Later versions are *proposals*; the lineage graph is built against this
         one so that impact analysis can answer "what breaks if we move off it".
 
+        Drafts are excluded outright. They are proposals by definition, and a
+        draft whose name sorts before `v1` would otherwise become the baseline
+        the entire lineage graph is built from, silently changing every impact
+        score in the platform.
+
         Raises:
             NotFoundError: When the catalog holds no schema versions at all.
         """
-        names = self.version_names()
+        names = self.published_version_names() or self.version_names()
         if not names:
             raise NotFoundError("The catalog contains no schema versions.")
         return self.schema_versions[names[0]]
@@ -252,6 +259,10 @@ class Catalog(DomainModel):
             return (int(digits) if digits else 0, name)
 
         return sorted(self.schema_versions, key=sort_key)
+
+    def published_version_names(self) -> list[str]:
+        """Return published version names in natural order, excluding drafts."""
+        return [name for name in self.version_names() if not is_draft(name)]
 
     # -- cross-asset queries -------------------------------------------------- #
 

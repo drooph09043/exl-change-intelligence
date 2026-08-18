@@ -11,7 +11,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field
 
-from app.domain.models import SchemaChange, SchemaDiff, SchemaVersion
+from app.domain.models import ColumnDefinition, SchemaChange, SchemaDiff, SchemaVersion
 
 
 class SchemaVersionSummary(BaseModel):
@@ -84,3 +84,86 @@ class SchemaDiffResponse(BaseModel):
             changes=list(diff.changes),
             summary_counts=diff.summary_counts(),
         )
+
+
+# --------------------------------------------------------------------------- #
+# Draft editing (V2 workstream A)
+# --------------------------------------------------------------------------- #
+
+
+class CreateDraftRequest(BaseModel):
+    """Body of ``POST /api/schema/versions``.
+
+    Attributes:
+        from_version: Version to branch from, e.g. ``v2``.
+        version: Optional name for the draft. The draft suffix is added when
+            missing, so a caller cannot create an immutable version by accident.
+        description: Optional description for the draft.
+    """
+
+    from_version: str
+    version: str | None = None
+    description: str | None = None
+
+
+class AddColumnRequest(BaseModel):
+    """Body of ``POST /api/schema/versions/{version}/tables/{table}/columns``."""
+
+    column: ColumnDefinition
+
+
+class UpdateColumnRequest(BaseModel):
+    """Body of ``PATCH .../columns/{column}``.
+
+    Only the supplied fields change. Passing ``name`` renames the column, which
+    is the case the platform exists to analyse.
+    """
+
+    name: str | None = None
+    data_type: str | None = None
+    nullable: bool | None = None
+    primary_key: bool | None = None
+    unique: bool | None = None
+    default: str | None = None
+    foreign_key: str | None = None
+    description: str | None = None
+    pii: bool | None = None
+    tags: list[str] | None = None
+
+    def changes(self) -> dict[str, object]:
+        """Return only the fields the caller actually supplied."""
+        return self.model_dump(exclude_unset=True)
+
+
+class PublishDraftRequest(BaseModel):
+    """Body of ``POST /api/schema/versions/{version}/publish``."""
+
+    as_version: str | None = None
+
+
+class SchemaMutationResponse(BaseModel):
+    """The wire shape of one applied or previewed catalog mutation.
+
+    Attributes:
+        kind: Which operation ran.
+        version: Draft that was modified.
+        table: Table the mutation targeted.
+        column: Column name after the mutation.
+        before: The column as it was, absent for an addition.
+        after: The column as it now is, absent for a drop.
+        dry_run: ``True`` when nothing was written to disk.
+        summary: One-line human description of the change.
+        diff: Diff of the draft against the version it was branched from, so a
+            caller sees the blast radius of what it just did without a second
+            round trip. Absent on a dry run against an unknown baseline.
+    """
+
+    kind: str
+    version: str
+    table: str
+    column: str
+    before: ColumnDefinition | None = None
+    after: ColumnDefinition | None = None
+    dry_run: bool = False
+    summary: str
+    diff: SchemaDiffResponse | None = None
