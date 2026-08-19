@@ -116,3 +116,63 @@ def login(
 def me(user: User = Depends(get_current_user)) -> User:
     """Return the principal the bearer token resolves to."""
     return user
+
+
+@router.post(
+    "/refresh",
+    response_model=LoginResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Refresh an access token using a refresh token",
+)
+def refresh(
+    payload: dict[str, str],
+    session: "Session" = Depends(get_db),
+) -> LoginResponse:
+    """Obtain a new access token using a valid refresh token.
+
+    This endpoint implements the OAuth2 token refresh flow, allowing clients to
+    obtain a new short-lived access token without re-authenticating. The refresh
+    token remains valid and can be used again.
+
+    Args:
+        payload: Must contain ``refresh_token`` field with a valid refresh token.
+        session: Database session holding the user table.
+
+    Returns:
+        A new access token, its lifetime and the authenticated principal.
+
+    Raises:
+        AuthenticationError: When the refresh token is invalid, expired or missing.
+    """
+    try:
+        from app.core.security import create_access_token, decode_refresh_token
+    except ImportError as exc:
+        raise DependencyUnavailableError(
+            "The security layer is not available.",
+            detail={"module": "app.core.security"},
+        ) from exc
+
+    refresh_token = payload.get("refresh_token")
+    if not refresh_token:
+        raise AuthenticationError("No refresh token was supplied.")
+
+    try:
+        claims = decode_refresh_token(refresh_token)
+    except AuthenticationError:
+        raise
+
+    username = claims.get("sub")
+    record = lookup_user_record(session, username)
+    if record is None or getattr(record, "is_active", True) is False:
+        raise AuthenticationError("This account is no longer available.")
+
+    user = user_from_record(record)
+    token, expires_in = create_access_token(user.username, role=user.role.value)
+    logger.info("token_refreshed", extra={"username": user.username})
+
+    return LoginResponse(
+        access_token=token,
+        token_type="bearer",
+        expires_in=expires_in,
+        user=user,
+    )

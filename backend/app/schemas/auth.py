@@ -48,12 +48,15 @@ class LoginResponse(BaseModel):
 
     Attributes:
         access_token: Signed JWT to send as ``Authorization: Bearer <token>``.
+        refresh_token: Long-lived token for obtaining new access tokens. Optional
+            for backwards compatibility.
         token_type: Always ``bearer``.
-        expires_in: Token lifetime in seconds.
+        expires_in: Access token lifetime in seconds.
         user: The authenticated principal.
     """
 
     access_token: str
+    refresh_token: str | None = None
     token_type: str = "bearer"
     expires_in: int
     user: User

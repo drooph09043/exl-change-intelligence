@@ -81,7 +81,19 @@ class Settings(BaseSettings):
     jwt_secret_key: str = "exl-change-intelligence-dev-secret-change-in-production"
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 8 * 60
+    refresh_token_expire_days: int = 30
+    enable_https_redirect: bool = False
     seed_demo_users: bool = True
+
+    # -- Rate limiting ------------------------------------------------------ #
+    enable_rate_limiting: bool = True
+    rate_limit_requests_per_minute: int = 60
+    rate_limit_burst: int = 120
+
+    # -- Caching & Redis --------------------------------------------------- #
+    redis_url: str | None = None
+    enable_response_caching: bool = True
+    cache_ttl_seconds: int = 300
 
     # -- Risk engine tuning ------------------------------------------------ #
     risk_weight_breaking_changes: float = 0.28

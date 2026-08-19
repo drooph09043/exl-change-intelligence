@@ -31,7 +31,9 @@ logger = get_logger(__name__)
 
 __all__ = [
     "create_access_token",
+    "create_refresh_token",
     "decode_access_token",
+    "decode_refresh_token",
     "hash_password",
     "password_backend",
     "verify_password",
@@ -252,4 +254,91 @@ def decode_access_token(token: str) -> dict[str, Any]:
 
     if not claims.get("sub"):
         raise AuthenticationError("The access token has no subject claim.")
+    return claims
+
+
+# --------------------------------------------------------------------------- #
+# JWT refresh tokens (production-ready token rotation)
+# --------------------------------------------------------------------------- #
+
+
+def create_refresh_token(
+    subject: str, *, role: str, expires_days: int | None = None
+) -> tuple[str, int]:
+    """Mint a signed refresh token for long-lived authentication.
+
+    Refresh tokens have a much longer lifetime (days) than access tokens (hours)
+    and can be used to obtain a new access token without re-authenticating. This
+    allows secure token rotation: short-lived access tokens minimize the window
+    of compromise from leaked tokens, while refresh tokens allow seamless UX.
+
+    Args:
+        subject: The token subject -- the username of the authenticated user.
+        role: The user's `UserRole` value.
+        expires_days: Lifetime override; defaults to
+            `settings.refresh_token_expire_days`. Negative values are allowed
+            so tests can mint already-expired tokens.
+
+    Returns:
+        A `(token, expires_in_seconds)` tuple.
+    """
+    settings = get_settings()
+    days = (
+        settings.refresh_token_expire_days if expires_days is None else expires_days
+    )
+    issued_at = datetime.now(timezone.utc)
+    expires_at = issued_at + timedelta(days=days)
+    claims: dict[str, Any] = {
+        "sub": subject,
+        "role": role,
+        "type": "refresh",
+        "iat": int(issued_at.timestamp()),
+        "exp": int(expires_at.timestamp()),
+        "jti": uuid.uuid4().hex,
+        "iss": settings.app_name,
+    }
+    token = _jwt.encode(claims, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
+    if isinstance(token, bytes):  # pragma: no cover - legacy PyJWT
+        token = token.decode("utf-8")
+    return token, int(days * 24 * 60 * 60)
+
+
+def decode_refresh_token(token: str) -> dict[str, Any]:
+    """Verify a refresh token's signature and expiry and return its claims.
+
+    Args:
+        token: The raw JWT, without the `Bearer ` prefix.
+
+    Returns:
+        The decoded claim set, guaranteed to contain a non-empty `sub` and
+        `type: "refresh"`.
+
+    Raises:
+        AuthenticationError: When the token is invalid, expired, or not a
+            refresh token.
+    """
+    if not token:
+        raise AuthenticationError("No refresh token was supplied.")
+    settings = get_settings()
+    try:
+        claims: dict[str, Any] = _jwt.decode(
+            token,
+            settings.jwt_secret_key,
+            algorithms=[settings.jwt_algorithm],
+            options={"verify_aud": False},
+        )
+    except _JWT_ERRORS as exc:
+        raise AuthenticationError(
+            "The refresh token is invalid or has expired.",
+            detail=str(exc),
+        ) from exc
+    except Exception as exc:
+        raise AuthenticationError(
+            "The refresh token could not be decoded.", detail=str(exc)
+        ) from exc
+
+    if not claims.get("sub"):
+        raise AuthenticationError("The refresh token has no subject claim.")
+    if claims.get("type") != "refresh":
+        raise AuthenticationError("The token is not a refresh token.")
     return claims
