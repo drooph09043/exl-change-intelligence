@@ -490,6 +490,8 @@ export interface ChatRequest {
 }
 
 export interface ChatResponse {
+  /** A schema change the assistant calculated but did not perform. */
+  proposal?: Record<string, unknown> | null;
   session_id: string;
   message_id: string;
   answer: string;

@@ -113,6 +113,7 @@ export default function ChatPage(): JSX.Element {
                       pending: false,
                       content: response.answer,
                       citations: response.citations,
+                      proposal: (response.proposal ?? null) as DisplayChatMessage['proposal'],
                       createdAt: response.created_at,
                     }
                   : m,

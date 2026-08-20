@@ -241,3 +241,82 @@ class TestTheAgentLoop:
         answer = _agent(wired, provider).answer("what breaks if I remove customers.age?")
 
         assert answer.answer.strip()
+
+
+class TestTheProposalReachesTheClient:
+    """The agent's proposal has to survive the trip to the browser intact.
+
+    A proposal the UI cannot render is a proposal the user cannot approve, and
+    the whole propose-then-apply gate depends on them seeing it.
+    """
+
+    def test_a_proposal_is_returned_on_the_answer(self, wired: tuple[Any, Any]) -> None:
+        from app.services.catalog_writer import CatalogWriter
+
+        writer = CatalogWriter()
+        draft = writer.create_draft("v2", version="chatprop")
+        try:
+            provider = ScriptedProvider(
+                [
+                    _tool_response(
+                        "propose_column_change",
+                        {
+                            "version": draft.version,
+                            "table": "customers",
+                            "column": "email",
+                            "action": "drop",
+                        },
+                    ),
+                    LLMResponse(
+                        content="Dropping it would break three assets.",
+                        model="s",
+                        provider="scripted",
+                    ),
+                ]
+            )
+
+            answer = _agent(wired, provider).answer(f"drop email from {draft.version}")
+
+            assert answer.proposal is not None
+            assert answer.proposal["written"] is False
+            assert answer.proposal["version"] == draft.version
+            assert answer.proposal["action"] == "drop"
+            assert answer.proposal["impacted_count"] > 0
+        finally:
+            writer.discard(draft.version)
+
+    def test_an_ordinary_answer_carries_no_proposal(self, wired: tuple[Any, Any]) -> None:
+        provider = ScriptedProvider(
+            [
+                _tool_response("search_assets", {"query": "customers"}),
+                LLMResponse(content="Here is the table.", model="s", provider="scripted"),
+            ]
+        )
+
+        assert _agent(wired, provider).answer("show me customers").proposal is None
+
+    def test_the_follow_ups_offer_to_apply(self, wired: tuple[Any, Any]) -> None:
+        """A pending proposal should steer the conversation toward deciding."""
+        from app.services.catalog_writer import CatalogWriter
+
+        writer = CatalogWriter()
+        draft = writer.create_draft("v2", version="chatprop2")
+        try:
+            provider = ScriptedProvider(
+                [
+                    _tool_response(
+                        "propose_column_change",
+                        {
+                            "version": draft.version,
+                            "table": "customers",
+                            "column": "email",
+                            "action": "drop",
+                        },
+                    ),
+                    LLMResponse(content="Ready when you are.", model="s", provider="scripted"),
+                ]
+            )
+            answer = _agent(wired, provider).answer(f"drop email from {draft.version}")
+            assert any("apply" in q.lower() for q in answer.suggested_questions)
+        finally:
+            writer.discard(draft.version)

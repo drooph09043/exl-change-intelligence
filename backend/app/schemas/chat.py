@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from datetime import datetime, timezone
 from typing import Literal
 
@@ -57,6 +59,9 @@ class ChatResponse(BaseModel):
     citations: list[ChatCitation] = Field(default_factory=list)
     suggested_questions: list[str] = Field(default_factory=list)
     agent_trace: list[AgentTraceEntry] = Field(default_factory=list)
+    #: A column change the assistant calculated but did not perform. The client
+    #: renders it for approval; nothing has been written.
+    proposal: dict[str, Any] | None = None
     created_at: datetime = Field(default_factory=_utcnow)
 
 

@@ -1,4 +1,6 @@
 import { Bot } from 'lucide-react';
+
+import { ProposalCard, type ChatProposal } from '@/components/chat/ProposalCard';
 import { Avatar } from '@/components/ui/avatar';
 import { CitationChip } from '@/components/chat/CitationChip';
 import { cn, formatRelativeTime } from '@/lib/utils';
@@ -14,6 +16,8 @@ export interface DisplayChatMessage {
   pending?: boolean;
   /** True if the send failed — rendered as an inline error, not a crash. */
   failed?: boolean;
+  /** A schema change the assistant proposed; rendered for approval. */
+  proposal?: ChatProposal | null;
 }
 
 interface ChatMessageBubbleProps {
@@ -62,6 +66,10 @@ export function ChatMessageBubble({ message, userName, userColor }: ChatMessageB
             <p className="whitespace-pre-wrap break-words">{message.content}</p>
           )}
         </div>
+
+        {!message.pending && message.proposal ? (
+          <ProposalCard proposal={message.proposal} />
+        ) : null}
 
         {!message.pending && message.citations && message.citations.length > 0 ? (
           <div className="flex flex-wrap gap-1.5">

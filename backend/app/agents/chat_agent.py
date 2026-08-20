@@ -141,6 +141,10 @@ class ChatAnswer(BaseModel):
     citations: list[dict[str, str]] = Field(default_factory=list)
     suggested_questions: list[str] = Field(default_factory=list)
     trace: list[AgentTraceEntry] = Field(default_factory=list)
+    #: A column change the agent worked out but did not make. Present only when
+    #: the model called `propose_column_change`. The UI renders it as a
+    #: confirmation card; applying it is a separate request the user makes.
+    proposal: dict[str, Any] | None = None
 
 
 def _ids_in(result: dict[str, Any]) -> list[str]:
@@ -505,6 +509,7 @@ class ChatAgent(BaseAgent):
                     citations=self._citations_for_ids(cited_ids),
                     suggested_questions=self._suggestions_for(proposal),
                     trace=trace,
+                    proposal=proposal,
                 )
 
             messages.append(
