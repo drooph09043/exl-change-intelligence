@@ -350,3 +350,43 @@ class TestWriteSafety:
         reloaded = _load(metadata_dir, draft.version)
         assert reloaded.version == draft.version
         assert reloaded.tables
+
+
+class TestDraftsRecordTheirParent:
+    """The parent is what scopes the editor's diff to the user's own change.
+
+    A draft branched from `v2` diffed against `v1` reports `v2`'s changes too:
+    36 impacted assets and a 94.7 score before the user has touched anything.
+    Diffed against `v2` it reports zero, then exactly what they changed.
+    """
+
+    def test_a_draft_records_where_it_came_from(self, writer: CatalogWriter) -> None:
+        assert writer.create_draft("v2").parent_version == "v2"
+        assert writer.create_draft("v1", version="other").parent_version == "v1"
+
+    def test_the_parent_survives_a_round_trip_to_disk(
+        self, writer: CatalogWriter, metadata_dir: Path
+    ) -> None:
+        created = writer.create_draft("v2", version="persisted")
+        assert _load(metadata_dir, created.version).parent_version == "v2"
+
+    def test_a_draft_of_a_draft_points_at_the_draft(self, writer: CatalogWriter) -> None:
+        first = writer.create_draft("v2", version="first")
+        assert writer.create_draft(first.version, version="second").parent_version == (
+            first.version
+        )
+
+    def test_editing_does_not_lose_the_parent(
+        self, writer: CatalogWriter, metadata_dir: Path, draft: SchemaVersion
+    ) -> None:
+        writer.drop_column(draft.version, "customers", "email")
+        assert _load(metadata_dir, draft.version).parent_version == "v2"
+
+    def test_publishing_clears_it(self, writer: CatalogWriter) -> None:
+        """A released version is not a branch of anything."""
+        created = writer.create_draft("v2", version="release")
+        assert writer.publish(created.version).parent_version is None
+
+    def test_shipped_versions_have_no_parent(self, writer: CatalogWriter) -> None:
+        assert writer._read_version("v1").parent_version is None  # noqa: SLF001
+        assert writer._read_version("v2").parent_version is None  # noqa: SLF001

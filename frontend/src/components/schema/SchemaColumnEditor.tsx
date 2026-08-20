@@ -30,7 +30,12 @@ import type { ColumnDefinition, SchemaMutationResponse } from '@/types/api';
 interface Props {
   /** Version being edited. A published name triggers the draft prompt. */
   version: string;
-  /** Version the impact preview is computed against, e.g. `v1`. */
+  /**
+   * Fallback comparison target, used only when the draft has no recorded
+   * parent. A draft branched from `v2` is compared against `v2`, because
+   * diffing it against `v1` reports `v2`'s own changes as well as the user's --
+   * 36 impacted assets before you have touched anything.
+   */
   baseline: string;
   /** Called with the draft name once a draft is branched. */
   onDraftCreated?: (version: string) => void;
@@ -87,6 +92,10 @@ export function SchemaColumnEditor({
     return schema.tables.find((t) => t.name === table) ?? schema.tables[0];
   }, [schema, table]);
 
+  // Compare against what this draft came from, so the preview and the graph
+  // highlight show the user's edit rather than the gap between two releases.
+  const comparisonBase = schema?.parent_version ?? baseline;
+
   const editable = isDraft(version);
 
   const handleBranch = async (): Promise<void> => {
@@ -117,7 +126,7 @@ export function SchemaColumnEditor({
   /** Run the mutation with `dry_run` so the user sees the blast radius first. */
   const preview = async (kind: PendingKind, columnName: string, newName?: string): Promise<void> => {
     if (!activeTable) return;
-    const shared = { version, table: activeTable.name, baseline, dryRun: true };
+    const shared = { version, table: activeTable.name, baseline: comparisonBase, dryRun: true };
     try {
       let result: SchemaMutationResponse;
       if (kind === 'add') {
@@ -154,7 +163,7 @@ export function SchemaColumnEditor({
   /** Re-run the confirmed change for real. */
   const apply = async (): Promise<void> => {
     if (!pending) return;
-    const shared = { version, table: pending.table, baseline, dryRun: false };
+    const shared = { version, table: pending.table, baseline: comparisonBase, dryRun: false };
     try {
       if (pending.kind === 'add') {
         await addColumn.mutateAsync({
@@ -237,8 +246,8 @@ export function SchemaColumnEditor({
           <p className="text-sm font-semibold text-foreground">{pending.preview.summary}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             {pending.preview.diff
-              ? `${pending.preview.diff.changes.length} change(s) vs ${baseline}`
-              : `Compared against ${baseline}`}
+              ? `${pending.preview.diff.changes.length} change(s) vs ${comparisonBase}`
+              : `Compared against ${comparisonBase}`}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             Nothing has been written yet. Applying edits the draft only.

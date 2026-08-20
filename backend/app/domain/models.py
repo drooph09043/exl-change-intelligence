@@ -100,6 +100,15 @@ class SchemaVersion(DomainModel):
     tables: list[TableSchema] = Field(default_factory=list)
     description: str | None = None
     created_at: datetime = Field(default_factory=_utcnow)
+    parent_version: str | None = Field(
+        default=None,
+        description=(
+            "Version this one was branched from. Set on drafts, absent on the "
+            "shipped published versions. It is the only comparison that isolates "
+            "what the editor actually changed: diffing a draft of `v2` against "
+            "`v1` reports `v2`'s changes as well as the user's."
+        ),
+    )
 
     def table(self, name: str) -> TableSchema | None:
         lowered = name.lower()

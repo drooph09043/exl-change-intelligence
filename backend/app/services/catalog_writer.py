@@ -176,6 +176,7 @@ class CatalogWriter:
                 "version": name,
                 "description": description
                 or f"Draft branched from {source.version}.",
+                "parent_version": source.version,
             },
             deep=True,
         )
@@ -216,7 +217,9 @@ class CatalogWriter:
                 detail={"version": published_name},
             )
 
-        published = draft.model_copy(update={"version": published_name}, deep=True)
+        published = draft.model_copy(
+            update={"version": published_name, "parent_version": None}, deep=True
+        )
         self._write_version(published)
         self._path_for(version).unlink(missing_ok=True)
         logger.info(

@@ -178,6 +178,8 @@ export interface TableSchema {
 }
 
 export interface SchemaVersion {
+  /** Version this draft was branched from; absent on published versions. */
+  parent_version?: string | null;
   version: string;
   tables: TableSchema[];
   description: string | null;
