@@ -24,6 +24,7 @@ when no LLM key is configured (or the model hallucinates a citation).
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from typing import Any
@@ -38,12 +39,45 @@ from app.agents.prompts.templates import build_context_block, system_prompt_for
 from app.core.logging import get_logger
 from app.domain.enums import AgentName, AssetType
 from app.domain.models import AgentTraceEntry, ChangeReport, ImpactedAsset, LineageNode
+from app.adapters.llm.base import LLMMessage
+from app.agents.tools import TOOL_SPECS, ChatTools
 from app.engines.impact_engine import ImpactEngine
 
 logger = get_logger(__name__)
 
 #: Traversal ceiling for a chat-triggered impact lookup.
 MAX_CHAT_IMPACT_DEPTH = 10
+
+#: Hard stop on the agent loop. A model that keeps calling tools without
+#: converging must terminate: this is the stopping condition that separates a
+#: bounded agent from a runaway one.
+MAX_TOOL_ITERATIONS = 8
+
+#: Briefing for the tool-using agent. It states the two invariants the rest of
+#: the platform depends on -- the model never computes a number, and it never
+#: writes -- because a model that believes otherwise will claim to have done
+#: things it cannot do.
+TOOL_AGENT_SYSTEM = """You are the change-intelligence assistant for a data platform. You answer
+questions about a catalog of tables, columns, dashboards, KPIs, ML models,
+APIs, pipelines and data contracts, and about proposed schema changes.
+
+How to work:
+- Use the tools to get facts. Do not answer from memory or assumption; if you
+  have not looked something up, look it up.
+- Start with search_assets when the user names something, then use the id it
+  returns with the other tools.
+- Call as many tools as you need, then answer. Prefer two accurate tool calls
+  over one guess.
+
+Two rules you must not break:
+- Every number -- risk scores, impacted counts, severities -- comes from the
+  tools. Never estimate, adjust or recompute one. Quote what the tool returned.
+- You cannot change anything. propose_column_change only calculates what a
+  change would do; it writes nothing. Present a proposal as something for the
+  user to approve, and never claim to have applied it.
+
+Answer in short markdown. Lead with the direct answer, then the evidence.
+"""
 
 #: Keywords that signal a "what breaks / what depends on this" question.
 _BREAKAGE_KEYWORDS = (
@@ -107,6 +141,25 @@ class ChatAnswer(BaseModel):
     citations: list[dict[str, str]] = Field(default_factory=list)
     suggested_questions: list[str] = Field(default_factory=list)
     trace: list[AgentTraceEntry] = Field(default_factory=list)
+
+
+def _ids_in(result: dict[str, Any]) -> list[str]:
+    """Collect every asset id a tool result mentions, at any nesting level."""
+    ids: list[str] = []
+
+    def walk(value: Any) -> None:
+        if isinstance(value, dict):
+            candidate = value.get("id")
+            if isinstance(candidate, str):
+                ids.append(candidate)
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(result)
+    return ids
 
 
 def _mention_candidates(node: LineageNode) -> list[str]:
@@ -202,6 +255,11 @@ class ChatAgent(BaseAgent):
                     )
                 ],
             )
+
+        if self._ctx.llm.supports_tools:
+            agentic = self._run_tool_loop(question, history=history, started=started)
+            if agentic is not None:
+                return agentic
 
         try:
             resolved = self._resolve_entities(question)
@@ -388,6 +446,128 @@ class ChatAgent(BaseAgent):
                 }
             )
         return citations[:12]
+
+    # -- agent loop ------------------------------------------------------------ #
+
+    def _run_tool_loop(
+        self,
+        question: str,
+        *,
+        history: list[dict[str, str]] | None,
+        started: float,
+    ) -> ChatAnswer | None:
+        """Let the model drive: call tools, read results, decide when to stop.
+
+        This is the agentic path. Unlike the pipeline agents -- which run in a
+        fixed order and call engines directly -- the model chooses which tools
+        to run and in what order, and each result changes what it does next.
+        The loop is bounded by `MAX_TOOL_ITERATIONS`.
+
+        Returns:
+            A grounded answer, or `None` when the loop could not produce one,
+            in which case the caller falls back to the deterministic path.
+            Returning `None` rather than raising keeps the guarantee that chat
+            always answers, even with a broken or unreachable model.
+        """
+        tools = ChatTools(self.catalog, self._ctx.store)
+        messages: list[LLMMessage] = [LLMMessage(role="system", content=TOOL_AGENT_SYSTEM)]
+        for turn in history or []:
+            role = str(turn.get("role", "user"))
+            if role in {"user", "assistant"}:
+                messages.append(LLMMessage(role=role, content=str(turn.get("content", ""))))
+        messages.append(LLMMessage(role="user", content=question))
+
+        trace: list[AgentTraceEntry] = []
+        used: list[str] = []
+        cited_ids: list[str] = []
+        proposal: dict[str, Any] | None = None
+
+        for iteration in range(MAX_TOOL_ITERATIONS):
+            try:
+                response = self._ctx.llm.complete(messages, tools=TOOL_SPECS)
+            except Exception as exc:  # noqa: BLE001 - degrade, never fail chat
+                logger.warning("tool_loop_llm_failed", extra={"error": str(exc)})
+                return None
+
+            if not response.tool_calls:
+                answer = (response.content or "").strip()
+                if not answer:
+                    return None
+                trace.append(
+                    self._trace(
+                        f"Answered after {iteration} tool call(s): {', '.join(used) or 'none'}.",
+                        started=started,
+                        status="completed",
+                    )
+                )
+                return ChatAnswer(
+                    answer=answer,
+                    citations=self._citations_for_ids(cited_ids),
+                    suggested_questions=self._suggestions_for(proposal),
+                    trace=trace,
+                )
+
+            messages.append(
+                LLMMessage(role="assistant", content=response.content or "", tool_calls=response.tool_calls)
+            )
+            for call in response.tool_calls:
+                result = tools.dispatch(call.name, call.arguments)
+                used.append(call.name)
+                cited_ids.extend(_ids_in(result))
+                if call.name == "propose_column_change" and result.get("proposal"):
+                    proposal = result
+                logger.info(
+                    "chat_tool_called",
+                    extra={"tool": call.name, "iteration": iteration, "ok": "error" not in result},
+                )
+                messages.append(
+                    LLMMessage(
+                        role="tool",
+                        content=json.dumps(result, default=str)[:8000],
+                        tool_call_id=call.id,
+                        name=call.name,
+                    )
+                )
+
+        # Ran out of iterations without the model settling on an answer.
+        logger.warning("tool_loop_exhausted", extra={"tools_used": used})
+        return None
+
+    def _citations_for_ids(self, asset_ids: list[str]) -> list[dict[str, str]]:
+        """Build citations from ids the tools returned, never from model text.
+
+        This is what keeps grounding intact once a model is choosing what to
+        look at: the answer is the model's, the evidence is the graph's.
+        """
+        seen: set[str] = set()
+        citations: list[dict[str, str]] = []
+        for asset_id in asset_ids:
+            if asset_id in seen:
+                continue
+            node = self._ctx.store.get_node(asset_id)
+            if node is None:
+                continue
+            seen.add(asset_id)
+            citations.append(
+                {
+                    "asset_id": node.id,
+                    "name": node.name,
+                    "asset_type": node.asset_type.value,
+                    "reason": "Returned by a lineage lookup for this question.",
+                }
+            )
+        return citations[:12]
+
+    @staticmethod
+    def _suggestions_for(proposal: dict[str, Any] | None) -> list[str]:
+        """Follow-ups, steered toward approving a pending proposal."""
+        if proposal:
+            return [
+                "Apply this change",
+                "What else would break?",
+                "Show me a safer migration path",
+            ]
+        return list(_DEFAULT_SUGGESTIONS)
 
     # -- deterministic composition (used as fallback and as the base answer) ---- #
 
