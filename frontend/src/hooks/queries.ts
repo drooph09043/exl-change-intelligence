@@ -484,3 +484,13 @@ export function useDropColumn() {
       }),
   });
 }
+
+/**
+ * Delete a draft. Published versions cannot be deleted -- the server rejects
+ * them -- so this can only ever throw away working state.
+ */
+export function useDiscardDraft() {
+  return useMutation<void, ApiError, string>({
+    mutationFn: (version) => api.del<void>(`/schema/versions/${encode(version)}`),
+  });
+}

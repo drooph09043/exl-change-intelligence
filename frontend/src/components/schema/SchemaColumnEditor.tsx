@@ -20,6 +20,7 @@ import { useToast } from '@/components/ui/toast';
 import {
   useAddColumn,
   useCreateDraft,
+  useDiscardDraft,
   useDropColumn,
   useSchemaVersion,
   useUpdateColumn,
@@ -33,6 +34,8 @@ interface Props {
   baseline: string;
   /** Called with the draft name once a draft is branched. */
   onDraftCreated?: (version: string) => void;
+  /** Called after the current draft is deleted, so the page can pick a version. */
+  onDraftDiscarded?: () => void;
 }
 
 const DRAFT_SUFFIX = '-draft';
@@ -48,7 +51,12 @@ interface Pending {
   preview: SchemaMutationResponse;
 }
 
-export function SchemaColumnEditor({ version, baseline, onDraftCreated }: Props): JSX.Element {
+export function SchemaColumnEditor({
+  version,
+  baseline,
+  onDraftCreated,
+  onDraftDiscarded,
+}: Props): JSX.Element {
   const { toast } = useToast();
   const { data: schema, isLoading } = useSchemaVersion(version);
 
@@ -57,6 +65,7 @@ export function SchemaColumnEditor({ version, baseline, onDraftCreated }: Props)
   const [newColumnName, setNewColumnName] = useState('');
   const [newColumnType, setNewColumnType] = useState('TEXT');
   const [renaming, setRenaming] = useState<{ column: string; value: string } | null>(null);
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false);
 
   // The confirmation step is the whole point of previewing, so it must be
   // impossible to miss. The column list scrolls inside a fixed-height box, so
@@ -71,6 +80,7 @@ export function SchemaColumnEditor({ version, baseline, onDraftCreated }: Props)
   const addColumn = useAddColumn();
   const updateColumn = useUpdateColumn();
   const dropColumn = useDropColumn();
+  const discardDraft = useDiscardDraft();
 
   const activeTable = useMemo(() => {
     if (!schema?.tables.length) return null;
@@ -86,6 +96,21 @@ export function SchemaColumnEditor({ version, baseline, onDraftCreated }: Props)
       onDraftCreated?.(draft.version);
     } catch (error) {
       toast({ variant: 'danger', title: error instanceof Error ? error.message : 'Could not create the draft.' });
+    }
+  };
+
+  const handleDiscard = async (): Promise<void> => {
+    try {
+      await discardDraft.mutateAsync(version);
+      toast({ variant: 'success', title: `Draft ${version} discarded` });
+      setConfirmingDiscard(false);
+      setPending(null);
+      onDraftDiscarded?.();
+    } catch (error) {
+      toast({
+        variant: 'danger',
+        title: error instanceof Error ? error.message : 'Could not discard the draft.',
+      });
     }
   };
 
@@ -173,6 +198,34 @@ export function SchemaColumnEditor({ version, baseline, onDraftCreated }: Props)
               {createDraft.isPending ? 'Creating…' : 'Branch a draft to edit'}
             </Button>
           </>
+        )}
+
+        {editable && !confirmingDiscard && (
+          <Button
+            size="sm"
+            variant="ghost"
+            className="ml-auto text-destructive"
+            onClick={() => setConfirmingDiscard(true)}
+          >
+            Discard draft
+          </Button>
+        )}
+
+        {editable && confirmingDiscard && (
+          <span className="ml-auto flex items-center gap-2 text-xs">
+            <span className="text-muted-foreground">Delete {version} permanently?</span>
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={discardDraft.isPending}
+              onClick={() => void handleDiscard()}
+            >
+              {discardDraft.isPending ? 'Deleting…' : 'Delete'}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setConfirmingDiscard(false)}>
+              Keep
+            </Button>
+          </span>
         )}
       </header>
 

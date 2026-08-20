@@ -20,7 +20,7 @@ const RISK_STYLES: Record<string, string> = {
 };
 
 export function LiveImpactBanner(): JSX.Element | null {
-  const { connected, lastEvent, clearImpact } = useLiveEvents();
+  const { connected, lastEvent, impactedNodeIds, dismiss } = useLiveEvents();
 
   if (!lastEvent) return null;
 
@@ -54,12 +54,19 @@ export function LiveImpactBanner(): JSX.Element | null {
         </span>
       )}
 
+      {impactedNodeIds.length > 0 && (
+        <span className="text-xs text-muted-foreground">
+          highlighted on the Lineage graph
+        </span>
+      )}
+
       <button
         type="button"
-        onClick={clearImpact}
-        className="ml-auto text-xs text-muted-foreground underline-offset-2 hover:underline"
+        onClick={dismiss}
+        className="ml-auto rounded px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
+        aria-label="Dismiss this change notification"
       >
-        Clear highlight
+        Dismiss
       </button>
     </div>
   );

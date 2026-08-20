@@ -31,6 +31,7 @@ export function useLiveEvents(): EventStreamState {
       lastEvent: null,
       impactedNodeIds: [],
       clearImpact: () => undefined,
+      dismiss: () => undefined,
     }
   );
 }

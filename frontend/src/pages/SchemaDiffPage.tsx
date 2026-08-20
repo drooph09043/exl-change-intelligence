@@ -218,6 +218,7 @@ export default function SchemaDiffPage(): JSX.Element {
         version={toVersion}
         baseline={fromVersion}
         onDraftCreated={setToVersion}
+        onDraftDiscarded={() => setToVersion(DEFAULT_TO)}
       />
 
       {versionsMismatched ? (

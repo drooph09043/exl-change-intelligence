@@ -47,8 +47,15 @@ export interface EventStreamState {
   lastEvent: PlatformEvent | null;
   /** Node ids to highlight on the canvas, from the most recent mutation. */
   impactedNodeIds: string[];
-  /** Clear the current highlight, e.g. when the user dismisses the banner. */
+  /** Clear the canvas highlight but keep the banner. */
   clearImpact: () => void;
+  /**
+   * Dismiss the whole notification: banner and canvas highlight together.
+   *
+   * Clearing only the highlight looked broken from any page without a graph --
+   * the banner stayed put and nothing appeared to happen.
+   */
+  dismiss: () => void;
 }
 
 /** Base delay for reconnection, doubled on each consecutive failure. */
@@ -73,6 +80,10 @@ export function useEventStream(): EventStreamState {
   const timerRef = useRef<number | null>(null);
 
   const clearImpact = useCallback(() => setImpactedNodeIds([]), []);
+  const dismiss = useCallback(() => {
+    setImpactedNodeIds([]);
+    setLastEvent(null);
+  }, []);
 
   const handleEvent = useCallback(
     (event: PlatformEvent) => {
@@ -159,5 +170,5 @@ export function useEventStream(): EventStreamState {
     };
   }, [handleEvent]);
 
-  return { connected, lastEvent, impactedNodeIds, clearImpact };
+  return { connected, lastEvent, impactedNodeIds, clearImpact, dismiss };
 }
