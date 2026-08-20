@@ -5,7 +5,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeftRight, FileDiff, GitCompare } from 'lucide-react';
 
 import { SchemaChangesTable } from '@/components/schema/SchemaChangesTable';
@@ -40,6 +40,7 @@ export default function SchemaDiffPage(): JSX.Element {
   // draft and then reloading or switching tabs used to drop the selection back
   // to v1 -> v2, which read as "my draft reverted" -- the draft was untouched,
   // the page was just no longer looking at it.
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const fromVersion = searchParams.get('from') ?? DEFAULT_FROM;
   const toVersion = searchParams.get('to') ?? DEFAULT_TO;
@@ -243,6 +244,9 @@ export default function SchemaDiffPage(): JSX.Element {
         baseline={fromVersion}
         onDraftCreated={setToVersion}
         onDraftDiscarded={() => setToVersion(DEFAULT_TO)}
+        onRunFullReport={() =>
+          navigate(`/change-report?from=${encodeURIComponent(fromVersion)}&to=${encodeURIComponent(toVersion)}`)
+        }
       />
 
       {versionsMismatched ? (

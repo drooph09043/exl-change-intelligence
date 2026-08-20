@@ -41,6 +41,8 @@ interface Props {
   onDraftCreated?: (version: string) => void;
   /** Called after the current draft is deleted, so the page can pick a version. */
   onDraftDiscarded?: () => void;
+  /** Send this pair to the full change-analysis pipeline. */
+  onRunFullReport?: () => void;
 }
 
 const DRAFT_SUFFIX = '-draft';
@@ -61,6 +63,7 @@ export function SchemaColumnEditor({
   baseline,
   onDraftCreated,
   onDraftDiscarded,
+  onRunFullReport,
 }: Props): JSX.Element {
   const { toast } = useToast();
   const { data: schema, isLoading } = useSchemaVersion(version);
@@ -210,14 +213,21 @@ export function SchemaColumnEditor({
         )}
 
         {editable && !confirmingDiscard && (
-          <Button
-            size="sm"
-            variant="ghost"
-            className="ml-auto text-destructive"
-            onClick={() => setConfirmingDiscard(true)}
-          >
-            Discard draft
-          </Button>
+          <span className="ml-auto flex items-center gap-2">
+            {onRunFullReport && (
+              <Button size="sm" variant="secondary" onClick={onRunFullReport}>
+                Run full report
+              </Button>
+            )}
+            <Button
+              size="sm"
+              variant="ghost"
+              className="text-destructive"
+              onClick={() => setConfirmingDiscard(true)}
+            >
+              Discard draft
+            </Button>
+          </span>
         )}
 
         {editable && confirmingDiscard && (
@@ -252,7 +262,7 @@ export function SchemaColumnEditor({
           <p className="mt-1 text-xs text-muted-foreground">
             Nothing has been written yet. Applying edits the draft only.
           </p>
-          <div className="mt-3 flex gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <Button size="sm" onClick={() => void apply()}>
               Apply
             </Button>

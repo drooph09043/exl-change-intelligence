@@ -3,7 +3,8 @@
  * plus the one-click demo action that kicks off a fresh v1 → v2 analysis.
  */
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowDown, ArrowUp, ArrowUpDown, FileSearch, Sparkles } from 'lucide-react';
 
@@ -24,7 +25,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { useAnalyzeChange, useChangeReports } from '@/hooks/queries';
+import { useAnalyzeChange, useChangeReports, useSchemaVersions } from '@/hooks/queries';
 import { RISK_LABELS, RISK_LEVELS } from '@/lib/constants';
 import { formatDateTime, formatNumber, titleCase } from '@/lib/utils';
 import type { ChangeSummary, RiskLevel } from '@/types/api';
@@ -71,6 +72,28 @@ export default function ChangeReportListPage(): JSX.Element {
   const [sortKey, setSortKey] = useState<SortKey>('created_at');
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
+  // The pair to analyse, seeded from the query string so arriving from the
+  // schema editor keeps the versions you were just looking at. Any pair the
+  // catalog holds is analysable, drafts included -- the pipeline never cared
+  // which two versions it was given, only the button did.
+  const { data: versions = [] } = useSchemaVersions();
+  const [searchParams] = useSearchParams();
+  const [fromVersion, setFromVersion] = useState(searchParams.get('from') ?? 'v1');
+  const [toVersion, setToVersion] = useState(searchParams.get('to') ?? 'v2');
+
+  useEffect(() => {
+    if (!versions.length) return;
+    const names = new Set(versions.map((v) => v.version));
+    if (!names.has(fromVersion)) setFromVersion(versions[0]?.version ?? 'v1');
+    if (!names.has(toVersion)) setToVersion(versions[1]?.version ?? versions[0]?.version ?? 'v2');
+  }, [versions, fromVersion, toVersion]);
+
+  const versionOptions = useMemo(
+    () => versions.map((v) => ({ value: v.version, label: v.version })),
+    [versions],
+  );
+  const sameVersion = fromVersion === toVersion;
+
   const statusOptions = useMemo(() => {
     const seen = new Set<string>();
     for (const report of reports ?? []) seen.add(report.status);
@@ -106,8 +129,13 @@ export default function ChangeReportListPage(): JSX.Element {
   };
 
   const handleAnalyze = () => {
+    if (sameVersion) return;
     analyzeChange.mutate(
-      { from_version: 'v1', to_version: 'v2', title: 'v1 → v2 schema change' },
+      {
+        from_version: fromVersion,
+        to_version: toVersion,
+        title: `${fromVersion} → ${toVersion} schema change`,
+      },
       {
         onSuccess: (report) => {
           navigate(`/change-report/${report.report_id}`);
@@ -122,10 +150,41 @@ export default function ChangeReportListPage(): JSX.Element {
         title="Change reports"
         description="Every schema change analysis run through the risk, impact and gate engines."
         actions={
-          <Button onClick={handleAnalyze} isLoading={analyzeChange.isPending}>
-            {analyzeChange.isPending ? null : <Sparkles aria-hidden="true" />}
-            Analyze v1 → v2
-          </Button>
+          <div className="flex flex-wrap items-end gap-2">
+            <label className="flex flex-col gap-1">
+              <span className="text-2xs font-semibold uppercase tracking-wider text-subtle">
+                From
+              </span>
+              <Select
+                aria-label="Baseline version to analyse from"
+                value={fromVersion}
+                onChange={(event) => setFromVersion(event.target.value)}
+                options={versionOptions}
+                className="w-36"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-2xs font-semibold uppercase tracking-wider text-subtle">
+                To
+              </span>
+              <Select
+                aria-label="Proposed version to analyse"
+                value={toVersion}
+                onChange={(event) => setToVersion(event.target.value)}
+                options={versionOptions}
+                className="w-36"
+              />
+            </label>
+            <Button
+              onClick={handleAnalyze}
+              isLoading={analyzeChange.isPending}
+              disabled={sameVersion || !versions.length}
+              title={sameVersion ? 'Pick two different versions' : undefined}
+            >
+              {analyzeChange.isPending ? null : <Sparkles aria-hidden="true" />}
+              Analyze {fromVersion} → {toVersion}
+            </Button>
+          </div>
         }
       />
 
