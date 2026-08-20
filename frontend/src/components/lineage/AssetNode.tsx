@@ -26,6 +26,17 @@ export interface AssetNodeData {
   isImpacted: boolean;
   /** Hops from the highlighted root, when known. */
   depth?: number;
+  /**
+   * Greyed out because the ER view is on and this asset is not something an
+   * entity-relationship diagram could represent.
+   *
+   * An ER diagram covers tables and their declared foreign keys. It cannot
+   * hold a dashboard, a model, an API or a contract, which is why a rename
+   * with no foreign key attached looks harmless on one and reaches 36 assets
+   * here. The toggle makes that difference something you can see rather than
+   * something you have to be told.
+   */
+  outsideErScope?: boolean;
 }
 
 export const ASSET_NODE_WIDTH = 232;
@@ -39,7 +50,16 @@ export const ASSET_NODE_HEIGHT = 76;
  * labelled dot so tier_1 assets are findable at a glance.
  */
 function AssetNodeComponent({ data }: NodeProps<AssetNodeData>) {
-  const { node, dimmed, isRoot, inSubtree, isSearchMatch, isImpacted, depth } = data;
+  const {
+    node,
+    dimmed,
+    isRoot,
+    inSubtree,
+    isSearchMatch,
+    isImpacted,
+    outsideErScope,
+    depth,
+  } = data;
   const typeMeta = ASSET_TYPE_META[node.asset_type];
   const criticalityMeta = CRITICALITY_META[node.criticality];
   const accent = typeMeta?.hex ?? '#0B3D91';
@@ -49,6 +69,7 @@ function AssetNodeComponent({ data }: NodeProps<AssetNodeData>) {
       className={cn(
         'group relative flex items-center gap-3 rounded-lg border bg-white pl-3 pr-3 py-2.5 shadow-sm transition-all duration-200',
         'dark:bg-slate-900',
+        outsideErScope && 'opacity-15 grayscale',
         dimmed && !isImpacted
           ? 'border-slate-200 opacity-25 dark:border-slate-800'
           : 'border-slate-200 dark:border-slate-700',

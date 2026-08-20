@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = BACKEND_ROOT.parent
@@ -49,7 +49,7 @@ class Settings(BaseSettings):
     # -- Networking -------------------------------------------------------- #
     host: str = "0.0.0.0"
     port: int = 8000
-    cors_origins: list[str] = Field(
+    cors_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: [
             "http://localhost:5173",
             "http://127.0.0.1:5173",
@@ -57,6 +57,11 @@ class Settings(BaseSettings):
             "http://localhost:4173",
         ]
     )
+
+    #: Host headers accepted in deployed environments. Empty means accept any,
+    #: which is the right default for a container behind a load balancer that
+    #: already validates the host.
+    allowed_hosts: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
     # -- Persistence ------------------------------------------------------- #
     database_url: str = Field(
@@ -117,11 +122,28 @@ class Settings(BaseSettings):
     metadata_dir: Path = PROJECT_ROOT / "metadata"
     seed_data_dir: Path = PROJECT_ROOT / "seed" / "data"
 
-    @field_validator("cors_origins", mode="before")
+    @field_validator("cors_origins", "allowed_hosts", mode="before")
     @classmethod
-    def _split_origins(cls, value: object) -> object:
+    def _split_csv(cls, value: object) -> object:
+        """Accept a comma-separated string or a JSON array.
+
+        Both fields are annotated `NoDecode` so that pydantic-settings hands
+        the raw environment string here instead of trying to JSON-decode it
+        first. Without that, the comma-separated form documented in
+        `.env.example` raised a SettingsError before this validator ever ran,
+        and following the project's own setup instructions stopped the app
+        from starting.
+        """
         if isinstance(value, str):
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
+            text = value.strip()
+            if text.startswith("["):
+                import json
+
+                try:
+                    return json.loads(text)
+                except ValueError:
+                    pass
+            return [item.strip() for item in text.split(",") if item.strip()]
         return value
 
     @model_validator(mode="after")

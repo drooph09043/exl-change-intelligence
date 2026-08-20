@@ -35,6 +35,8 @@ export default function LineagePage() {
     searchParams.get('node'),
   );
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
+  const [erViewOnly, setErViewOnly] = useState(false);
+
 
   const graph = data ?? EMPTY_GRAPH;
 
@@ -66,6 +68,16 @@ export default function LineagePage() {
     const edges = graph.edges.filter((e) => keep.has(e.source) && keep.has(e.target));
     return { nodes, edges, root_ids: graph.root_ids.filter((id) => keep.has(id)) };
   }, [graph, filters.assetTypes, filters.domain]);
+
+  // What an ER diagram could represent, versus what this graph holds. The
+  // gap between the two is the product's reason to exist, so it is worth
+  // stating as a number rather than a claim.
+  const erScopeCount = useMemo(
+    () =>
+      filteredGraph.nodes.filter((n) => ['table', 'column'].includes(String(n.asset_type)))
+        .length,
+    [filteredGraph.nodes],
+  );
 
   const searchMatches = useMemo(() => {
     const term = filters.search.trim().toLowerCase();
@@ -134,6 +146,34 @@ export default function LineagePage() {
           />
 
           <div className="flex h-[calc(100vh-19rem)] min-h-[480px] flex-col gap-4 lg:flex-row">
+            <div className="mb-2 flex flex-wrap items-center gap-3">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
+                <input
+                  type="checkbox"
+                  checked={erViewOnly}
+                  onChange={(event) => setErViewOnly(event.target.checked)}
+                  className="h-4 w-4 rounded border-border"
+                />
+                Show only what an ER diagram covers
+              </label>
+              <span className="text-xs text-muted-foreground">
+                {erViewOnly ? (
+                  <>
+                    <strong className="text-foreground">{erScopeCount}</strong> of{' '}
+                    <strong className="text-foreground">{filteredGraph.nodes.length}</strong>{' '}
+                    assets — an ER diagram holds tables and their foreign keys, so the
+                    dashboards, models, APIs, pipelines and contracts it cannot represent are
+                    greyed out.
+                  </>
+                ) : (
+                  <>
+                    An ER diagram would cover {erScopeCount} of {filteredGraph.nodes.length}{' '}
+                    of these assets.
+                  </>
+                )}
+              </span>
+            </div>
+
             <div className="min-h-[320px] flex-1 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
               {filteredGraph.nodes.length === 0 ? (
                 <div className="flex h-full items-center justify-center p-8">
@@ -150,6 +190,7 @@ export default function LineagePage() {
                   onSelectNode={setSelectedNodeId}
                   searchTerm={filters.search}
                   focusRequest={focusRequest}
+                  erViewOnly={erViewOnly}
                 />
               )}
             </div>

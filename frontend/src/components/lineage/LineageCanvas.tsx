@@ -45,6 +45,15 @@ export interface LineageCanvasProps {
   graph: LineageGraph;
   selectedNodeId: string | null;
   onSelectNode: (nodeId: string | null) => void;
+  /**
+   * Grey out everything an entity-relationship diagram could not represent.
+   *
+   * Answers the "why not just use an ER diagram?" question by showing it: an
+   * ER diagram holds tables and foreign keys, so with this on, the dashboards,
+   * models, APIs, pipelines and contracts fade and what remains is the whole
+   * of what an ER diagram would have told you.
+   */
+  erViewOnly?: boolean;
   /** Highlights matching nodes with an amber ring. */
   searchTerm?: string;
   /** Pans and zooms to a node. */
@@ -65,6 +74,7 @@ function LineageCanvasInner({
   graph,
   selectedNodeId,
   onSelectNode,
+  erViewOnly = false,
   searchTerm = '',
   focusRequest = null,
   showMiniMap = true,
@@ -126,6 +136,7 @@ function LineageCanvasInner({
         inSubtree: false,
         isSearchMatch: false,
         isImpacted: false,
+        outsideErScope: false,
       },
     }));
 
@@ -158,6 +169,12 @@ function LineageCanvasInner({
           inSubtree,
           isSearchMatch: matchedIds.has(flowNode.id),
           isImpacted: impactedIds.has(flowNode.id),
+          // Tables are the entities an ER diagram draws; columns are their
+          // attributes. Everything else lives outside the database and has no
+          // ER representation at all.
+          outsideErScope:
+            erViewOnly &&
+            !['table', 'column'].includes(String(flowNode.data.node.asset_type)),
           depth: subtree ? subtree.depths.get(flowNode.id) : undefined,
         };
         return { ...flowNode, data: next, selected: flowNode.id === selectedNodeId };
@@ -181,7 +198,7 @@ function LineageCanvasInner({
         };
       }),
     );
-  }, [subtree, selectedNodeId, matchedIds, impactedIds, setNodes, setEdges]);
+  }, [subtree, selectedNodeId, matchedIds, impactedIds, erViewOnly, setNodes, setEdges]);
 
   // Fit once per graph shape.
   const fitKey = `${graph.nodes.length}:${graph.edges.length}`;

@@ -22,11 +22,13 @@ from typing import Any
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.v1 import api_router
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
+from app.core.rate_limit import RateLimitMiddleware
 from app.schemas.common import ComponentHealth, HealthResponse
 
 logger = get_logger(__name__)
@@ -160,13 +162,30 @@ def create_app() -> FastAPI:
     )
 
     app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(RateLimitMiddleware)
+
+    # Explicit rather than "*": the API is credentialed, and a wildcard method
+    # and header list paired with `allow_credentials` is broader than anything
+    # this frontend needs. These are the verbs and headers it actually sends.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+        max_age=600,
     )
+
+    # Rejects requests whose Host header does not match the deployment, which
+    # is what stops a DNS-rebinding or host-header attack reaching the app. Only
+    # in deployed environments: locking it down locally would break access via
+    # 127.0.0.1, a LAN address or a container hostname, all of which are normal
+    # during development.
+    if settings.environment in {"staging", "production"}:
+        app.add_middleware(
+            TrustedHostMiddleware,
+            allowed_hosts=settings.allowed_hosts or ["*"],
+        )
 
     register_exception_handlers(app)
 
