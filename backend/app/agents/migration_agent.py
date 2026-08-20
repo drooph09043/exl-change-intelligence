@@ -36,8 +36,14 @@ GENERATOR_UNAVAILABLE = (
 )
 
 
-class MigrationAgent(BaseAgent):
-    """Produces the zero-downtime migration plan for the change."""
+class MigrationStep(BaseAgent):
+    """Deterministic stage: builds the expand/contract migration plan.
+
+    Named a step, not an agent: it runs in a fixed position and calls an
+    engine. It makes no decisions, so calling it an agent would overstate
+    what it does. The investigator and the critique are the stages that
+    decide, and they are named accordingly.
+    """
 
     name = AgentName.MIGRATION
 

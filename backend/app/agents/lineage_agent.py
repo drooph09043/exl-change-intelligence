@@ -52,8 +52,14 @@ def serialise_impacted(asset: ImpactedAsset) -> dict[str, Any]:
     }
 
 
-class LineageAgent(BaseAgent):
-    """Computes the impacted-asset set and the subgraph that produced it."""
+class LineageStep(BaseAgent):
+    """Deterministic stage: traverses lineage and collects impacted assets.
+
+    Named a step, not an agent: it runs in a fixed position and calls an
+    engine. It makes no decisions, so calling it an agent would overstate
+    what it does. The investigator and the critique are the stages that
+    decide, and they are named accordingly.
+    """
 
     name = AgentName.LINEAGE
 

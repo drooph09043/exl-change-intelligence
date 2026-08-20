@@ -309,7 +309,7 @@ class ChatAgent(BaseAgent):
             # analyser classifies intent with its own independent (and, for
             # phrases like "migrate ... safely", ambiguous) keyword rules, so
             # letting it always override would occasionally answer the wrong
-            # question -- the same reasoning `ExplanationAgent` applies to its
+            # question -- the same reasoning `ExplanationStep` applies to its
             # narrative.
             narrative = composed
             if self.settings.llm_enabled:

@@ -117,10 +117,10 @@ class CritiqueAgent(BaseAgent):
 
     def _rewrite(self, state: PipelineState, explanation: Any, guidance: str) -> Any | None:
         """Ask the explanation stage to try again with the critique's guidance."""
-        from app.agents.explanation_agent import ExplanationAgent
+        from app.agents.explanation_agent import ExplanationStep
 
         try:
-            agent = ExplanationAgent(self._ctx)
+            agent = ExplanationStep(self._ctx)
             retry_state = state.model_copy(deep=True)
             retry_state.critique_guidance = guidance
             retry_state.explanation = None

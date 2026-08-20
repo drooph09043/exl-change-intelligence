@@ -95,8 +95,14 @@ def production_target(change: SchemaChange) -> str:
     return change.target
 
 
-class ExplanationAgent(BaseAgent):
-    """Produces the plain-English narrative attached to a change report."""
+class ExplanationStep(BaseAgent):
+    """Deterministic stage: assembles the written explanation.
+
+    Named a step, not an agent: it runs in a fixed position and calls an
+    engine. It makes no decisions, so calling it an agent would overstate
+    what it does. The investigator and the critique are the stages that
+    decide, and they are named accordingly.
+    """
 
     name = AgentName.EXPLANATION
 

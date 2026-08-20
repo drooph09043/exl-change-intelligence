@@ -46,8 +46,14 @@ def serialise_risk(risk: RiskAssessment) -> dict[str, Any]:
     }
 
 
-class ImpactAgent(BaseAgent):
-    """Scores risk and produces the deployment verdict."""
+class ImpactStep(BaseAgent):
+    """Deterministic stage: scores risk and applies the deployment gate.
+
+    Named a step, not an agent: it runs in a fixed position and calls an
+    engine. It makes no decisions, so calling it an agent would overstate
+    what it does. The investigator and the critique are the stages that
+    decide, and they are named accordingly.
+    """
 
     name = AgentName.IMPACT
 

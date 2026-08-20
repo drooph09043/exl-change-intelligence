@@ -35,8 +35,14 @@ def serialise_change(change: SchemaChange) -> dict[str, Any]:
     }
 
 
-class SchemaAgent(BaseAgent):
-    """Turns two named schema versions into a reviewed `SchemaDiff`."""
+class SchemaStep(BaseAgent):
+    """Deterministic stage: computes the schema diff.
+
+    Named a step, not an agent: it runs in a fixed position and calls an
+    engine. It makes no decisions, so calling it an agent would overstate
+    what it does. The investigator and the critique are the stages that
+    decide, and they are named accordingly.
+    """
 
     name = AgentName.SCHEMA
 

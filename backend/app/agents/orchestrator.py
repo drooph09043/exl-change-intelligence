@@ -25,14 +25,14 @@ from typing import Any
 
 from app.agents.base import AgentContext
 from app.agents.critique import CritiqueAgent
-from app.agents.explanation_agent import ExplanationAgent
-from app.agents.impact_agent import ImpactAgent
+from app.agents.explanation_agent import ExplanationStep
+from app.agents.impact_agent import ImpactStep
 from app.agents.investigator import InvestigatorAgent
-from app.agents.lineage_agent import LineageAgent
-from app.agents.migration_agent import MigrationAgent
+from app.agents.lineage_agent import LineageStep
+from app.agents.migration_agent import MigrationStep
 from app.agents.pipeline_state import PipelineState
-from app.agents.rollback_agent import RollbackAgent
-from app.agents.schema_agent import SchemaAgent
+from app.agents.rollback_agent import RollbackStep
+from app.agents.schema_agent import SchemaStep
 from app.adapters.graph.factory import get_graph_store
 from app.adapters.llm.factory import get_llm_provider
 from app.core.config import get_settings
@@ -125,13 +125,13 @@ class ChangeAnalysisPipeline:
         """
         self._ctx = ctx
         self._agents: dict[str, Any] = {
-            "schema_agent": SchemaAgent(ctx),
-            "lineage_agent": LineageAgent(ctx),
-            "impact_agent": ImpactAgent(ctx),
+            "schema_agent": SchemaStep(ctx),
+            "lineage_agent": LineageStep(ctx),
+            "impact_agent": ImpactStep(ctx),
             "investigator_agent": InvestigatorAgent(ctx),
-            "migration_agent": MigrationAgent(ctx),
-            "rollback_agent": RollbackAgent(ctx),
-            "explanation_agent": ExplanationAgent(ctx),
+            "migration_agent": MigrationStep(ctx),
+            "rollback_agent": RollbackStep(ctx),
+            "explanation_agent": ExplanationStep(ctx),
             "critique_agent": CritiqueAgent(ctx),
         }
         self._threshold = ctx.settings.deep_analysis_threshold

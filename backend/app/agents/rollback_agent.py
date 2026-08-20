@@ -48,8 +48,14 @@ NO_MIGRATION_PLAN = (
 )
 
 
-class RollbackAgent(BaseAgent):
-    """Produces the reversal plan and the conditions that should trigger it."""
+class RollbackStep(BaseAgent):
+    """Deterministic stage: builds the rollback plan.
+
+    Named a step, not an agent: it runs in a fixed position and calls an
+    engine. It makes no decisions, so calling it an agent would overstate
+    what it does. The investigator and the critique are the stages that
+    decide, and they are named accordingly.
+    """
 
     name = AgentName.ROLLBACK
 
