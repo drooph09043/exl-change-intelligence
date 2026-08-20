@@ -24,8 +24,10 @@ import uuid
 from typing import Any
 
 from app.agents.base import AgentContext
+from app.agents.critique import CritiqueAgent
 from app.agents.explanation_agent import ExplanationAgent
 from app.agents.impact_agent import ImpactAgent
+from app.agents.investigator import InvestigatorAgent
 from app.agents.lineage_agent import LineageAgent
 from app.agents.migration_agent import MigrationAgent
 from app.agents.pipeline_state import PipelineState
@@ -64,6 +66,45 @@ _AGENT_ORDER: tuple[str, ...] = (
     "explanation_agent",
 )
 
+#: Stages that run for every change, before the routing decision.
+_PRE_ROUTE: tuple[str, ...] = ("schema_agent", "lineage_agent", "impact_agent")
+
+#: Stages that run only when the change scores above the threshold. A trivial
+#: change does not need a migration plan, a rollback plan, an investigation or
+#: a critique -- producing them anyway is cost and noise, and a report that
+#: treats an added nullable column like a dropped primary key teaches its
+#: readers to ignore it.
+_DEEP_ONLY: tuple[str, ...] = (
+    "investigator_agent",
+    "migration_agent",
+    "rollback_agent",
+)
+
+#: The final stages of each route.
+_DEEP_TAIL: tuple[str, ...] = ("explanation_agent", "critique_agent")
+_STANDARD_TAIL: tuple[str, ...] = ("explanation_agent",)
+
+
+def route_for(state: PipelineState, threshold: float) -> str:
+    """Decide which route a scored change takes.
+
+    Deliberately a threshold on a number the risk engine already computed,
+    not a model decision. Routing must be reproducible: the same change has to
+    take the same path on every run, or the report stops being evidence. An
+    `if` here is the honest implementation, and calling it anything grander
+    would be the pretence this platform exists to argue against.
+
+    Args:
+        state: Pipeline state carrying a computed `risk`.
+        threshold: Score above which the deep route runs.
+
+    Returns:
+        `"deep"` or `"standard"`.
+    """
+    if state.risk is None:
+        return "standard"
+    return "deep" if state.risk.score > threshold else "standard"
+
 
 def _default_title(from_version: str, to_version: str) -> str:
     """Fallback report title when the caller does not supply one."""
@@ -87,10 +128,13 @@ class ChangeAnalysisPipeline:
             "schema_agent": SchemaAgent(ctx),
             "lineage_agent": LineageAgent(ctx),
             "impact_agent": ImpactAgent(ctx),
+            "investigator_agent": InvestigatorAgent(ctx),
             "migration_agent": MigrationAgent(ctx),
             "rollback_agent": RollbackAgent(ctx),
             "explanation_agent": ExplanationAgent(ctx),
+            "critique_agent": CritiqueAgent(ctx),
         }
+        self._threshold = ctx.settings.deep_analysis_threshold
         self._compiled_graph = self._build_graph() if LANGGRAPH_AVAILABLE else None
 
     @property
@@ -144,23 +188,71 @@ class ChangeAnalysisPipeline:
     # -- sequential fallback ---------------------------------------------------- #
 
     def _run_sequential(self, state: PipelineState) -> PipelineState:
-        """Execute every agent in order, without a LangGraph runtime."""
-        for step_name in _AGENT_ORDER:
+        """Execute the routed stages in order, without a LangGraph runtime.
+
+        Mirrors the LangGraph path exactly, including the branch, so the two
+        runtimes keep producing identical reports.
+        """
+        for step_name in _PRE_ROUTE:
+            state = self._agents[step_name].run(state)
+
+        state.route = route_for(state, self._threshold)
+        tail = _DEEP_TAIL if state.route == "deep" else _STANDARD_TAIL
+        remaining = (_DEEP_ONLY + tail) if state.route == "deep" else tail
+
+        for step_name in remaining:
             state = self._agents[step_name].run(state)
         return state
 
     # -- LangGraph runtime -------------------------------------------------------- #
 
     def _build_graph(self) -> Any:
-        """Compile the LangGraph `StateGraph` for the fixed agent order."""
+        """Compile the `StateGraph`, including the conditional edge.
+
+        This is where the routing actually lives in the production runtime: a
+        real branch in the graph, not a linear chain of unconditional edges.
+        """
         graph = StateGraph(PipelineState)
-        for step_name in _AGENT_ORDER:
+        for step_name in self._agents:
             graph.add_node(step_name, self._agents[step_name].run)
 
-        graph.set_entry_point(_AGENT_ORDER[0])
-        for current, following in zip(_AGENT_ORDER, _AGENT_ORDER[1:]):
+        graph.set_entry_point(_PRE_ROUTE[0])
+        for current, following in zip(_PRE_ROUTE, _PRE_ROUTE[1:]):
             graph.add_edge(current, following)
-        graph.add_edge(_AGENT_ORDER[-1], END)
+
+        def _route(state: PipelineState) -> str:
+            """Decide the route from the state's score.
+
+            Called at both branch points. Recomputes rather than reading a
+            stored value, because a routing function is not a node and its
+            mutations are not guaranteed to persist in the graph's channel --
+            and because the decision is deterministic, so recomputing costs
+            nothing and cannot disagree with itself.
+            """
+            decision = route_for(state, self._threshold)
+            state.route = decision
+            return decision
+
+        graph.add_conditional_edges(
+            _PRE_ROUTE[-1],
+            _route,
+            {"deep": _DEEP_ONLY[0], "standard": _STANDARD_TAIL[0]},
+        )
+
+        # The explanation stage is shared by both routes, so it cannot simply
+        # be chained into the deep sequence: an unconditional edge from it to
+        # the critique would pull every standard run through the critique too.
+        # It gets its own branch instead.
+        deep_prefix = _DEEP_ONLY + ("explanation_agent",)
+        for current, following in zip(deep_prefix, deep_prefix[1:]):
+            graph.add_edge(current, following)
+
+        graph.add_conditional_edges(
+            "explanation_agent",
+            _route,
+            {"deep": "critique_agent", "standard": END},
+        )
+        graph.add_edge("critique_agent", END)
 
         return graph.compile()
 
@@ -173,7 +265,7 @@ class ChangeAnalysisPipeline:
         the two runtimes producing identical report content.
         """
         result = self._compiled_graph.invoke(
-            state, config={"recursion_limit": len(_AGENT_ORDER) + 5}
+            state, config={"recursion_limit": len(self._agents) + 5}
         )
         if isinstance(result, PipelineState):
             return result

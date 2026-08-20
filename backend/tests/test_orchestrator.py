@@ -124,7 +124,12 @@ def test_report_title_and_author_are_honoured():
 # --------------------------------------------------------------------------- #
 
 
-def test_agent_trace_covers_every_pipeline_agent_in_order(pipeline):
+def test_agent_trace_covers_the_deep_route_in_order(pipeline):
+    """v1 -> v2 scores 94.7, so it takes the deep route.
+
+    The trace is the evidence that a routing decision was made and which way
+    it went, so its shape is part of the contract rather than an artefact.
+    """
     report = pipeline.run("v1", "v2")
     names = [entry.agent for entry in report.agent_trace]
 
@@ -132,9 +137,11 @@ def test_agent_trace_covers_every_pipeline_agent_in_order(pipeline):
         AgentName.SCHEMA.value,
         AgentName.LINEAGE.value,
         AgentName.IMPACT.value,
+        AgentName.INVESTIGATOR.value,
         AgentName.MIGRATION.value,
         AgentName.ROLLBACK.value,
         AgentName.EXPLANATION.value,
+        AgentName.CRITIQUE.value,
     ]
     for entry in report.agent_trace:
         assert entry.duration_ms >= 0

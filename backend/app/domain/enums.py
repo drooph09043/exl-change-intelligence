@@ -130,3 +130,7 @@ class AgentName(StrEnum):
     ROLLBACK = "rollback_agent"
     EXPLANATION = "explanation_agent"
     CHAT = "chat_agent"
+    #: The two stages that make their own decisions. Named `agent` because
+    #: unlike the deterministic stages above, they are.
+    INVESTIGATOR = "investigator_agent"
+    CRITIQUE = "critique_agent"

@@ -65,6 +65,20 @@ class PipelineState(BaseModel):
     errors: list[str] = Field(default_factory=list)
     narratives: dict[str, dict[str, Any]] = Field(default_factory=dict)
 
+    # -- deep branch (populated only above `deep_analysis_threshold`) --------- #
+    #: Which route the run took. Recorded so the report can show that a
+    #: decision was made, and which way it went.
+    route: str = "standard"
+    #: Findings from the investigator: what the weighted score does not see.
+    #: Narrative only -- it can never move `risk`.
+    investigation: str | None = None
+    #: The critique's verdict on the explanation's wording.
+    critique: dict[str, Any] = Field(default_factory=dict)
+    #: Guidance handed to a rewrite, read by the explanation stage.
+    critique_guidance: str | None = None
+    #: How many times the explanation was rewritten. Capped at one.
+    rewrites: int = 0
+
     def narrative(self, agent: str) -> dict[str, Any]:
         """Return the narrative recorded by `agent`, or an empty mapping."""
         return self.narratives.get(agent, {})

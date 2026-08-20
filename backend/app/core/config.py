@@ -99,6 +99,13 @@ class Settings(BaseSettings):
     risk_weight_ml_models: float = 0.12
     risk_weight_data_contracts: float = 0.10
     risk_weight_pii: float = 0.08
+    #: Risk score above which the pipeline takes its deep branch: an extra
+    #: investigation pass and a critique of the explanation. Deliberately a
+    #: threshold rather than a model decision -- routing on a number the risk
+    #: engine already computed is reproducible, testable and free, and dressing
+    #: an if-statement up as intelligence would be exactly the pretence this
+    #: platform argues against.
+    deep_analysis_threshold: float = 70.0
     risk_reject_threshold: float = 85.0
     risk_approval_threshold: float = 55.0
 
