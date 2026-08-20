@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import threading
 
-from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse
+from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse, ToolSpec
 from app.adapters.llm.offline_provider import OfflineLLMProvider
 from app.core.config import settings
 from app.core.exceptions import LLMError
@@ -42,6 +42,7 @@ class ResilientLLMProvider(LLMProvider):
         temperature: float | None = None,
         max_tokens: int | None = None,
         json_mode: bool = False,
+        tools: list[ToolSpec] | None = None,
     ) -> LLMResponse:
         try:
             return self._primary.complete(
@@ -49,6 +50,7 @@ class ResilientLLMProvider(LLMProvider):
                 temperature=temperature,
                 max_tokens=max_tokens,
                 json_mode=json_mode,
+                tools=tools,
             )
         except LLMError as exc:
             logger.warning(
@@ -56,7 +58,11 @@ class ResilientLLMProvider(LLMProvider):
                 extra={"provider": self._primary.name, "error": str(exc)},
             )
             return self._fallback.complete(
-                messages, temperature=temperature, max_tokens=max_tokens, json_mode=json_mode
+                messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                json_mode=json_mode,
+                tools=tools,
             )
 
     def health(self) -> dict[str, object]:
@@ -67,6 +73,10 @@ class ResilientLLMProvider(LLMProvider):
     @property
     def supports_json_mode(self) -> bool:
         return self._primary.supports_json_mode
+
+    @property
+    def supports_tools(self) -> bool:
+        return self._primary.supports_tools
 
 
 def create_llm_provider(provider_name: str | None = None) -> LLMProvider:

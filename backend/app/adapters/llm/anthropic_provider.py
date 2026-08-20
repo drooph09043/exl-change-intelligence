@@ -11,12 +11,65 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse
+from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse, ToolCall, ToolSpec
 from app.core.config import settings
 from app.core.exceptions import LLMError
 from app.core.logging import get_logger
 
 logger = get_logger(__name__)
+
+
+def _to_anthropic_turn(message: LLMMessage) -> dict[str, Any]:
+    """Render one turn in Anthropic's wire shape.
+
+    Anthropic models tool activity as content blocks rather than dedicated
+    message fields: a request is a `tool_use` block on an assistant turn, and a
+    result is a `tool_result` block on a *user* turn. Getting that mapping wrong
+    is the usual reason a ported tool loop silently stops calling tools.
+    """
+    if message.role == "tool":
+        return {
+            "role": "user",
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": message.tool_call_id or "",
+                    "content": message.content,
+                }
+            ],
+        }
+    if message.tool_calls:
+        blocks: list[dict[str, Any]] = []
+        if message.content:
+            blocks.append({"type": "text", "text": message.content})
+        blocks.extend(
+            {
+                "type": "tool_use",
+                "id": call.id,
+                "name": call.name,
+                "input": call.arguments,
+            }
+            for call in message.tool_calls
+        )
+        return {"role": "assistant", "content": blocks}
+    return {"role": message.role, "content": message.content}
+
+
+def _from_anthropic_tool_calls(response: Any) -> list[ToolCall]:
+    """Pull `tool_use` blocks out of a response."""
+    calls: list[ToolCall] = []
+    for block in getattr(response, "content", None) or []:
+        if getattr(block, "type", "") != "tool_use":
+            continue
+        raw = getattr(block, "input", None)
+        calls.append(
+            ToolCall(
+                id=getattr(block, "id", "") or "",
+                name=getattr(block, "name", "") or "",
+                arguments=raw if isinstance(raw, dict) else {},
+            )
+        )
+    return calls
 
 
 class AnthropicProvider(LLMProvider):
@@ -50,14 +103,13 @@ class AnthropicProvider(LLMProvider):
         temperature: float | None = None,
         max_tokens: int | None = None,
         json_mode: bool = False,
+        tools: list[ToolSpec] | None = None,
     ) -> LLMResponse:
         client = self._get_client()
         started = time.perf_counter()
 
         system_parts = [m.content for m in messages if m.role == "system"]
-        turns = [
-            {"role": m.role, "content": m.content} for m in messages if m.role != "system"
-        ]
+        turns = [_to_anthropic_turn(m) for m in messages if m.role != "system"]
         if not turns:  # the API requires at least one non-system turn
             turns = [{"role": "user", "content": "Proceed."}]
 
@@ -82,12 +134,17 @@ class AnthropicProvider(LLMProvider):
         )
         return LLMResponse(
             content=text,
+            tool_calls=_from_anthropic_tool_calls(response),
             model=getattr(response, "model", self._model),
             provider=self.name,
             tokens_used=tokens,
             latency_ms=int((time.perf_counter() - started) * 1000),
             finish_reason=getattr(response, "stop_reason", "stop") or "stop",
         )
+
+    @property
+    def supports_tools(self) -> bool:
+        return True
 
     def health(self) -> dict[str, object]:
         return {

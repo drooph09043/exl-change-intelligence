@@ -8,15 +8,72 @@ same code path as the one used during development.
 
 from __future__ import annotations
 
+import json
 import time
 from typing import Any
 
-from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse
+from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse, ToolCall, ToolSpec
 from app.core.config import settings
 from app.core.exceptions import LLMError
 from app.core.logging import get_logger
 
 logger = get_logger(__name__)
+
+
+def _to_openai_message(message: LLMMessage) -> dict[str, Any]:
+    """Render one turn in OpenAI's wire shape.
+
+    Assistant turns that requested tools must replay those requests verbatim,
+    and each tool result must carry the id of the call it answers -- otherwise
+    the API rejects the conversation as inconsistent.
+    """
+    if message.role == "tool":
+        return {
+            "role": "tool",
+            "tool_call_id": message.tool_call_id or "",
+            "content": message.content,
+        }
+    payload: dict[str, Any] = {"role": message.role, "content": message.content or None}
+    if message.tool_calls:
+        payload["tool_calls"] = [
+            {
+                "id": call.id,
+                "type": "function",
+                "function": {"name": call.name, "arguments": json.dumps(call.arguments)},
+            }
+            for call in message.tool_calls
+        ]
+    return payload
+
+
+def _from_openai_tool_calls(message: Any) -> list[ToolCall]:
+    """Normalise the tool calls on a completion, tolerating malformed arguments.
+
+    A model can emit arguments that are not valid JSON. Dropping the call would
+    hide the request; passing empty arguments lets the tool layer report a
+    specific error the model can correct on its next turn.
+    """
+    calls: list[ToolCall] = []
+    for raw in getattr(message, "tool_calls", None) or []:
+        function = getattr(raw, "function", None)
+        if function is None:
+            continue
+        try:
+            arguments = json.loads(getattr(function, "arguments", "") or "{}")
+        except (TypeError, ValueError):
+            logger.warning(
+                "tool_call_arguments_unparseable",
+                extra={"tool": getattr(function, "name", "?")},
+            )
+            arguments = {}
+        calls.append(
+            ToolCall(
+                id=getattr(raw, "id", "") or "",
+                name=getattr(function, "name", "") or "",
+                arguments=arguments if isinstance(arguments, dict) else {},
+            )
+        )
+    return calls
 
 
 class OpenAIProvider(LLMProvider):
@@ -65,18 +122,31 @@ class OpenAIProvider(LLMProvider):
         temperature: float | None = None,
         max_tokens: int | None = None,
         json_mode: bool = False,
+        tools: list[ToolSpec] | None = None,
     ) -> LLMResponse:
         client = self._get_client()
         started = time.perf_counter()
 
         request: dict[str, Any] = {
             "model": self._model,
-            "messages": [{"role": m.role, "content": m.content} for m in messages],
+            "messages": [_to_openai_message(m) for m in messages],
             "temperature": temperature if temperature is not None else settings.llm_temperature,
             "max_tokens": max_tokens or settings.llm_max_tokens,
         }
         if json_mode and self.supports_json_mode:
             request["response_format"] = {"type": "json_object"}
+        if tools:
+            request["tools"] = [
+                {
+                    "type": "function",
+                    "function": {
+                        "name": spec.name,
+                        "description": spec.description,
+                        "parameters": spec.json_schema(),
+                    },
+                }
+                for spec in tools
+            ]
 
         try:
             completion = client.chat.completions.create(**request)
@@ -88,6 +158,7 @@ class OpenAIProvider(LLMProvider):
         usage = getattr(completion, "usage", None)
         return LLMResponse(
             content=choice.message.content or "",
+            tool_calls=_from_openai_tool_calls(choice.message),
             model=getattr(completion, "model", self._model),
             provider=self.name,
             tokens_used=getattr(usage, "total_tokens", 0) if usage else 0,
@@ -118,6 +189,10 @@ class OpenAIProvider(LLMProvider):
                 "healthy": False,
                 "detail": str(exc),
             }
+
+    @property
+    def supports_tools(self) -> bool:
+        return True
 
     @property
     def supports_json_mode(self) -> bool:

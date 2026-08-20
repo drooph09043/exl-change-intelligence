@@ -24,7 +24,7 @@ import re
 import time
 from typing import Any, Callable
 
-from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse
+from app.adapters.llm.base import LLMMessage, LLMProvider, LLMResponse, ToolCall, ToolSpec
 from app.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -71,6 +71,68 @@ class OfflineLLMProvider(LLMProvider):
 
     # -- provider API -------------------------------------------------------- #
 
+    #: Keyword -> tool, in priority order. Deliberately crude: this exists so
+    #: the agent loop is exercisable with no API key, not to imitate a model's
+    #: judgement. A hosted provider chooses tools far better than this ever
+    #: will, which is exactly why offline output is marked `is_offline`.
+    #: Only tools whose arguments can be derived from the question alone are
+    #: listed. `analyse_node_impact` and `query_lineage` need an asset id that
+    #: only a prior search can supply, and `propose_column_change` needs a
+    #: draft, table and action -- guessing any of those produces a call that
+    #: fails. Those questions route to search instead, which is a useful first
+    #: step and an honest one.
+    _TOOL_HINTS: tuple[tuple[tuple[str, ...], str], ...] = (
+        (
+            ("risky", "risk score", "safe to ship", "change report", "deploy", "v1", "v2"),
+            "run_change_report",
+        ),
+    )
+
+    def _select_tool(
+        self, messages: list[LLMMessage], tools: list[ToolSpec]
+    ) -> ToolCall | None:
+        """Pick one tool by keyword, or none when the question needs no data.
+
+        Returns `None` once a tool result is already in the conversation, so
+        the loop terminates after a single round rather than calling forever.
+        """
+        if any(m.role == "tool" for m in messages):
+            return None
+
+        question = " ".join(m.content for m in messages if m.role == "user").lower()
+        if not question.strip():
+            return None
+
+        available = {spec.name for spec in tools}
+        chosen = next(
+            (
+                name
+                for keywords, name in self._TOOL_HINTS
+                if name in available and any(k in question for k in keywords)
+            ),
+            None,
+        )
+        if chosen is None:
+            chosen = "search_assets" if "search_assets" in available else None
+        if chosen is None:
+            return None
+
+        return ToolCall(
+            id="offline-1", name=chosen, arguments=self._offline_arguments(chosen, question)
+        )
+
+    @staticmethod
+    def _offline_arguments(tool: str, question: str) -> dict[str, Any]:
+        """Arguments for the chosen tool, derived from the question text."""
+        words = [w.strip(" ?.,'\"") for w in question.split()]
+        candidate = next(
+            (w for w in words if "." in w and len(w) > 3),
+            next((w for w in words if len(w) > 4 and w.isalpha()), ""),
+        )
+        if tool == "run_change_report":
+            return {"from_version": "v1", "to_version": "v2"}
+        return {"query": candidate or "customers"}
+
     def complete(
         self,
         messages: list[LLMMessage],
@@ -78,8 +140,22 @@ class OfflineLLMProvider(LLMProvider):
         temperature: float | None = None,
         max_tokens: int | None = None,
         json_mode: bool = False,
+        tools: list[ToolSpec] | None = None,
     ) -> LLMResponse:
         started = time.perf_counter()
+
+        if tools:
+            selected = self._select_tool(messages, tools)
+            if selected is not None:
+                return LLMResponse(
+                    content="",
+                    model="offline-analyser",
+                    provider=self.name,
+                    latency_ms=int((time.perf_counter() - started) * 1000),
+                    finish_reason="tool_calls",
+                    tool_calls=[selected],
+                    is_offline=True,
+                )
         joined = "\n".join(m.content for m in messages)
 
         task_match = _TASK_PATTERN.search(joined)
