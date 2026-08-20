@@ -4,7 +4,8 @@
  * for reading the actual before/after column shape.
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowLeftRight, FileDiff, GitCompare } from 'lucide-react';
 
 import { SchemaChangesTable } from '@/components/schema/SchemaChangesTable';
@@ -35,8 +36,31 @@ export default function SchemaDiffPage(): JSX.Element {
     refetch: refetchVersions,
   } = useSchemaVersions();
 
-  const [fromVersion, setFromVersion] = useState(DEFAULT_FROM);
-  const [toVersion, setToVersion] = useState(DEFAULT_TO);
+  // The selected pair lives in the URL, not in component state. Editing a
+  // draft and then reloading or switching tabs used to drop the selection back
+  // to v1 -> v2, which read as "my draft reverted" -- the draft was untouched,
+  // the page was just no longer looking at it.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const fromVersion = searchParams.get('from') ?? DEFAULT_FROM;
+  const toVersion = searchParams.get('to') ?? DEFAULT_TO;
+
+  const setVersions = useCallback(
+    (next: { from?: string; to?: string }) => {
+      setSearchParams(
+        (current) => {
+          const params = new URLSearchParams(current);
+          if (next.from !== undefined) params.set('from', next.from);
+          if (next.to !== undefined) params.set('to', next.to);
+          return params;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
+
+  const setFromVersion = useCallback((v: string) => setVersions({ from: v }), [setVersions]);
+  const setToVersion = useCallback((v: string) => setVersions({ to: v }), [setVersions]);
   const [severityFilter, setSeverityFilter] = useState<'all' | BreakingSeverity>('all');
   const [selectedTable, setSelectedTable] = useState<string>('');
 
