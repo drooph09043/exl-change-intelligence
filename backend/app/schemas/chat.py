@@ -62,6 +62,11 @@ class ChatResponse(BaseModel):
     #: A column change the assistant calculated but did not perform. The client
     #: renders it for approval; nothing has been written.
     proposal: dict[str, Any] | None = None
+    #: True when the deterministic analyser answered rather than a hosted
+    #: model -- because none is configured, or because the configured one is
+    #: unreachable. Shown in the UI so a degraded answer is never mistaken for
+    #: model output.
+    is_offline: bool = False
     created_at: datetime = Field(default_factory=_utcnow)
 
 

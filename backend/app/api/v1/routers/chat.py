@@ -113,6 +113,7 @@ def chat(payload: ChatRequest, session: "Session" = Depends(get_db)) -> ChatResp
         suggested_questions=answer.suggested_questions,
         agent_trace=answer.trace,
         proposal=answer.proposal,
+        is_offline=answer.is_offline,
     )
 
 

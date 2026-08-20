@@ -18,6 +18,8 @@ export interface DisplayChatMessage {
   failed?: boolean;
   /** A schema change the assistant proposed; rendered for approval. */
   proposal?: ChatProposal | null;
+  /** Answered by the deterministic analyser rather than a hosted model. */
+  isOffline?: boolean;
 }
 
 interface ChatMessageBubbleProps {
@@ -66,6 +68,15 @@ export function ChatMessageBubble({ message, userName, userColor }: ChatMessageB
             <p className="whitespace-pre-wrap break-words">{message.content}</p>
           )}
         </div>
+
+        {!message.pending && message.isOffline ? (
+          <p
+            className="mt-2 text-[11px] text-muted-foreground"
+            title="No hosted model answered this. Either none is configured, or the configured one is unreachable — check the server log for the provider health check."
+          >
+            Answered by the deterministic analyser — no model was used.
+          </p>
+        ) : null}
 
         {!message.pending && message.proposal ? (
           <ProposalCard proposal={message.proposal} />

@@ -492,6 +492,8 @@ export interface ChatRequest {
 export interface ChatResponse {
   /** A schema change the assistant calculated but did not perform. */
   proposal?: Record<string, unknown> | null;
+  /** True when the deterministic analyser answered, not a hosted model. */
+  is_offline?: boolean;
   session_id: string;
   message_id: string;
   answer: string;

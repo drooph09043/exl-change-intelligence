@@ -114,6 +114,7 @@ export default function ChatPage(): JSX.Element {
                       content: response.answer,
                       citations: response.citations,
                       proposal: (response.proposal ?? null) as DisplayChatMessage['proposal'],
+                      isOffline: response.is_offline ?? false,
                       createdAt: response.created_at,
                     }
                   : m,

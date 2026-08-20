@@ -145,6 +145,10 @@ class ChatAnswer(BaseModel):
     #: the model called `propose_column_change`. The UI renders it as a
     #: confirmation card; applying it is a separate request the user makes.
     proposal: dict[str, Any] | None = None
+    #: True when no hosted model produced this answer -- the deterministic
+    #: analyser did. Surfaced so a degraded answer is never mistaken for model
+    #: output, and so a dead API key is visible rather than silent.
+    is_offline: bool = False
 
 
 def _ids_in(result: dict[str, Any]) -> list[str]:
@@ -246,12 +250,14 @@ class ChatAgent(BaseAgent):
             answer with an empty citation list plus a failed trace entry.
         """
         started = time.perf_counter()
+        offline = getattr(self._ctx.llm, "name", "") == "offline"
         question = (question or "").strip()
         if not question:
             return ChatAnswer(
                 answer="Ask me something about the RetailX catalog -- a table, a "
                 "column, a dashboard, an API, a model, or a proposed change.",
                 citations=[],
+                is_offline=offline,
                 suggested_questions=list(_DEFAULT_SUGGESTIONS),
                 trace=[
                     self._trace(
@@ -340,6 +346,7 @@ class ChatAgent(BaseAgent):
                 citations=citations,
                 suggested_questions=suggested[:3],
                 trace=trace,
+                is_offline=offline,
             )
         except Exception as exc:  # noqa: BLE001 - a chat failure must not raise
             logger.exception("chat_agent_failed")
@@ -354,6 +361,7 @@ class ChatAgent(BaseAgent):
                     "specific table, column, dashboard, API or model -- for example "
                     "*\"what breaks if I remove customers.age?\"*"
                 ),
+                is_offline=offline,
                 citations=[],
                 suggested_questions=list(_DEFAULT_SUGGESTIONS),
                 trace=trace,
@@ -510,6 +518,7 @@ class ChatAgent(BaseAgent):
                     suggested_questions=self._suggestions_for(proposal),
                     trace=trace,
                     proposal=proposal,
+                    is_offline=False,
                 )
 
             messages.append(
