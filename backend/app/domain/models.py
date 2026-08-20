@@ -373,6 +373,14 @@ class ChangeReport(DomainModel):
     explanation: AIExplanation | None = None
     gate: DeploymentGate | None = None
     agent_trace: list["AgentTraceEntry"] = Field(default_factory=list)
+    #: Which route the pipeline took: `deep` when the change scored above the
+    #: configured threshold and earned an investigation and a critique,
+    #: `standard` otherwise. Recorded so a reader can see that a decision was
+    #: made and which way it went, rather than inferring it from the trace.
+    route: str = "standard"
+    #: Findings from the investigator -- what the weighted score does not see.
+    #: Narrative only; it never moved a number.
+    investigation: str | None = None
     generated_at: datetime = Field(default_factory=_utcnow)
 
     def assets_by_type(self, asset_type: AssetType) -> list[ImpactedAsset]:

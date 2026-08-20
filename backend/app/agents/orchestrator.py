@@ -313,6 +313,13 @@ class ChangeAnalysisPipeline:
             explanation=state.explanation,
             gate=state.gate,
             agent_trace=list(state.trace),
+            # Recomputed rather than read off the state: the LangGraph routing
+            # function is not a node, so its assignment to `state.route` is not
+            # guaranteed to survive in the graph's channel. The decision is a
+            # pure function of the score, so deriving it here cannot disagree
+            # with the path that actually ran.
+            route=route_for(state, self._threshold),
+            investigation=state.investigation,
         )
         logger.info(
             "change_report_assembled",
@@ -322,6 +329,7 @@ class ChangeAnalysisPipeline:
                 "risk_level": risk.level.value,
                 "impacted_assets": len(report.impacted_assets),
                 "runtime": "langgraph" if self.uses_langgraph else "sequential",
+                "route": report.route,
             },
         )
         return report

@@ -319,6 +319,10 @@ export interface AgentTraceEntry {
 }
 
 export interface ChangeReport {
+  /** Which path the pipeline took: "deep" above the risk threshold, else "standard". */
+  route?: string;
+  /** Investigator findings — what the weighted score does not see. Deep route only. */
+  investigation?: string | null;
   report_id: string;
   title: string;
   from_version: string;

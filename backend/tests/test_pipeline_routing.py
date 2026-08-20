@@ -175,3 +175,31 @@ class TestTheDeepStagesAreBounded:
 
         assert report.risk.score == 94.7
         assert report.explanation is not None
+
+
+class TestTheReportedRouteMatchesTheRouteTaken:
+    """Regression guard for a label that disagreed with reality.
+
+    `route` was read off the pipeline state, but the LangGraph routing
+    function is not a node, so its assignment did not survive in the graph's
+    channel: a run that took the deep path reported `standard`. A label that
+    contradicts the trace beside it is worse than no label.
+    """
+
+    @pytest.mark.parametrize(
+        ("pair", "expected"), [(("v1", "v2"), "deep"), (("v2", "v2"), "standard")]
+    )
+    def test_route_matches_the_stages_that_ran(
+        self, ctx: AgentContext, pair: tuple[str, str], expected: str
+    ) -> None:
+        report = ChangeAnalysisPipeline(ctx).run(*pair)
+        stages = [entry.agent for entry in report.agent_trace]
+        deep_ran = AgentName.CRITIQUE.value in stages
+
+        assert report.route == expected
+        assert (report.route == "deep") is deep_ran
+
+    def test_investigation_is_only_present_on_the_deep_route(
+        self, ctx: AgentContext
+    ) -> None:
+        assert ChangeAnalysisPipeline(ctx).run("v2", "v2").investigation is None

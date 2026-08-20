@@ -191,6 +191,13 @@ class ChangeReportResponse(BaseModel):
     explanation: AIExplanation | None = None
     gate: DeploymentGate | None = None
     agent_trace: list[AgentTraceEntry] = Field(default_factory=list)
+    #: Which path the pipeline took: `deep` above the risk threshold, else
+    #: `standard`. Sent so the report can show that a routing decision was
+    #: made rather than leaving a reader to infer it from the trace.
+    route: str = "standard"
+    #: Investigator findings on the deep route: what the weighted score does
+    #: not see. Narrative only -- no number here came from a model.
+    investigation: str | None = None
     generated_at: datetime
 
     @classmethod
@@ -210,5 +217,7 @@ class ChangeReportResponse(BaseModel):
             explanation=report.explanation,
             gate=report.gate,
             agent_trace=list(report.agent_trace),
+            route=report.route,
+            investigation=report.investigation,
             generated_at=report.generated_at,
         )

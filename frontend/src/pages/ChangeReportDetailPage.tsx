@@ -178,6 +178,18 @@ export default function ChangeReportDetailPage(): JSX.Element {
           <TabsTrigger value="trace">
             <GitBranch className="size-3.5" aria-hidden="true" />
             Agent trace ({formatNumber(report.agent_trace.length)})
+            {report.route ? (
+              <span
+                className="ml-2 rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"
+                title={
+                  report.route === 'deep'
+                    ? 'This change scored above the risk threshold, so the pipeline additionally ran an investigation and a critique.'
+                    : 'This change scored below the risk threshold, so the pipeline explained it and stopped.'
+                }
+              >
+                {report.route} route
+              </span>
+            ) : null}
           </TabsTrigger>
         </TabsList>
 
@@ -262,6 +274,20 @@ export default function ChangeReportDetailPage(): JSX.Element {
         </TabsContent>
 
         <TabsContent value="trace" className="pt-4">
+          {report.investigation ? (
+            <div className="mb-4 rounded-lg border border-border bg-muted/40 p-3">
+              <p className="mb-1 text-2xs font-semibold uppercase tracking-wider text-subtle">
+                Investigator findings
+              </p>
+              <p className="whitespace-pre-line text-sm text-foreground">
+                {report.investigation}
+              </p>
+              <p className="mt-2 text-[11px] text-muted-foreground">
+                Narrative only — the investigator cannot change the risk score.
+              </p>
+            </div>
+          ) : null}
+
           <AgentTraceTimeline entries={report.agent_trace} />
         </TabsContent>
       </Tabs>
